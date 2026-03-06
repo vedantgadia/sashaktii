@@ -6,11 +6,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-const stagger = { visible: { transition: { staggerChildren: 0.08 } } };
+import { fadeInUp, stagger } from "@/lib/animations";
 
 const faqs = [
   { q: "Is SaShaktii medical support?", a: "No. SaShaktii provides emotional healing support alongside your medical care. We do not offer medical advice, diagnosis, or treatment. We complement your fertility treatment with structured emotional support." },

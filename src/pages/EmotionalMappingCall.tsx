@@ -5,11 +5,7 @@ import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-const stagger = { visible: { transition: { staggerChildren: 0.12 } } };
+import { fadeInUp, stagger } from "@/lib/animations";
 
 const EmotionalMappingCall = () => {
   return (

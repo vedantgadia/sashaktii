@@ -3,11 +3,7 @@ import { Quote } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6 } },
-};
-const stagger = { visible: { transition: { staggerChildren: 0.1 } } };
+import { fadeInUp, stagger } from "@/lib/animations";
 
 const testimonials = [
   { quote: "For the first time in two years, I stopped blaming myself. Archana gave me the language and tools to hold myself with compassion instead of punishment.", name: "A.", context: "After 3 IVF cycles", before: "Constant self-blame, guilt, emotional collapse", after: "Self-compassion, emotional clarity, inner calm" },
