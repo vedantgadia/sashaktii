@@ -37,7 +37,7 @@ const Index = () => {
               SaShaktii helps women and couples feel emotionally safe, whole, and supported during fertility struggles — so the journey becomes less punishing and more peaceful.
             </motion.p>
             <motion.p variants={fadeInUp} className="text-sm italic text-primary/80 mb-10">
-              Founded by Archana Khemka — Emotional Creation Mentor & Mother of Twins
+              Founded by Archana Khemka — Emotional Creation Mentor
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-base px-8 py-6 rounded-xl shadow-[var(--shadow-elevated)] hover:shadow-[var(--shadow-glow)] transition-all duration-300">
