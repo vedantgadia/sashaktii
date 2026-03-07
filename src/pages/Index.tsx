@@ -475,8 +475,8 @@ const Index = () => {
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
               This Is Not Another Coaching Page
             </motion.h2>
-            <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
-              SaShaktii is different because we don't offer empty positivity, medical advice, or mindset mantras. We offer structured emotional healing — rooted in lived experience and real care.
+            <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto mb-12 leading-relaxed">No false promises. No quick fixes. Just honest, guided training in emotional healing — designed to help you feel safe, supported, and strong from within.
+
             </motion.p>
           </motion.div>
           <motion.div
