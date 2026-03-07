@@ -13,14 +13,18 @@ const Index = () => {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-28 md:pt-36 pb-20 md:pb-28 px-4">
-        <div className="container mx-auto max-w-5xl text-center">
+      <section className="pt-28 md:pt-36 pb-20 md:pb-28 px-4 relative overflow-hidden">
+        {/* Subtle decorative blobs */}
+        <div className="absolute top-20 -left-32 w-96 h-96 rounded-full bg-accent/10 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 -right-32 w-80 h-80 rounded-full bg-secondary/8 blur-3xl pointer-events-none" />
+        
+        <div className="container mx-auto max-w-5xl text-center relative z-10">
           <motion.div
             initial="hidden"
             animate="visible"
             variants={stagger}
           >
-            <motion.p variants={fadeInUp} className="text-sm md:text-base font-medium text-primary tracking-widest uppercase mb-6">
+            <motion.p variants={fadeInUp} className="text-sm md:text-base font-medium text-primary tracking-[0.2em] uppercase mb-6">
               Emotional Healing for Fertility Journeys
             </motion.p>
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-foreground leading-[1.1] mb-6">
@@ -36,13 +40,13 @@ const Index = () => {
               Founded by Archana Khemka — Emotional Creation Mentor & Mother of Twins
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-base px-8 py-6 rounded-xl">
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-base px-8 py-6 rounded-xl shadow-[var(--shadow-elevated)] hover:shadow-[var(--shadow-glow)] transition-all duration-300">
                 <Link to="/emotional-mapping-call">
                   Book a Free Emotional Mapping Call
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary hover:bg-primary/5 text-base px-8 py-6 rounded-xl">
+              <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary hover:bg-primary/5 text-base px-8 py-6 rounded-xl backdrop-blur-sm">
                 <Link to="/free-resources">
                   Download Free Toolkit
                   <Heart className="ml-2 h-4 w-4" />
@@ -54,7 +58,7 @@ const Index = () => {
       </section>
 
       {/* Resonance */}
-      <section className="py-16 md:py-24 bg-card px-4">
+      <section className="py-16 md:py-24 px-4 relative" style={{ background: 'var(--gradient-card)' }}>
         <div className="container mx-auto max-w-4xl">
           <motion.div
             initial="hidden"
@@ -63,7 +67,7 @@ const Index = () => {
             variants={stagger}
             className="text-center"
           >
-            <motion.p variants={fadeInUp} className="text-sm font-medium text-secondary tracking-widest uppercase mb-4">
+            <motion.p variants={fadeInUp} className="text-sm font-medium text-secondary tracking-[0.2em] uppercase mb-4">
               If This Sounds Like You
             </motion.p>
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-12">
@@ -90,7 +94,7 @@ const Index = () => {
               <motion.div
                 key={i}
                 variants={fadeInUp}
-                className="flex items-start gap-3 p-5 rounded-xl bg-background border border-border/50 hover:border-secondary/30 transition-colors"
+                className="flex items-start gap-3 p-5 rounded-xl bg-background/80 backdrop-blur-sm border border-border/50 hover:border-secondary/30 hover:shadow-[var(--shadow-soft)] transition-all duration-300"
               >
                 <Quote className="h-4 w-4 mt-1 text-secondary/60 shrink-0" />
                 <p className="text-foreground/80 italic text-sm md:text-base leading-relaxed">{text}</p>
@@ -154,9 +158,9 @@ const Index = () => {
               <motion.div
                 key={i}
                 variants={fadeInUp}
-                className="p-8 rounded-2xl bg-card border border-border/50 text-center"
+                className="p-8 rounded-2xl bg-card border border-border/50 text-center shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elevated)] transition-all duration-300 group"
               >
-                <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-primary/10 mb-5">
+                <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-primary/10 mb-5 group-hover:bg-primary/15 transition-colors">
                   <item.icon className="h-6 w-6 text-primary" />
                 </div>
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">{item.title}</h3>
@@ -168,7 +172,7 @@ const Index = () => {
       </section>
 
       {/* What SaShaktii Helps With */}
-      <section className="py-16 md:py-24 bg-card px-4">
+      <section className="py-16 md:py-24 px-4 relative" style={{ background: 'var(--gradient-card)' }}>
         <div className="container mx-auto max-w-5xl">
           <motion.div
             initial="hidden"
@@ -177,7 +181,7 @@ const Index = () => {
             variants={stagger}
             className="text-center mb-14"
           >
-            <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">
+            <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-[0.2em] uppercase mb-4">
               How We Support You
             </motion.p>
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
@@ -205,9 +209,9 @@ const Index = () => {
               <motion.div
                 key={i}
                 variants={fadeInUp}
-                className="flex items-start gap-4 p-6 rounded-xl bg-background border border-border/50"
+                className="flex items-start gap-4 p-6 rounded-xl bg-background/80 backdrop-blur-sm border border-border/50 hover:shadow-[var(--shadow-soft)] transition-all duration-300"
               >
-                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-accent/50 shrink-0">
+                <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-accent/30 shrink-0">
                   <item.icon className="h-5 w-5 text-primary" />
                 </div>
                 <div>
@@ -230,7 +234,7 @@ const Index = () => {
             variants={stagger}
             className="text-center mb-14"
           >
-            <motion.p variants={fadeInUp} className="text-sm font-medium text-secondary tracking-widest uppercase mb-4">
+            <motion.p variants={fadeInUp} className="text-sm font-medium text-secondary tracking-[0.2em] uppercase mb-4">
               Our Method
             </motion.p>
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
@@ -256,7 +260,7 @@ const Index = () => {
               <motion.div
                 key={i}
                 variants={fadeInUp}
-                className="text-center p-7 rounded-2xl bg-card border border-border/50"
+                className="text-center p-7 rounded-2xl bg-card border border-border/50 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elevated)] hover:-translate-y-1 transition-all duration-300"
               >
                 <span className={`inline-flex items-center justify-center w-12 h-12 rounded-full ${item.color} font-heading text-lg font-bold mb-4`}>
                   {item.phase}
@@ -284,8 +288,9 @@ const Index = () => {
       </section>
 
       {/* Founder Snapshot */}
-      <section className="py-16 md:py-24 bg-primary/5 px-4">
-        <div className="container mx-auto max-w-4xl">
+      <section className="py-16 md:py-24 px-4 relative overflow-hidden" style={{ background: 'var(--gradient-card)' }}>
+        <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-secondary/5 blur-3xl pointer-events-none" />
+        <div className="container mx-auto max-w-4xl relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -294,12 +299,12 @@ const Index = () => {
             className="md:flex items-center gap-12"
           >
             <motion.div variants={fadeInUp} className="md:w-2/5 mb-8 md:mb-0">
-              <div className="aspect-[3/4] rounded-2xl bg-secondary/20 flex items-center justify-center">
+              <div className="aspect-[3/4] rounded-2xl bg-secondary/15 flex items-center justify-center shadow-[var(--shadow-elevated)]">
                 <Flower2 className="h-16 w-16 text-secondary/40" />
               </div>
             </motion.div>
             <motion.div variants={fadeInUp} className="md:w-3/5">
-              <p className="text-sm font-medium text-primary tracking-widest uppercase mb-3">Meet the Founder</p>
+              <p className="text-sm font-medium text-primary tracking-[0.2em] uppercase mb-3">Meet the Founder</p>
               <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-5">
                 Archana Khemka
               </h2>
@@ -353,31 +358,31 @@ const Index = () => {
                 desc: "Download the Inner Calm Fertility Toolkit — with guided audio, worksheets, and partner support resources.",
                 cta: "Download Free",
                 path: "/free-resources",
-                accent: "bg-accent/30",
+                accent: "bg-accent/20",
               },
               {
                 title: "Join the Webinar",
                 desc: "Watch 'From Survival to Safety' — 3 emotional shifts every IVF couple must make.",
                 cta: "Register Free",
                 path: "/webinar",
-                accent: "bg-secondary/10",
+                accent: "bg-secondary/8",
               },
               {
                 title: "Book a Call",
                 desc: "A free, private Emotional Mapping Call — no pressure, just clarity and compassion.",
                 cta: "Book Your Call",
                 path: "/emotional-mapping-call",
-                accent: "bg-primary/10",
+                accent: "bg-primary/8",
               },
             ].map((item, i) => (
               <motion.div
                 key={i}
                 variants={fadeInUp}
-                className={`p-8 rounded-2xl ${item.accent} border border-border/30 flex flex-col`}
+                className={`p-8 rounded-2xl ${item.accent} border border-border/30 flex flex-col shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elevated)] hover:-translate-y-1 transition-all duration-300`}
               >
                 <h3 className="font-heading text-xl font-semibold text-foreground mb-3">{item.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-6 flex-1">{item.desc}</p>
-                <Button asChild className="bg-primary hover:bg-primary/90 w-full">
+                <Button asChild className="bg-primary hover:bg-primary/90 w-full shadow-[var(--shadow-soft)]">
                   <Link to={item.path}>
                     {item.cta}
                     <ArrowRight className="ml-2 h-4 w-4" />
@@ -390,7 +395,7 @@ const Index = () => {
       </section>
 
       {/* Testimonials */}
-      <section className="py-16 md:py-24 bg-card px-4">
+      <section className="py-16 md:py-24 px-4" style={{ background: 'var(--gradient-card)' }}>
         <div className="container mx-auto max-w-4xl">
           <motion.div
             initial="hidden"
@@ -399,7 +404,7 @@ const Index = () => {
             variants={stagger}
             className="text-center mb-14"
           >
-            <motion.p variants={fadeInUp} className="text-sm font-medium text-secondary tracking-widest uppercase mb-4">
+            <motion.p variants={fadeInUp} className="text-sm font-medium text-secondary tracking-[0.2em] uppercase mb-4">
               Stories of Healing
             </motion.p>
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground">
@@ -438,7 +443,7 @@ const Index = () => {
               <motion.div
                 key={i}
                 variants={fadeInUp}
-                className="p-7 rounded-2xl bg-background border border-border/50"
+                className="p-7 rounded-2xl bg-background/80 backdrop-blur-sm border border-border/50 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elevated)] transition-all duration-300"
               >
                 <Quote className="h-5 w-5 text-secondary/40 mb-4" />
                 <p className="text-foreground/80 italic leading-relaxed mb-5">{item.quote}</p>
@@ -492,7 +497,7 @@ const Index = () => {
               { not: "Generic life coaching", is: "Fertility-specific emotional support" },
               { not: "Pressure for outcomes", is: "Support for the journey itself" },
             ].map((item, i) => (
-              <motion.div key={i} variants={fadeInUp} className="p-5 rounded-xl bg-card border border-border/50">
+              <motion.div key={i} variants={fadeInUp} className="p-5 rounded-xl bg-card border border-border/50 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elevated)] transition-all duration-300">
                 <p className="text-sm text-muted-foreground line-through mb-1">Not: {item.not}</p>
                 <p className="text-base font-medium text-primary">✓ {item.is}</p>
               </motion.div>
@@ -502,8 +507,10 @@ const Index = () => {
       </section>
 
       {/* Final CTA */}
-      <section className="py-20 md:py-28 bg-primary/5 px-4">
-        <div className="container mx-auto max-w-3xl text-center">
+      <section className="py-20 md:py-28 px-4 relative overflow-hidden" style={{ background: 'var(--gradient-card)' }}>
+        <div className="absolute top-10 left-1/4 w-64 h-64 rounded-full bg-accent/8 blur-3xl pointer-events-none" />
+        <div className="absolute bottom-10 right-1/4 w-48 h-48 rounded-full bg-secondary/6 blur-3xl pointer-events-none" />
+        <div className="container mx-auto max-w-3xl text-center relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -521,13 +528,13 @@ const Index = () => {
               Take the first step toward emotional safety. Whether it's a free resource, a conversation, or a deeper program — we're here when you're ready.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-base px-8 py-6 rounded-xl">
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-base px-8 py-6 rounded-xl shadow-[var(--shadow-elevated)] hover:shadow-[var(--shadow-glow)] transition-all duration-300">
                 <Link to="/emotional-mapping-call">
                   Book a Free Call
                   <Heart className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
-              <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary hover:bg-primary/5 text-base px-8 py-6 rounded-xl">
+              <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary hover:bg-primary/5 text-base px-8 py-6 rounded-xl backdrop-blur-sm">
                 <Link to="/free-resources">
                   Get the Free Toolkit
                 </Link>
