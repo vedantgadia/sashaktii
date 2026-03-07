@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
+import logoCombined from "@/assets/logo-combined.png";
 
 const Footer = () => {
   return (
@@ -8,12 +9,14 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-8">
           {/* Brand */}
           <div className="lg:col-span-1">
-            <Link to="/" className="font-heading text-2xl font-bold">SaShaktii</Link>
-            <p className="mt-3 text-sm text-primary-foreground/70 leading-relaxed">
+            <Link to="/" className="inline-block mb-3">
+              <img src={logoCombined} alt="SaShaktii" className="h-12 w-auto brightness-0 invert opacity-90" />
+            </Link>
+            <p className="text-sm text-primary-foreground/70 leading-relaxed">
               Emotional healing support for women and couples navigating fertility journeys with safety, compassion, and strength.
             </p>
             <p className="mt-4 text-xs italic text-primary-foreground/50">
-              Heal the Woman First — The Womb Follows.
+              Healing the Energy of Creation.
             </p>
           </div>
 
@@ -65,7 +68,7 @@ const Footer = () => {
               You don't have to walk this journey alone. Reach out — we're here.
             </p>
             <p className="text-sm text-primary-foreground/70">
-              hello@sashaktii.com
+              sashaktii9@gmail.com
             </p>
             <div className="mt-6">
               <Link
@@ -82,7 +85,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="mt-14 pt-8 border-t border-primary-foreground/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-primary-foreground/50">
-            © {new Date().getFullYear()} SaShaktii Inner Bloom. All rights reserved.
+            © {new Date().getFullYear()} SaShaktii — Fertility Journey with Archana Khemka. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             {[
