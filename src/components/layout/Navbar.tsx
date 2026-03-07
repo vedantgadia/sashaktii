@@ -3,6 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import logoFull from "@/assets/logo-full.png";
+import logoCombined from "@/assets/logo-combined.png";
 
 const navLinks = [
   { label: "Home", path: "/" },
@@ -24,9 +26,8 @@ const Navbar = () => {
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
-            <span className="font-heading text-2xl md:text-3xl font-bold text-primary tracking-tight">
-              SaShaktii
-            </span>
+            <img src={logoCombined} alt="SaShaktii" className="h-10 md:h-12 w-auto lg:hidden" />
+            <img src={logoFull} alt="SaShaktii - Fertility Journey with Archana Khemka" className="h-12 md:h-14 w-auto hidden lg:block" />
           </Link>
 
           {/* Desktop nav */}
@@ -52,7 +53,7 @@ const Navbar = () => {
             <Button asChild size="sm" variant="outline" className="border-primary/30 text-primary hover:bg-primary/5">
               <Link to="/free-resources">Free Toolkit</Link>
             </Button>
-            <Button asChild size="sm" className="bg-primary hover:bg-primary/90">
+            <Button asChild size="sm" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
               <Link to="/emotional-mapping-call">Book a Call</Link>
             </Button>
           </div>
@@ -90,7 +91,7 @@ const Navbar = () => {
               <Button asChild variant="outline" className="border-primary/30 text-primary">
                 <Link to="/free-resources" onClick={() => setIsOpen(false)}>Free Toolkit</Link>
               </Button>
-              <Button asChild className="bg-primary hover:bg-primary/90">
+              <Button asChild className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
                 <Link to="/emotional-mapping-call" onClick={() => setIsOpen(false)}>Book a Call</Link>
               </Button>
             </div>
