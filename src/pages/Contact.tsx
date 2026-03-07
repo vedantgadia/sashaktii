@@ -10,23 +10,34 @@ import { toast } from "sonner";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
+  const [phone, setPhone] = useState("");
+  const [countryCode, setCountryCode] = useState("+91");
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim() || !phone.trim()) {
       toast.error("Please fill in all required fields.");
       return;
     }
     setSubmitting(true);
+    const fullPhone = `${countryCode} ${phone.trim()}`;
     const { error } = await supabase.from("contact_submissions").insert(form);
-    setSubmitting(false);
     if (error) {
+      setSubmitting(false);
       toast.error("Something went wrong. Please try again.");
-    } else {
-      toast.success("Message sent! We'll get back to you soon. 💛");
-      setForm({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
+      return;
     }
+
+    // Send emails via edge function
+    await supabase.functions.invoke("send-email", {
+      body: { type: "contact", data: { ...form, phone: fullPhone } },
+    });
+
+    setSubmitting(false);
+    toast.success("Message sent! We'll get back to you soon. 💛");
+    setForm({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
+    setPhone("");
   };
 
   return (
@@ -53,12 +64,30 @@ const Contact = () => {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="md:w-3/5 mb-10 md:mb-0">
             <motion.form variants={fadeInUp} className="bg-card rounded-2xl border border-border/50 p-8 md:p-10 space-y-5" onSubmit={handleSubmit}>
               <div>
-                <label className="text-sm font-medium text-foreground mb-1.5 block">Your Name</label>
+                <label className="text-sm font-medium text-foreground mb-1.5 block">Your Name *</label>
                 <input type="text" placeholder="First and last name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
               </div>
               <div>
-                <label className="text-sm font-medium text-foreground mb-1.5 block">Email</label>
+                <label className="text-sm font-medium text-foreground mb-1.5 block">Email *</label>
                 <input type="email" placeholder="your@email.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+              </div>
+              <div>
+                <label className="text-sm font-medium text-foreground mb-1.5 block">Phone *</label>
+                <div className="flex gap-2">
+                  <select value={countryCode} onChange={(e) => setCountryCode(e.target.value)} className="w-24 px-2 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+                    <option value="+91">+91</option>
+                    <option value="+1">+1</option>
+                    <option value="+44">+44</option>
+                    <option value="+61">+61</option>
+                    <option value="+971">+971</option>
+                    <option value="+65">+65</option>
+                    <option value="+49">+49</option>
+                    <option value="+33">+33</option>
+                    <option value="+81">+81</option>
+                    <option value="+86">+86</option>
+                  </select>
+                  <input type="tel" placeholder="Phone number" value={phone} onChange={(e) => setPhone(e.target.value)} className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+                </div>
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Inquiry Type</label>
@@ -71,7 +100,7 @@ const Contact = () => {
                 </select>
               </div>
               <div>
-                <label className="text-sm font-medium text-foreground mb-1.5 block">Your Message</label>
+                <label className="text-sm font-medium text-foreground mb-1.5 block">Your Message *</label>
                 <textarea rows={5} placeholder="Share what's on your heart — we'll respond with care." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
               </div>
               <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
