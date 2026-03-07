@@ -309,8 +309,8 @@ const Index = () => {
               <p className="text-muted-foreground leading-relaxed mb-4">
                 I created SaShaktii because I realized that while medicine supported my body, no one supported my heart. Women deserve structured emotional care during fertility — not silence and strength-shaming.
               </p>
-              <p className="text-sm italic text-primary mb-6">
-                Emotional Creation Mentor · EFT Practitioner · Mother of Twins
+              <p className="text-sm italic text-primary mb-6">Emotional Creation Mentor · NLP Master · Practitioner EFT Practitioner 
+
               </p>
               <Button asChild variant="outline" className="border-primary/30 text-primary hover:bg-primary/5">
                 <Link to="/about">
