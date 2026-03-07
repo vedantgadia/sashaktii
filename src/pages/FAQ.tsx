@@ -5,25 +5,20 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-
 import { fadeInUp, stagger } from "@/lib/animations";
-
-const faqs = [
-  { q: "Is SaShaktii medical support?", a: "No. SaShaktii provides emotional healing support alongside your medical care. We do not offer medical advice, diagnosis, or treatment. We complement your fertility treatment with structured emotional support." },
-  { q: "Can this help if I am doing IVF?", a: "Absolutely. Many of the women we support are going through IVF or IUI. Our work helps you manage the emotional weight of treatment — the anxiety, the waiting, the grief, the relationship strain — so you can feel steadier throughout." },
-  { q: "Is this only for women?", a: "While our primary focus is supporting women, our programs also welcome couples. Fertility affects both partners, and we offer specific tools and resources for partner support and relationship healing." },
-  { q: "Will this guarantee pregnancy?", a: "No. We do not promise or guarantee pregnancy outcomes. SaShaktii focuses on emotional healing — reducing anxiety, rebuilding self-worth, restoring body trust, and strengthening relationships during the fertility journey." },
-  { q: "What if I feel emotionally broken?", a: "You are not broken. Feeling overwhelmed, exhausted, and disconnected during fertility struggles is deeply normal. Our work is designed to meet you exactly where you are — with compassion, not judgment." },
-  { q: "What if I've had a miscarriage or failed cycles?", a: "We hold space for grief, loss, and disappointment. Our framework includes specific support for processing miscarriage, failed cycles, and the complex emotions that come with them." },
-  { q: "What if my partner is not emotionally expressive?", a: "That's very common. We provide partner-specific resources and communication tools that help partners show up supportively — even when they don't have the words." },
-  { q: "Which offer should I start with?", a: "If you're unsure, start with the free Inner Calm Fertility Toolkit or book an Emotional Mapping Call. Both are free, no-pressure ways to experience our support and find clarity on what you need." },
-  { q: "What happens in the Emotional Mapping Call?", a: "It's a free 30-minute call with Archana. We listen, map your emotional landscape, and help you understand what kind of support would serve you best. It is not a sales call — it's a support-led conversation." },
-  { q: "Is this spiritual or therapeutic?", a: "SaShaktii draws from evidence-based emotional healing modalities (EFT, NLP principles, nervous system regulation) and some gentle spiritual practices (like Ho'oponopono). It is not therapy and does not replace licensed mental health care." },
-  { q: "Do I need prior coaching experience?", a: "Not at all. Our programs are designed for anyone — no prior experience with coaching, therapy, or emotional healing work is required." },
-  { q: "Can I join if I'm taking a break from treatment?", a: "Yes. Emotional healing doesn't stop when treatment pauses. Many women find that a treatment break is actually the perfect time to rebuild emotional safety and resilience." },
-];
+import { supabase } from "@/integrations/supabase/client";
+import { useQuery } from "@tanstack/react-query";
 
 const FAQ = () => {
+  const { data: faqs = [] } = useQuery({
+    queryKey: ["faqs"],
+    queryFn: async () => {
+      const { data, error } = await supabase.from("faqs").select("*").eq("is_published", true).order("sort_order");
+      if (error) throw error;
+      return data;
+    },
+  });
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -47,13 +42,13 @@ const FAQ = () => {
         <div className="container mx-auto max-w-3xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
             <Accordion type="single" collapsible className="space-y-3">
-              {faqs.map((faq, i) => (
-                <AccordionItem key={i} value={`faq-${i}`} className="bg-card rounded-xl border border-border/50 px-6">
+              {faqs.map((faq) => (
+                <AccordionItem key={faq.id} value={faq.id} className="bg-card rounded-xl border border-border/50 px-6">
                   <AccordionTrigger className="text-left font-heading font-semibold text-foreground py-5 hover:no-underline">
-                    {faq.q}
+                    {faq.question}
                   </AccordionTrigger>
                   <AccordionContent className="text-muted-foreground leading-relaxed pb-5">
-                    {faq.a}
+                    {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
               ))}

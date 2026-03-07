@@ -4,10 +4,30 @@ import { ArrowRight, Download, Heart, BookOpen, Headphones, FileText, Users } fr
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-
 import { fadeInUp, stagger } from "@/lib/animations";
+import { supabase } from "@/integrations/supabase/client";
+import { useState } from "react";
+import { toast } from "sonner";
 
 const FreeResources = () => {
+  const [form, setForm] = useState({ first_name: "", email: "" });
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleDownload = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.first_name.trim() || !form.email.trim()) return;
+    setSubmitting(true);
+    const { error } = await supabase.from("newsletter_subscribers").insert({ email: form.email.trim(), first_name: form.first_name.trim(), source: "toolkit" });
+    setSubmitting(false);
+    if (error) {
+      if (error.code === "23505") toast.success("You already have access! Check your email. 💛");
+      else toast.error("Something went wrong. Please try again.");
+    } else {
+      toast.success("Toolkit is on its way to your inbox! 💛");
+      setForm({ first_name: "", email: "" });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -30,7 +50,6 @@ const FreeResources = () => {
         </div>
       </section>
 
-      {/* Toolkit contents */}
       <section className="py-12 md:py-20 bg-card px-4">
         <div className="container mx-auto max-w-5xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
@@ -54,30 +73,19 @@ const FreeResources = () => {
         </div>
       </section>
 
-      {/* Download CTA */}
       <section className="py-20 md:py-28 px-4">
         <div className="container mx-auto max-w-3xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="bg-primary/5 rounded-2xl border border-primary/20 p-10 md:p-14 text-center">
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
-              Download Your Free Toolkit
-            </motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">Download Your Free Toolkit</motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-md mx-auto mb-8 leading-relaxed">
               Enter your name and email and we'll send it straight to your inbox. You deserve this support.
             </motion.p>
-            <motion.form variants={fadeInUp} className="max-w-sm mx-auto space-y-4" onSubmit={(e) => e.preventDefault()}>
-              <input
-                type="text"
-                placeholder="Your first name"
-                className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
-              />
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
-              />
-              <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl">
+            <motion.form variants={fadeInUp} className="max-w-sm mx-auto space-y-4" onSubmit={handleDownload}>
+              <input type="text" placeholder="Your first name" value={form.first_name} onChange={(e) => setForm({ ...form, first_name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+              <input type="email" placeholder="Your email address" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+              <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
                 <Download className="mr-2 h-4 w-4" />
-                Send Me the Toolkit
+                {submitting ? "Sending..." : "Send Me the Toolkit"}
               </Button>
               <p className="text-xs text-muted-foreground">We respect your privacy. Unsubscribe anytime.</p>
             </motion.form>
@@ -85,7 +93,6 @@ const FreeResources = () => {
         </div>
       </section>
 
-      {/* Future resources */}
       <section className="py-16 md:py-24 bg-card px-4">
         <div className="container mx-auto max-w-4xl text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
