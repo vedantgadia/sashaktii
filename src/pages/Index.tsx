@@ -233,8 +233,8 @@ const Index = () => {
             <motion.p variants={fadeInUp} className="text-sm font-medium text-secondary tracking-widest uppercase mb-4">
               Our Method
             </motion.p>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
-              The Inner Bloom™ Framework
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">The Inner Bloom Framework
+
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
               A structured, compassionate pathway from emotional survival to inner steadiness.
