@@ -111,8 +111,8 @@ const EmotionalMappingCall = () => {
                   "You feel emotionally overwhelmed during fertility",
                   "You want support but don't know where to start",
                   "You need someone who truly understands this pain",
-                  "You want clarity without pressure",
-                  "You're exploring whether SaShaktii is the right fit",
+                  "You want to heal emotionally even during the journey",
+                  "You want to clear your emotional blocks and accelerate your fertility journey",
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-2 text-sm text-foreground/80">
                     <Heart className="h-4 w-4 text-primary shrink-0 mt-0.5" /> {item}
