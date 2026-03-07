@@ -14,8 +14,8 @@ export default {
     },
     extend: {
       fontFamily: {
-        heading: ['"Playfair Display"', 'Georgia', 'serif'],
-        body: ['"Montserrat"', 'system-ui', 'sans-serif'],
+        heading: ['"Britannic Bold"', '"Playfair Display"', 'Georgia', 'serif'],
+        body: ['"Poppins"', 'system-ui', 'sans-serif'],
       },
       colors: {
         border: "hsl(var(--border))",
