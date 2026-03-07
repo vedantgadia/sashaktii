@@ -4,13 +4,56 @@ import { ArrowRight, Heart, Check, X, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-
 import { fadeInUp, stagger } from "@/lib/animations";
+import { supabase } from "@/integrations/supabase/client";
+import { useState } from "react";
+import { toast } from "sonner";
 
 const EmotionalMappingCall = () => {
+  const [showForm, setShowForm] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleBook = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name.trim() || !form.email.trim()) return;
+    setSubmitting(true);
+    const { error } = await supabase.from("call_bookings").insert(form);
+    setSubmitting(false);
+    if (error) {
+      toast.error("Something went wrong. Please try again.");
+    } else {
+      toast.success("Your call request has been submitted! We'll reach out to schedule. 💛");
+      setForm({ name: "", email: "", phone: "", message: "" });
+      setShowForm(false);
+    }
+  };
+
+  const BookingForm = () => (
+    <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
+      <div className="bg-card rounded-2xl border border-border/50 p-8 max-w-md w-full relative">
+        <button onClick={() => setShowForm(false)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground">
+          <X className="h-5 w-5" />
+        </button>
+        <h3 className="font-heading text-xl font-bold text-foreground mb-2">Book Your Free Call</h3>
+        <p className="text-sm text-muted-foreground mb-6">Fill in your details and we'll reach out to schedule your 30-minute Emotional Mapping Call.</p>
+        <form onSubmit={handleBook} className="space-y-4">
+          <input type="text" placeholder="Your full name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+          <input type="email" placeholder="Your email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+          <input type="tel" placeholder="Phone number (optional)" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+          <textarea rows={3} placeholder="Anything you'd like us to know? (optional)" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" />
+          <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
+            {submitting ? "Submitting..." : "Request My Free Call"}
+          </Button>
+        </form>
+      </div>
+    </motion.div>
+  );
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
+      {showForm && <BookingForm />}
 
       <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4">
         <div className="container mx-auto max-w-4xl text-center">
@@ -27,7 +70,7 @@ const EmotionalMappingCall = () => {
               You don't have to have everything figured out. Just show up as you are.
             </motion.p>
             <motion.div variants={fadeInUp}>
-              <Button size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base" onClick={() => setShowForm(true)}>
                 <Calendar className="mr-2 h-4 w-4" />
                 Book Your Free Call
               </Button>
@@ -36,7 +79,6 @@ const EmotionalMappingCall = () => {
         </div>
       </section>
 
-      {/* What happens */}
       <section className="py-16 md:py-24 bg-card px-4">
         <div className="container mx-auto max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
@@ -59,7 +101,6 @@ const EmotionalMappingCall = () => {
         </div>
       </section>
 
-      {/* For / Not for */}
       <section className="py-16 md:py-24 px-4">
         <div className="container mx-auto max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="md:flex gap-8">
@@ -97,19 +138,16 @@ const EmotionalMappingCall = () => {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="py-20 md:py-28 bg-primary/5 px-4">
         <div className="container mx-auto max-w-3xl text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             <motion.p variants={fadeInUp} className="text-lg italic text-primary mb-3">No pressure. Just support.</motion.p>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
-              You Deserve to Be Heard
-            </motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">You Deserve to Be Heard</motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
               This 30-minute call is free, confidential, and yours. Book it when you're ready.
             </motion.p>
             <motion.div variants={fadeInUp}>
-              <Button size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base">
+              <Button size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base" onClick={() => setShowForm(true)}>
                 <Calendar className="mr-2 h-4 w-4" />
                 Book Your Free Call
               </Button>

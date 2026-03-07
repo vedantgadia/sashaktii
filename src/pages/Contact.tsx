@@ -3,10 +3,32 @@ import { Mail, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-
 import { fadeInUp, stagger } from "@/lib/animations";
+import { supabase } from "@/integrations/supabase/client";
+import { useState } from "react";
+import { toast } from "sonner";
 
 const Contact = () => {
+  const [form, setForm] = useState({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      toast.error("Please fill in all required fields.");
+      return;
+    }
+    setSubmitting(true);
+    const { error } = await supabase.from("contact_submissions").insert(form);
+    setSubmitting(false);
+    if (error) {
+      toast.error("Something went wrong. Please try again.");
+    } else {
+      toast.success("Message sent! We'll get back to you soon. 💛");
+      setForm({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -28,20 +50,19 @@ const Contact = () => {
 
       <section className="py-8 md:py-16 px-4">
         <div className="container mx-auto max-w-5xl md:flex gap-12">
-          {/* Form */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="md:w-3/5 mb-10 md:mb-0">
-            <motion.form variants={fadeInUp} className="bg-card rounded-2xl border border-border/50 p-8 md:p-10 space-y-5" onSubmit={(e) => e.preventDefault()}>
+            <motion.form variants={fadeInUp} className="bg-card rounded-2xl border border-border/50 p-8 md:p-10 space-y-5" onSubmit={handleSubmit}>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Your Name</label>
-                <input type="text" placeholder="First and last name" className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                <input type="text" placeholder="First and last name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Email</label>
-                <input type="email" placeholder="your@email.com" className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
+                <input type="email" placeholder="your@email.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Inquiry Type</label>
-                <select className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
+                <select value={form.inquiry_type} onChange={(e) => setForm({ ...form, inquiry_type: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
                   <option>General Inquiry</option>
                   <option>Program / Support Question</option>
                   <option>Clinic / Partnership Inquiry</option>
@@ -51,16 +72,15 @@ const Contact = () => {
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Your Message</label>
-                <textarea rows={5} placeholder="Share what's on your heart — we'll respond with care." className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" />
+                <textarea rows={5} placeholder="Share what's on your heart — we'll respond with care." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
               </div>
-              <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl">
-                Send Message
+              <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
+                {submitting ? "Sending..." : "Send Message"}
               </Button>
               <p className="text-xs text-muted-foreground text-center">We usually respond within 24–48 hours.</p>
             </motion.form>
           </motion.div>
 
-          {/* Sidebar */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="md:w-2/5 space-y-6">
             <motion.div variants={fadeInUp} className="p-6 rounded-xl bg-primary/5 border border-primary/20">
               <Mail className="h-5 w-5 text-primary mb-3" />
