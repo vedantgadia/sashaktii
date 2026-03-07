@@ -33,7 +33,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/work-with-me" element={<WorkWithMe />} />
-          <Route path="/framework" element={<Framework />} />
+          {/* Framework page hidden */}
           <Route path="/free-resources" element={<FreeResources />} />
           <Route path="/webinar" element={<Webinar />} />
           <Route path="/emotional-mapping-call" element={<EmotionalMappingCall />} />
