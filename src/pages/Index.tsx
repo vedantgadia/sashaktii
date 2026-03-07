@@ -266,20 +266,6 @@ const Index = () => {
               </motion.div>
             )}
           </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="text-center mt-10">
-            
-            <Button asChild variant="outline" className="border-primary/30 text-primary hover:bg-primary/5">
-              <Link to="/framework">
-                Learn About Our Framework
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </motion.div>
         </div>
       </section>
 
