@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Heart, BookOpen, Headphones, FileText, Users, Clock, Play, ChevronRight } from "lucide-react";
+import heroArches from "@/assets/toolkit-hero-arches.jpg";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -107,8 +108,9 @@ const FreeResources = () => {
       <Navbar />
 
       {/* Hero */}
-      <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4 relative overflow-hidden">
-        <div className="absolute inset-0 bg-muted/30" />
+      <section className="pt-20 md:pt-24 pb-16 md:pb-24 px-4 relative overflow-hidden min-h-[70vh] flex items-center justify-center">
+        <img src={heroArches} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-foreground/20" />
         <div className="container mx-auto max-w-5xl relative z-10 flex justify-center">
           <motion.div
             initial="hidden"
