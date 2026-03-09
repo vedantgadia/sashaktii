@@ -46,7 +46,7 @@ const FreeResources = () => {
       <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4">
         <div className="container mx-auto max-w-4xl text-center">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
-            <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">Free Support</motion.p>
+            <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">Toolkit</motion.p>
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
               Inner Calm Fertility{" "}
               <span className="text-primary italic">Toolkit</span>
