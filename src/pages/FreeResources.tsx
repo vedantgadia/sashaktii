@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Download, Heart, BookOpen, Headphones, FileText, Users, Clock, Play, ChevronRight } from "lucide-react";
+import heroArches from "@/assets/toolkit-hero-arches.jpg";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
