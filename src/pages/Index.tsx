@@ -601,7 +601,7 @@ const Index = () => {
       </section>
 
       {/* ===== FINAL CTA ===== */}
-      <section className="py-20 md:py-28 bg-primary/5 px-4">
+      <section className="py-14 md:py-20 bg-primary/5 px-4">
         <div className="container mx-auto max-w-3xl text-center">
           <motion.div
             initial="hidden"
