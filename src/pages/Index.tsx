@@ -358,7 +358,7 @@ const Index = () => {
       </section>
 
       {/* ===== FRAMEWORK — Full-bleed Panels ===== */}
-      <section className="py-20 bg-card">
+      <section className="py-14 bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center">
           <motion.div
             initial="hidden"
