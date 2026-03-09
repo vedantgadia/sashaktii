@@ -118,8 +118,8 @@ const Index = () => {
             >
               <div className="relative w-4/5 max-w-md rounded-2xl overflow-hidden shadow-2xl">
                 <img
-                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80"
-                  alt="Archana Khemka — Emotional Creation Mentor"
+                  src={archanaHero}
+                   alt="Archana Khemka — Emotional Creation Mentor"
                   className="w-full h-auto object-cover aspect-[4/5]"
                 />
               </div>
