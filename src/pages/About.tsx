@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 import { fadeInUp, stagger } from "@/lib/animations";
+import archanaCasual from "@/assets/archana-casual.jpg";
 
 const About = () => {
   return (
@@ -35,8 +36,8 @@ const About = () => {
         <div className="container mx-auto max-w-5xl">
           <div className="md:flex items-start gap-12">
             <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="md:w-2/5 mb-8 md:mb-0 md:sticky md:top-28">
-              <div className="aspect-[3/4] rounded-2xl bg-secondary/20 flex items-center justify-center">
-                <Flower2 className="h-20 w-20 text-secondary/40" />
+              <div className="aspect-[3/4] rounded-2xl overflow-hidden">
+                <img src={archanaCasual} alt="Archana Khemka" className="w-full h-full object-cover" />
               </div>
               <p className="text-xs text-center text-muted-foreground mt-3 italic">Archana Khemka — Founder, SaShaktii Inner Bloom</p>
             </motion.div>

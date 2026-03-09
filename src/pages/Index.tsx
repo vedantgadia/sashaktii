@@ -6,6 +6,9 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { useState } from "react";
 import logoPinkLotus from "@/assets/logo-pink-lotus.png";
+import archanaHero from "@/assets/archana-hero.jpg";
+import archanaProfessional from "@/assets/archana-professional.jpg";
+import archanaSeated from "@/assets/archana-seated.jpg";
 
 import { fadeInUp, stagger } from "@/lib/animations";
 
@@ -115,8 +118,8 @@ const Index = () => {
             >
               <div className="relative w-4/5 max-w-md rounded-2xl overflow-hidden shadow-2xl">
                 <img
-                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80"
-                  alt="Archana Khemka — Emotional Creation Mentor"
+                  src={archanaHero}
+                   alt="Archana Khemka — Emotional Creation Mentor"
                   className="w-full h-auto object-cover aspect-[4/5]"
                 />
               </div>
@@ -570,9 +573,9 @@ const Index = () => {
           >
             <motion.div variants={fadeInUp} className="w-full md:w-1/2">
               <div className="relative rounded-t-full rounded-b-[3rem] overflow-hidden aspect-[4/5] shadow-2xl border-8 border-card">
-                <img
-                  src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&q=80"
-                  alt="Archana Khemka"
+                 <img
+                   src={archanaSeated}
+                   alt="Archana Khemka"
                   className="w-full h-full object-cover"
                 />
               </div>
