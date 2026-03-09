@@ -46,7 +46,7 @@ const Index = () => {
     {
       title: "Stabilize",
       desc: "Restore calm, process grief, and find your footing.",
-      image: "https://images.unsplash.com/photo-1588880331179-bc9b93a8cb65?auto=format&fit=crop&q=80",
+      image: frameworkStabilize,
       color: "from-primary/90"
     },
     {
