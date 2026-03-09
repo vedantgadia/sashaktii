@@ -144,6 +144,8 @@ const FreeResources = () => {
       {/* What's Inside */}
       <section id="resources" className="py-16 md:py-24 px-4 bg-muted/20">
         <div className="container mx-auto max-w-5xl">
+          {/* Gradient accent line */}
+          <div className="h-1 w-full rounded-full bg-gradient-to-r from-primary via-secondary to-accent mb-10" />
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-4">
             <div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-3">
