@@ -52,7 +52,7 @@ const Index = () => {
     {
       title: "Strengthen",
       desc: "Rebuild resilience, boundaries, and self-trust.",
-      image: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80",
+      image: frameworkStrengthen,
       color: "from-accent/90"
     },
     {
