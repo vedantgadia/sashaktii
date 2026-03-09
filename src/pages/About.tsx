@@ -195,34 +195,36 @@ const About = () => {
               </motion.p>
             </motion.div>
 
-            {/* Right column – decorative images */}
+            {/* Right column – decorative images (sticky) */}
             <motion.div
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               variants={stagger}
-              className="lg:col-span-5 space-y-6 hidden lg:block"
+              className="lg:col-span-5 hidden lg:block"
             >
-              <motion.div variants={fadeInUp} className="relative">
-                <div className="rounded-2xl overflow-hidden shadow-sm border border-accent/20">
-                  <img
-                    src={storyHealingEssentials}
-                    alt="Healing essentials — candles, botanicals, and grounding stones"
-                    className="w-full aspect-[4/3] object-cover"
-                  />
-                </div>
-                <p className="text-xs text-muted-foreground mt-2 italic">Healing Essentials</p>
-              </motion.div>
-              <motion.div variants={fadeInUp} className="relative ml-8">
-                <div className="rounded-2xl overflow-hidden border border-accent/20">
-                  <img
-                    src={storyHealingPath}
-                    alt="A winding path through wildflowers — where healing begins"
-                    className="w-full aspect-[4/3] object-cover"
-                  />
-                </div>
-                <p className="text-xs text-muted-foreground mt-2 italic">Where healing begins</p>
-              </motion.div>
+              <div className="sticky top-28 space-y-6">
+                <motion.div variants={fadeInUp} className="relative">
+                  <div className="rounded-2xl overflow-hidden shadow-sm border border-accent/20">
+                    <img
+                      src={storyHealingEssentials}
+                      alt="Sacred fertility ritual — turmeric milk, pomegranate, and healing crystals"
+                      className="w-full aspect-square object-cover"
+                    />
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-2 italic">Sacred Nourishment</p>
+                </motion.div>
+                <motion.div variants={fadeInUp} className="relative">
+                  <div className="rounded-2xl overflow-hidden shadow-sm border border-accent/20">
+                    <img
+                      src={storyHealingPath}
+                      alt="Tree of life with nesting birds — symbolizing fertility and growth"
+                      className="w-full aspect-square object-cover"
+                    />
+                  </div>
+                  <p className="text-xs text-muted-foreground mt-2 italic">Where Healing Begins</p>
+                </motion.div>
+              </div>
             </motion.div>
           </div>
         </div>
