@@ -231,7 +231,7 @@ const Index = () => {
       </section>
 
       {/* ===== WHO THIS IS FOR — Staggered Cards ===== */}
-      <section className="py-24 lg:py-32 bg-background relative overflow-hidden">
+      <section className="py-16 lg:py-20 bg-background relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
           <div className="absolute -top-[10%] -right-[5%] w-[500px] h-[500px] rounded-full bg-secondary/5 blur-3xl" />
           <div className="absolute top-[40%] -left-[10%] w-[600px] h-[600px] rounded-full bg-primary/5 blur-3xl" />
