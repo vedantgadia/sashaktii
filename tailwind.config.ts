@@ -17,6 +17,13 @@ export default {
         heading: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         body: ['"Nunito"', 'system-ui', 'sans-serif'],
       },
+      fontWeight: {
+        normal: '500',
+        medium: '600',
+        semibold: '700',
+        bold: '800',
+        extrabold: '900',
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
