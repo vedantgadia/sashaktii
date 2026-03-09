@@ -122,7 +122,7 @@ const Community = () => {
       {/* What Members Experience */}
       <section className="py-20 md:py-28 px-4 bg-card">
         <div className="container mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-end">
             {/* Left checklist */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {experienceData.map((item, i) => (
