@@ -64,7 +64,7 @@ const Index = () => {
     {
       title: "Bloom",
       desc: "Embrace your journey with renewed purpose and joy.",
-      image: "https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&q=80",
+      image: frameworkBloom,
       color: "from-primary/90"
     }
   ];
