@@ -31,7 +31,7 @@ const Contact = () => {
 
     // Send emails via edge function
     await supabase.functions.invoke("send-email", {
-      body: { type: "contact", data: { ...form, phone: fullPhone } },
+      body: { type: "contact", data: { ...form, phone: fullPhone } }
     });
 
     setSubmitting(false);
@@ -44,7 +44,7 @@ const Contact = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4">
+      <section className="pt-28 pb-16 md:pb-24 px-4 py-[96px] md:pt-[144px]">
         <div className="container mx-auto max-w-4xl text-center">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">Get in Touch</motion.p>
@@ -133,8 +133,8 @@ const Contact = () => {
       </section>
 
       <Footer />
-    </div>
-  );
+    </div>);
+
 };
 
 export default Contact;
