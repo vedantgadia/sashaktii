@@ -12,6 +12,7 @@ import archanaSeated from "@/assets/archana-seated.jpg";
 import archanaHero from "@/assets/archana-hero.jpg";
 import storyHealingEssentials from "@/assets/story-healing-essentials.jpg";
 import storyLotusAbstract from "@/assets/story-lotus-abstract.jpg";
+import storyHealingPath from "@/assets/story-healing-path.jpg";
 
 const About = () => {
   return (
