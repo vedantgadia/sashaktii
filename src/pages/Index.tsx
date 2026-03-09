@@ -58,7 +58,7 @@ const Index = () => {
     {
       title: "Align",
       desc: "Connect with your intuition and authentic desires.",
-      image: "https://images.unsplash.com/photo-1528319725582-ddc096101511?auto=format&fit=crop&q=80",
+      image: frameworkAlign,
       color: "from-foreground/90"
     },
     {
