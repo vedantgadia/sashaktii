@@ -132,7 +132,7 @@ const About = () => {
                 <Link to="/emotional-mapping-call">Let's Talk <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary hover:bg-primary/5 px-8 py-6 rounded-xl">
-                <Link to="/work-with-me">Explore Programs</Link>
+                <Link to="/contact">Explore Programs</Link>
               </Button>
             </motion.div>
           </motion.div>

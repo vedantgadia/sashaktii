@@ -147,7 +147,7 @@ const Framework = () => {
                 <Link to="/emotional-mapping-call">Book a Free Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary px-8 py-6 rounded-xl">
-                <Link to="/work-with-me">View Programs</Link>
+                <Link to="/contact">View Programs</Link>
               </Button>
             </motion.div>
           </motion.div>
