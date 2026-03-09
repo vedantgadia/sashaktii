@@ -6,6 +6,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 import { fadeInUp, stagger } from "@/lib/animations";
+import archanaCasual from "@/assets/archana-casual.jpg";
 
 const About = () => {
   return (
