@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import { fadeInUp, stagger } from "@/lib/animations";
 import archanaCasual from "@/assets/archana-casual.jpg";
 import archanaProfessional from "@/assets/archana-professional.jpg";
+import certificateNlp from "@/assets/certificate-nlp.jpg";
 import archanaSeated from "@/assets/archana-seated.jpg";
 import archanaHero from "@/assets/archana-hero.jpg";
 import storyHealingEssentials from "@/assets/story-healing-essentials.jpg";
@@ -367,18 +368,14 @@ const About = () => {
 
             {/* Right – Image */}
             <motion.div variants={fadeInUp} className="relative">
-              <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] border border-accent/20">
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] border border-accent/20 bg-card">
                 <img
-                  src={archanaSeated}
-                  alt="Archana Khemka"
+                  src={certificateNlp}
+                  alt="NLP Practitioner Certificate of Completion"
                   className="w-full h-full object-cover"
-                  style={{ filter: "sepia(0.2) contrast(0.9) brightness(1.05)" }}
                 />
               </div>
-              {/* Floating name label */}
-              <div className="absolute -bottom-4 -right-4 md:-right-6 glass-card rounded-xl px-5 py-3 shadow-[var(--shadow-soft)]">
-                <p className="text-sm font-heading font-bold text-foreground">Archana</p>
-              </div>
+              <p className="text-xs text-muted-foreground mt-3 italic text-center">NLP Practitioner Certification</p>
             </motion.div>
           </motion.div>
         </div>
