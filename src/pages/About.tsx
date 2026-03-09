@@ -158,10 +158,9 @@ const About = () => {
                 </div>
                 <div className="w-full md:w-1/2">
                   <img
-                    src={archanaCasual}
-                    alt="Healing environment"
+                    src={storyLotusAbstract}
+                    alt="Lotus blooming — symbol of renewal and wholeness"
                     className="rounded-2xl shadow-sm border border-accent/20 w-full"
-                    style={{ filter: "sepia(0.3) contrast(0.9) brightness(1.05)" }}
                   />
                 </div>
               </motion.div>
