@@ -82,9 +82,9 @@ const Community = () => {
       {/* What Members Experience — split layout with checklist */}
       <section className="py-16 md:py-24 px-4 bg-card">
         <div className="container mx-auto max-w-6xl">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
             {/* Left checklist */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
               {[
                 { title: "Safe Space", desc: "Dedicated to emotional venting" },
                 { title: "Deep Connection", desc: "Meet others on similar paths" },
@@ -101,21 +101,22 @@ const Community = () => {
                   </div>
                 </motion.div>
               ))}
-            </div>
+            </motion.div>
 
             {/* Right content */}
-            <motion.div variants={fadeInUp}>
-              <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">What Members Experience</h2>
-              <p className="text-muted-foreground italic text-lg leading-relaxed mb-8">
+            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
+              <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">What Members Experience</motion.h2>
+              <motion.p variants={fadeInUp} className="text-muted-foreground italic text-lg leading-relaxed mb-8">
                 "In this circle, I finally felt like my story mattered. I wasn't just a patient; I was a woman surrounded by sisters."
-              </p>
-              <img
+              </motion.p>
+              <motion.img
+                variants={fadeInUp}
                 src={communityMeditation}
                 alt="Woman meditating in peaceful sunlight"
                 className="w-full rounded-2xl shadow-lg object-cover aspect-[4/3]"
               />
             </motion.div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
