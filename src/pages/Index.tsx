@@ -174,13 +174,13 @@ const Index = () => {
       </section>
 
       {/* ===== QUOTES — Floating Bubbles ===== */}
-      <section className="py-16 bg-card relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-12 bg-card relative overflow-hidden">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-heading text-foreground mb-16"
+            className="text-4xl md:text-5xl font-heading text-foreground mb-10"
           >
             You Are Not Alone
           </motion.h2>
@@ -190,44 +190,46 @@ const Index = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="relative max-w-4xl mx-auto h-[350px] flex items-center justify-center"
+            className="flex flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto"
           >
-            {/* Top row */}
-            <div className="absolute top-4 left-[20%] transform -translate-x-1/2 bg-gradient-to-r from-primary/5 to-primary/10 px-6 py-3 rounded-full shadow-sm border border-card">
-              <p className="text-muted-foreground font-medium text-sm">"My body feels betrayed."</p>
-            </div>
-            <div className="absolute top-8 right-[20%] transform translate-x-1/2 bg-gradient-to-r from-primary/5 to-primary/10 px-6 py-3 rounded-full shadow-sm border border-card">
-              <p className="text-muted-foreground font-medium text-sm">"I keep blaming myself."</p>
-            </div>
-
-            {/* Middle row */}
-            <div className="absolute top-1/3 left-4 md:left-10 bg-gradient-to-r from-primary/5 to-primary/10 px-6 py-3 rounded-full shadow-sm border border-card">
-              <p className="text-muted-foreground font-medium text-sm">"I'm scared to hope again."</p>
-            </div>
-
-            {/* Center prominent */}
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-secondary/5 to-secondary/10 px-8 py-5 rounded-full shadow-md border border-card z-10 scale-110">
-              <p className="text-foreground font-medium text-lg">"This journey is hurting my<br />relationship."</p>
-            </div>
-
-            <div className="absolute top-1/3 right-4 md:right-10 bg-gradient-to-r from-primary/5 to-primary/10 px-6 py-3 rounded-full shadow-sm border border-card">
-              <p className="text-muted-foreground font-medium text-sm">"I don't recognize myself."</p>
-            </div>
-
-            {/* Bottom row */}
-            <div className="absolute bottom-12 left-[25%] transform -translate-x-1/2 bg-gradient-to-r from-primary/5 to-primary/10 px-6 py-3 rounded-full shadow-sm border border-card">
-              <p className="text-muted-foreground font-medium text-sm">"I'm tired of being strong."</p>
-            </div>
-            <div className="absolute bottom-16 right-[25%] transform translate-x-1/2 bg-gradient-to-r from-primary/5 to-primary/10 px-6 py-3 rounded-full shadow-sm border border-card">
-              <p className="text-muted-foreground font-medium text-sm">"This is overwhelming."</p>
-            </div>
+            {[
+              { text: "My body feels betrayed.", featured: false },
+              { text: "I keep blaming myself.", featured: false },
+              { text: "I'm scared to hope again.", featured: false },
+              { text: "This journey is hurting my relationship.", featured: true },
+              { text: "I don't recognize myself.", featured: false },
+              { text: "I'm tired of being strong.", featured: false },
+              { text: "This is overwhelming.", featured: false },
+              { text: "Everyone around me is pregnant.", featured: false },
+              { text: "I feel like I'm failing.", featured: false },
+              { text: "No one truly understands.", featured: true },
+              { text: "I've lost who I was before this.", featured: false },
+              { text: "I can't enjoy anything anymore.", featured: false },
+            ].map((item, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: idx * 0.05, duration: 0.4 }}
+                className={`px-5 py-2.5 rounded-full shadow-sm border border-card ${
+                  item.featured
+                    ? "bg-gradient-to-r from-secondary/10 to-secondary/15 scale-105"
+                    : "bg-gradient-to-r from-primary/5 to-primary/10"
+                }`}
+              >
+                <p className={`font-medium text-sm ${item.featured ? "text-foreground" : "text-muted-foreground"}`}>
+                  "{item.text}"
+                </p>
+              </motion.div>
+            ))}
           </motion.div>
 
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-primary font-medium mt-6"
+            className="text-primary font-medium mt-8"
           >
             If any of this resonates — you've found a safe place.
           </motion.p>
