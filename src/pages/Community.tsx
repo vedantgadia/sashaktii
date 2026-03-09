@@ -88,7 +88,7 @@ const Community = () => {
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-xl">
-                <Link to="/free-resources">Start with Free Support <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link to="/free-resources">Explore the Toolkit <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary px-8 py-6 rounded-xl">
                 <Link to="/contact">Explore Programs</Link>
