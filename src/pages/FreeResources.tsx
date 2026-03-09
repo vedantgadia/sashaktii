@@ -146,7 +146,7 @@ const FreeResources = () => {
         <div className="container mx-auto max-w-5xl">
           {/* Gradient accent line */}
           <div className="h-1 w-full rounded-full bg-gradient-to-r from-primary via-secondary to-accent mb-10" />
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-4">
+          <motion.div initial="hidden" animate="visible" variants={stagger} className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-4">
             <div>
               <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-3">
                 What's Inside Your<br />Toolkit
