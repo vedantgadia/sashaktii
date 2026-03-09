@@ -27,7 +27,8 @@ const Footer = () => {
             <ul className="space-y-2.5">
               {[
                 { label: "About Archana", path: "/about" },
-                { label: "Work With Me", path: "/contact                { label: "Our Framework", path: "/framework" },
+                { label: "Work With Me", path: "/contact" },
+                { label: "Our Framework", path: "/framework" },
                 { label: "Community", path: "/community" },
                 { label: "Success Stories", path: "/testimonials" },
               ].map((link) => (
