@@ -9,6 +9,10 @@ import logoPinkLotus from "@/assets/logo-pink-lotus.png";
 import archanaHero from "@/assets/archana-hero.jpg";
 import archanaProfessional from "@/assets/archana-professional.jpg";
 import archanaSeated from "@/assets/archana-seated.jpg";
+import frameworkStabilize from "@/assets/framework-stabilize.jpg";
+import frameworkStrengthen from "@/assets/framework-strengthen.jpg";
+import frameworkAlign from "@/assets/framework-align.jpg";
+import frameworkBloom from "@/assets/framework-bloom.jpg";
 
 import { fadeInUp, stagger } from "@/lib/animations";
 
@@ -42,25 +46,25 @@ const Index = () => {
     {
       title: "Stabilize",
       desc: "Restore calm, process grief, and find your footing.",
-      image: "https://images.unsplash.com/photo-1588880331179-bc9b93a8cb65?auto=format&fit=crop&q=80",
+      image: frameworkStabilize,
       color: "from-primary/90"
     },
     {
       title: "Strengthen",
       desc: "Rebuild resilience, boundaries, and self-trust.",
-      image: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&q=80",
+      image: frameworkStrengthen,
       color: "from-accent/90"
     },
     {
       title: "Align",
       desc: "Connect with your intuition and authentic desires.",
-      image: "https://images.unsplash.com/photo-1528319725582-ddc096101511?auto=format&fit=crop&q=80",
+      image: frameworkAlign,
       color: "from-foreground/90"
     },
     {
       title: "Bloom",
       desc: "Embrace your journey with renewed purpose and joy.",
-      image: "https://images.unsplash.com/photo-1496062031456-07b8f162a322?auto=format&fit=crop&q=80",
+      image: frameworkBloom,
       color: "from-primary/90"
     }
   ];
