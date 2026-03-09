@@ -450,7 +450,7 @@ const Index = () => {
       </section>
 
       {/* ===== TESTIMONIALS — Carousel ===== */}
-      <section className="py-20 bg-card overflow-hidden">
+      <section className="py-14 bg-card overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
