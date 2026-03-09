@@ -196,15 +196,14 @@ const About = () => {
             </motion.div>
 
             {/* Right column – decorative images (sticky) */}
-            <motion.div
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={stagger}
-              className="lg:col-span-5 hidden lg:block"
-            >
+            <div className="lg:col-span-5 hidden lg:block">
               <div className="sticky top-28 space-y-6">
-                <motion.div variants={fadeInUp} className="relative">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.3 }}
+                  className="relative"
+                >
                   <div className="rounded-2xl overflow-hidden shadow-sm border border-accent/20">
                     <img
                       src={storyHealingEssentials}
@@ -214,7 +213,12 @@ const About = () => {
                   </div>
                   <p className="text-xs text-muted-foreground mt-2 italic">Sacred Nourishment</p>
                 </motion.div>
-                <motion.div variants={fadeInUp} className="relative">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.5 }}
+                  className="relative"
+                >
                   <div className="rounded-2xl overflow-hidden shadow-sm border border-accent/20">
                     <img
                       src={storyHealingPath}
@@ -225,7 +229,7 @@ const About = () => {
                   <p className="text-xs text-muted-foreground mt-2 italic">Where Healing Begins</p>
                 </motion.div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
       </section>
