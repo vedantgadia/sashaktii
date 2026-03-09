@@ -107,11 +107,10 @@ const About = () => {
         id="my-story"
         className="relative py-20 lg:py-32 px-4 overflow-hidden bg-card"
       >
-        {/* Top decorative line */}
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
-        <div className="container mx-auto max-w-4xl relative z-10">
-          {/* Centered heading with decorative line */}
+        <div className="container mx-auto max-w-6xl relative z-10">
+          {/* Centered heading */}
           <motion.div
             initial="hidden"
             whileInView="visible"
@@ -121,92 +120,105 @@ const About = () => {
           >
             <motion.h2
               variants={fadeInUp}
-              className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-6"
+              className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-4"
             >
               The Heart Behind SaShaktii
             </motion.h2>
-            <motion.div variants={fadeInUp} className="w-24 h-px bg-border mx-auto" />
+            <motion.div variants={fadeInUp} className="w-24 h-0.5 bg-secondary/30 mx-auto" />
           </motion.div>
 
-          {/* Drop-cap opening paragraph */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="max-w-3xl mx-auto mb-16"
-          >
-            <p className="text-muted-foreground leading-relaxed first-letter:text-5xl first-letter:font-heading first-letter:font-bold first-letter:text-foreground first-letter:float-left first-letter:mr-3 first-letter:mt-1">
-              For years, I walked the sterile corridors of fertility clinics. I
-              knew the weight of hope held in a syringe and the crushing silence
-              of another failed cycle. My identity had become a series of
-              appointments, hormones, and the singular, painful question:{" "}
-              <span className="italic text-primary font-medium">Why not me?</span>
-            </p>
-          </motion.div>
-
-          {/* Blockquote + Image side by side */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="grid md:grid-cols-2 gap-8 lg:gap-12 items-center mb-16"
-          >
-            <motion.div variants={fadeInUp}>
-              <blockquote className="relative glass-card rounded-2xl px-8 py-10 md:px-10 md:py-12">
-                <span className="absolute -top-5 left-6 text-6xl text-secondary/20 font-heading leading-none select-none">
-                  "
-                </span>
-                <p className="text-lg md:text-xl font-heading italic text-foreground leading-relaxed">
-                  My fertility journey wasn't just about medical cycles; it was
-                  about rediscovering my own wholeness.
+          {/* Two-column: narrative left, decorative images right */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            {/* Left column – narrative */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="lg:col-span-7 space-y-12"
+            >
+              {/* Drop-cap opening */}
+              <motion.div variants={fadeInUp}>
+                <p className="text-lg text-muted-foreground leading-relaxed first-letter:text-6xl first-letter:font-heading first-letter:text-secondary first-letter:mr-3 first-letter:float-left first-letter:mt-2">
+                  For years, I walked the sterile corridors of fertility clinics. I
+                  knew the weight of hope held in a syringe and the crushing silence
+                  of another failed cycle. My identity had become a series of
+                  appointments, hormones, and the singular, painful question:{" "}
+                  <span className="italic text-secondary font-medium">Why not me?</span>
                 </p>
-                <span className="absolute -bottom-5 right-6 text-6xl text-secondary/20 font-heading leading-none select-none rotate-180">
-                  "
-                </span>
-              </blockquote>
-            </motion.div>
-            <motion.div variants={fadeInUp}>
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-sm border border-accent/20">
-                <img
-                  src={archanaCasual}
-                  alt="Archana's journey"
-                  className="w-full h-full object-cover"
-                  style={{ filter: "sepia(0.3) contrast(0.9) brightness(1.05)" }}
-                />
-              </div>
-            </motion.div>
-          </motion.div>
+              </motion.div>
 
-          {/* Continuation paragraphs */}
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="max-w-3xl mx-auto space-y-6 mb-16"
-          >
-            <motion.p variants={fadeInUp} className="text-muted-foreground leading-relaxed">
-              After numerous treatments and the profound emotional toll of
-              infertility, I reached a breaking point. But in that breakdown, I
-              found an opening. I realized that the medical aspect is only one
-              piece of the puzzle. The woman — her spirit, her emotions, her
-              nervous system — was being left behind in the pursuit of a result.
-            </motion.p>
-            <motion.p variants={fadeInUp} className="text-muted-foreground leading-relaxed">
-              SaShaktii was born from this realization. I saw a desperate need to
-              provide emotional safety and holistic support for women navigating
-              their own paths to motherhood.
-            </motion.p>
-            <motion.p variants={fadeInUp} className="text-muted-foreground leading-relaxed">
-              I decided to stop being a "patient" and started becoming a woman
-              again. I integrated ancient wisdom with modern psychological tools,
-              and for the first time in years, I felt whole. Now, my life's work
-              is to ensure no woman has to walk this path feeling broken, alone,
-              or defined solely by her fertility status.
-            </motion.p>
-          </motion.div>
+              {/* Blockquote + small image */}
+              <motion.div variants={fadeInUp} className="flex flex-col md:flex-row gap-8 items-center">
+                <div className="flex-1 italic font-heading text-xl md:text-2xl text-foreground/80 border-l-4 border-secondary pl-8">
+                  "My fertility journey wasn't just about medical cycles; it was
+                  about rediscovering my own wholeness."
+                </div>
+                <div className="w-full md:w-1/2">
+                  <img
+                    src={archanaCasual}
+                    alt="Healing environment"
+                    className="rounded-2xl shadow-sm border border-accent/20 w-full"
+                    style={{ filter: "sepia(0.3) contrast(0.9) brightness(1.05)" }}
+                  />
+                </div>
+              </motion.div>
+
+              {/* Continuation */}
+              <motion.p variants={fadeInUp} className="text-lg text-muted-foreground leading-relaxed">
+                After numerous treatments and the profound emotional toll of
+                infertility, I reached a breaking point. But in that breakdown, I
+                found an opening. I realized that the medical aspect is only one
+                piece of the puzzle. The woman — her spirit, her emotions, her
+                nervous system — was being left behind in the pursuit of a result.
+              </motion.p>
+
+              {/* Highlighted callout */}
+              <motion.div
+                variants={fadeInUp}
+                className="bg-accent/[0.07] p-8 rounded-3xl border border-accent/10 italic text-foreground font-medium leading-relaxed"
+              >
+                SaShaktii was born from this realization. I saw a desperate need to
+                provide emotional safety and holistic support for women navigating
+                their own paths to motherhood.
+              </motion.div>
+
+              {/* Final paragraph */}
+              <motion.p variants={fadeInUp} className="text-lg text-muted-foreground leading-relaxed">
+                I decided to stop being a "patient" and started becoming a woman
+                again. I integrated ancient wisdom with modern psychological tools,
+                and for the first time in years, I felt whole. Now, my life's work
+                is to ensure no woman has to walk this path feeling broken, alone,
+                or defined solely by her fertility status.
+              </motion.p>
+            </motion.div>
+
+            {/* Right column – decorative images */}
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="lg:col-span-5 space-y-6 hidden lg:block"
+            >
+              <motion.div variants={fadeInUp} className="relative">
+                <div className="rounded-2xl overflow-hidden shadow-sm border border-accent/20">
+                  <img
+                    src={archanaSeated}
+                    alt="Session essentials"
+                    className="w-full aspect-[4/3] object-cover"
+                    style={{ filter: "sepia(0.3) contrast(0.9) brightness(1.05)" }}
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground mt-2 italic">Session Essentials</p>
+              </motion.div>
+              <motion.div variants={fadeInUp} className="relative ml-8">
+                <div className="rounded-2xl overflow-hidden border border-accent/20 bg-accent/10 aspect-[4/3] flex items-center justify-center">
+                  <p className="text-sm text-muted-foreground italic font-heading">Where healing begins</p>
+                </div>
+              </motion.div>
+            </motion.div>
+          </div>
         </div>
       </section>
 
