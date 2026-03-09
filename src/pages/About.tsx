@@ -12,6 +12,7 @@ import archanaSeated from "@/assets/archana-seated.jpg";
 import archanaHero from "@/assets/archana-hero.jpg";
 import storyHealingEssentials from "@/assets/story-healing-essentials.jpg";
 import storyLotusAbstract from "@/assets/story-lotus-abstract.jpg";
+import storyHealingPath from "@/assets/story-healing-path.jpg";
 
 const About = () => {
   return (
@@ -213,9 +214,14 @@ const About = () => {
                 <p className="text-xs text-muted-foreground mt-2 italic">Healing Essentials</p>
               </motion.div>
               <motion.div variants={fadeInUp} className="relative ml-8">
-                <div className="rounded-2xl overflow-hidden border border-accent/20 bg-accent/10 aspect-[4/3] flex items-center justify-center">
-                  <p className="text-sm text-muted-foreground italic font-heading">Where healing begins</p>
+                <div className="rounded-2xl overflow-hidden border border-accent/20">
+                  <img
+                    src={storyHealingPath}
+                    alt="A winding path through wildflowers — where healing begins"
+                    className="w-full aspect-[4/3] object-cover"
+                  />
                 </div>
+                <p className="text-xs text-muted-foreground mt-2 italic">Where healing begins</p>
               </motion.div>
             </motion.div>
           </div>
