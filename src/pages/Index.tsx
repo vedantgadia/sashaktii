@@ -395,8 +395,7 @@ const Index = () => {
                 <h3 className="text-3xl font-heading text-primary-foreground mb-3">{step.title}</h3>
                 <p className="text-primary-foreground/90 mb-6 text-sm leading-relaxed max-w-[200px]">{step.desc}</p>
                 <Link
-                  to="/contact"
-                  className="bg-card/20 hover:bg-card/30 backdrop-blur-sm text-primary-foreground border border-primary-foreground/50 px-6 py-2 rounded-full text-sm font-medium transition-colors"
+                  to="/contact               className="bg-card/20 hover:bg-card/30 backdrop-blur-sm text-primary-foreground border border-primary-foreground/50 px-6 py-2 rounded-full text-sm font-medium transition-colors"
                 >
                   Find Out More →
                 </Link>
@@ -435,8 +434,7 @@ const Index = () => {
           >
             {[
               { icon: Flower2, title: "Free Toolkit", desc: "Download our comprehensive guide to navigating the emotional complexities of fertility treatments.", path: "/free-resources" },
-              { icon: Shield, title: "1-on-1 Coaching", desc: "Personalized coaching sessions tailored to your unique journey and emotional needs.", path: "/work-with-me" },
-              { icon: Users, title: "Community Support", desc: "Join our supportive community of women who truly understand what you're going through.", path: "/community" }
+              { icon: Shield, title: "1-on-1 Coaching", desc: "Personalized coaching sessions tailored to your unique journey and emotional needs.", path: "/work-contact              { icon: Users, title: "Community Support", desc: "Join our supportive community of women who truly understand what you're going through.", path: "/community" }
             ].map((service, idx) => (
               <motion.div key={idx} variants={fadeInUp} className="bg-card rounded-3xl p-8 shadow-lg border border-border/30 hover:-translate-y-1 transition-transform duration-300">
                 <div className="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6">

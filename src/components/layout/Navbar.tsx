@@ -9,10 +9,8 @@ import logoCombined from "@/assets/logo-combined.png";
 const navLinks = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },
-  { label: "Work With Me", path: "/work-with-me" },
   { label: "Free Support", path: "/free-resources" },
   { label: "Community", path: "/community" },
-  { label: "Blog", path: "/blog" },
   { label: "Contact", path: "/contact" },
 ];
 

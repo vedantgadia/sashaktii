@@ -27,8 +27,7 @@ const Footer = () => {
             <ul className="space-y-2.5">
               {[
                 { label: "About Archana", path: "/about" },
-                { label: "Work With Me", path: "/contact" },
-                { label: "Our Framework", path: "/framework" },
+                { label: "Work With Me", path: "/contact                { label: "Our Framework", path: "/framework" },
                 { label: "Community", path: "/community" },
                 { label: "Success Stories", path: "/testimonials" },
               ].map((link) => (
@@ -49,8 +48,7 @@ const Footer = () => {
                 { label: "Free Resources", path: "/free-resources" },
                 { label: "Webinar", path: "/webinar" },
                 { label: "Emotional Mapping Call", path: "/emotional-mapping-call" },
-                { label: "Blog", path: "/blog" },
-                { label: "FAQ", path: "/faq" },
+                { label: "Blog", path: "/blog"contact                { label: "FAQ", path: "/faq" },
                 { label: "Contact", path: "/contact" },
               ].map((link) => (
                 <li key={link.path}>
