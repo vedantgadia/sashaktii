@@ -381,9 +381,6 @@ const About = () => {
         </div>
       </section>
 
-      {/* ═══════════════ DIVIDER LINE ═══════════════ */}
-      <div className="w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
-
       {/* ═══════════════ CTA — WHAT I WANT YOU TO KNOW ═══════════════ */}
       <section className="relative py-24 lg:py-36 px-4 overflow-hidden">
         {/* Soft radial glow */}
@@ -395,33 +392,40 @@ const About = () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="text-center"
+            className="relative bg-card rounded-3xl border border-border/60 shadow-[var(--shadow-soft)] px-8 py-14 md:px-14 md:py-20 overflow-hidden"
           >
+            {/* Top gradient accent bar */}
+            <div className="absolute top-0 left-0 w-full h-1.5 bg-gradient-to-r from-primary via-secondary to-accent" />
+
+            {/* Decorative quote marks */}
+            <span className="absolute top-10 left-8 md:left-12 text-5xl font-heading text-secondary/30 leading-none select-none">"</span>
+            <span className="absolute bottom-16 right-8 md:right-12 text-5xl font-heading text-secondary/30 leading-none select-none">"</span>
+
             <motion.h2
               variants={fadeInUp}
-              className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-12"
+              className="text-3xl md:text-4xl lg:text-5xl font-heading font-bold text-foreground mb-12 text-center"
             >
               What I Want You To Know
             </motion.h2>
 
             {/* Italic paragraphs */}
-            <motion.div variants={fadeInUp} className="space-y-6 mb-12 max-w-2xl mx-auto">
+            <motion.div variants={fadeInUp} className="space-y-8 mb-14 max-w-2xl mx-auto text-center">
               <p className="text-base md:text-lg font-heading italic text-foreground/80 leading-relaxed">
                 If you are reading this and feeling exhausted, if your heart
                 feels heavy with the wait, I want you to take a deep breath.
               </p>
-              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              <p className="text-base md:text-lg font-heading italic text-foreground/80 leading-relaxed">
                 You are more than your biological clock. You are more than a
                 medical report. You are a powerful, divine woman who deserves to
                 feel peace, regardless of where you are on your path.
               </p>
-              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+              <p className="text-base md:text-lg font-heading italic text-foreground/80 leading-relaxed">
                 I am here to walk beside you. Not as a distant expert, but as a
                 sister who found the way out of the darkness and into the light.
               </p>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="space-y-4">
+            <motion.div variants={fadeInUp} className="space-y-4 text-center">
               <Button
                 asChild
                 size="lg"
@@ -429,7 +433,6 @@ const About = () => {
               >
                 <Link to="/emotional-mapping-call">
                   Let's Connect Personally
-                  <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
               <p className="text-xs text-muted-foreground tracking-[0.2em] uppercase">
