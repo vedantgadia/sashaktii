@@ -105,7 +105,7 @@ const About = () => {
       {/* ═══════════════ NARRATIVE STORY ═══════════════ */}
       <section
         id="my-story"
-        className="relative py-20 lg:py-32 px-4 overflow-hidden bg-card"
+        className="relative py-20 lg:py-32 px-4 overflow-hidden bg-card scroll-mt-24"
       >
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-border to-transparent" />
 
