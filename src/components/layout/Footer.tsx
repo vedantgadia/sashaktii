@@ -49,7 +49,8 @@ const Footer = () => {
                 { label: "Free Resources", path: "/free-resources" },
                 { label: "Webinar", path: "/webinar" },
                 { label: "Emotional Mapping Call", path: "/emotional-mapping-call" },
-                { label: "Blog", path: "/blog"contact                { label: "FAQ", path: "/faq" },
+                { label: "Blog", path: "/contact" },
+                { label: "FAQ", path: "/faq" },
                 { label: "Contact", path: "/contact" },
               ].map((link) => (
                 <li key={link.path}>

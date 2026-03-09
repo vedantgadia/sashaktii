@@ -435,7 +435,8 @@ const Index = () => {
           >
             {[
               { icon: Flower2, title: "Free Toolkit", desc: "Download our comprehensive guide to navigating the emotional complexities of fertility treatments.", path: "/free-resources" },
-              { icon: Shield, title: "1-on-1 Coaching", desc: "Personalized coaching sessions tailored to your unique journey and emotional needs.", path: "/work-contact              { icon: Users, title: "Community Support", desc: "Join our supportive community of women who truly understand what you're going through.", path: "/community" }
+              { icon: Shield, title: "1-on-1 Coaching", desc: "Personalized coaching sessions tailored to your unique journey and emotional needs.", path: "/contact" },
+              { icon: Users, title: "Community Support", desc: "Join our supportive community of women who truly understand what you're going through.", path: "/community" }
             ].map((service, idx) => (
               <motion.div key={idx} variants={fadeInUp} className="bg-card rounded-3xl p-8 shadow-lg border border-border/30 hover:-translate-y-1 transition-transform duration-300">
                 <div className="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6">
