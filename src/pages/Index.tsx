@@ -558,7 +558,7 @@ const Index = () => {
       </section>
 
       {/* ===== FOUNDER ===== */}
-      <section className="py-24 bg-gradient-to-b from-background to-muted relative overflow-hidden">
+      <section className="py-16 bg-gradient-to-b from-background to-muted relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
           <Flower2 className="w-[800px] h-[800px]" />
         </div>
