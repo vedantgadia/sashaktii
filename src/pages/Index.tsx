@@ -403,7 +403,7 @@ const Index = () => {
       </section>
 
       {/* ===== What SaShaktii Helps With ===== */}
-      <section className="py-16 md:py-24 bg-background px-4">
+      <section className="py-12 md:py-16 bg-background px-4">
         <div className="container mx-auto max-w-5xl">
           <motion.div
             initial="hidden"
