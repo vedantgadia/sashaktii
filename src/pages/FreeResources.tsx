@@ -17,62 +17,62 @@ import toolkitPartner from "@/assets/toolkit-partner-support.jpg";
 import toolkitMapping from "@/assets/toolkit-emotional-mapping.jpg";
 
 const resources = [
-  {
-    image: toolkitAudio,
-    badge: "Audio Guide",
-    badgeColor: "bg-primary text-primary-foreground",
-    title: "Anxiety Reset Audio",
-    desc: "Calming vocal guidance for instant peace during high-stress moments.",
-    meta: "5 Minutes",
-    metaIcon: Clock,
-    actionIcon: Play,
-    large: true,
-  },
-  {
-    image: toolkitTww,
-    badge: "PDF Guide",
-    badgeColor: "bg-accent text-accent-foreground",
-    title: "Two-Week Wait Survival Guide",
-    desc: "Mindful strategies for navigating the emotional peaks and valleys of the hardest 14 days.",
-    meta: "Digital Guide",
-    metaIcon: FileText,
-    actionIcon: Download,
-    large: true,
-  },
-  {
-    image: toolkitSelfBlame,
-    badge: "Worksheet",
-    badgeColor: "bg-primary text-primary-foreground",
-    title: "Self-Blame Release",
-    desc: "Reflective prompts designed to foster self-compassion.",
-    meta: "Printable",
-    metaIcon: FileText,
-    actionIcon: FileText,
-    large: false,
-  },
-  {
-    image: toolkitPartner,
-    badge: "Relationship",
-    badgeColor: "bg-secondary text-secondary-foreground",
-    title: "Partner Support",
-    desc: "Strengthening your bond and communication during TTC.",
-    meta: "Support Guide",
-    metaIcon: Heart,
-    actionIcon: Users,
-    large: false,
-  },
-  {
-    image: toolkitMapping,
-    badge: "Quiz",
-    badgeColor: "bg-accent text-accent-foreground",
-    title: "Emotional Mapping",
-    desc: "Discover your unique emotional landscape with tailored tips.",
-    meta: "5 Minute Quiz",
-    metaIcon: Clock,
-    actionIcon: ChevronRight,
-    large: false,
-  },
-];
+{
+  image: toolkitAudio,
+  badge: "Audio Guide",
+  badgeColor: "bg-primary text-primary-foreground",
+  title: "Anxiety Reset Audio",
+  desc: "Calming vocal guidance for instant peace during high-stress moments.",
+  meta: "5 Minutes",
+  metaIcon: Clock,
+  actionIcon: Play,
+  large: true
+},
+{
+  image: toolkitTww,
+  badge: "PDF Guide",
+  badgeColor: "bg-accent text-accent-foreground",
+  title: "Two-Week Wait Survival Guide",
+  desc: "Mindful strategies for navigating the emotional peaks and valleys of the hardest 14 days.",
+  meta: "Digital Guide",
+  metaIcon: FileText,
+  actionIcon: Download,
+  large: true
+},
+{
+  image: toolkitSelfBlame,
+  badge: "Worksheet",
+  badgeColor: "bg-primary text-primary-foreground",
+  title: "Self-Blame Release",
+  desc: "Reflective prompts designed to foster self-compassion.",
+  meta: "Printable",
+  metaIcon: FileText,
+  actionIcon: FileText,
+  large: false
+},
+{
+  image: toolkitPartner,
+  badge: "Relationship",
+  badgeColor: "bg-secondary text-secondary-foreground",
+  title: "Partner Support",
+  desc: "Strengthening your bond and communication during TTC.",
+  meta: "Support Guide",
+  metaIcon: Heart,
+  actionIcon: Users,
+  large: false
+},
+{
+  image: toolkitMapping,
+  badge: "Quiz",
+  badgeColor: "bg-accent text-accent-foreground",
+  title: "Emotional Mapping",
+  desc: "Discover your unique emotional landscape with tailored tips.",
+  meta: "5 Minute Quiz",
+  metaIcon: Clock,
+  actionIcon: ChevronRight,
+  large: false
+}];
+
 
 const FreeResources = () => {
   const [form, setForm] = useState({ first_name: "", email: "" });
@@ -87,14 +87,14 @@ const FreeResources = () => {
     const { error } = await supabase.from("newsletter_subscribers").insert({ email: form.email.trim(), first_name: form.first_name.trim(), source: "toolkit" });
     if (error) {
       setSubmitting(false);
-      if (error.code === "23505") toast.success("You already have access! Check your email. 💛");
-      else toast.error("Something went wrong. Please try again.");
+      if (error.code === "23505") toast.success("You already have access! Check your email. 💛");else
+      toast.error("Something went wrong. Please try again.");
       return;
     }
 
     const fullPhone = `${countryCode} ${phone.trim()}`;
     await supabase.functions.invoke("send-email", {
-      body: { type: "toolkit", data: { first_name: form.first_name.trim(), email: form.email.trim(), phone: fullPhone } },
+      body: { type: "toolkit", data: { first_name: form.first_name.trim(), email: form.email.trim(), phone: fullPhone } }
     });
 
     setSubmitting(false);
@@ -116,8 +116,8 @@ const FreeResources = () => {
             initial="hidden"
             animate="visible"
             variants={stagger}
-            className="bg-card/90 backdrop-blur-sm rounded-2xl shadow-lg border border-border/50 px-8 py-12 md:px-16 md:py-16 max-w-xl text-center"
-          >
+            className="bg-card/90 backdrop-blur-sm rounded-2xl shadow-lg border border-border/50 px-8 py-12 md:px-16 md:py-16 max-w-xl text-center">
+            
             <motion.p variants={fadeInUp} className="text-xs font-medium text-primary tracking-[0.25em] uppercase mb-6 flex items-center justify-center gap-2">
               <span>✦</span> Your Sacred Space
             </motion.p>
@@ -148,8 +148,8 @@ const FreeResources = () => {
           <div className="h-1 w-full rounded-full bg-gradient-to-r from-primary via-secondary to-accent mb-10" />
           <motion.div initial="hidden" animate="visible" variants={stagger} className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-4">
             <div>
-              <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-3">
-                What's Inside Your<br />Toolkit
+              <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-3">What's Inside Your Toolkit
+                <br />Toolkit
               </motion.h2>
               <motion.p variants={fadeInUp} className="text-muted-foreground max-w-md">
                 Curated resources to nourish your nervous system and bring peace to the process.
@@ -164,8 +164,8 @@ const FreeResources = () => {
 
           {/* Top row — 2 large cards */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-            {resources.filter(r => r.large).map((item, i) => (
-              <motion.div key={i} variants={fadeInUp} className="bg-card rounded-2xl border border-border/50 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            {resources.filter((r) => r.large).map((item, i) =>
+            <motion.div key={i} variants={fadeInUp} className="bg-card rounded-2xl border border-border/50 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                 <div className="relative h-56 md:h-64 overflow-hidden">
                   <img src={item.image} alt={item.title} className="w-full h-full object-cover" loading="lazy" />
                   <span className={`absolute top-4 left-4 text-xs font-semibold px-3 py-1 rounded-lg ${item.badgeColor}`}>
@@ -185,13 +185,13 @@ const FreeResources = () => {
                   </div>
                 </div>
               </motion.div>
-            ))}
+            )}
           </motion.div>
 
           {/* Bottom row — 3 smaller cards */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {resources.filter(r => !r.large).map((item, i) => (
-              <motion.div key={i} variants={fadeInUp} className="bg-card rounded-2xl border border-border/50 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+            {resources.filter((r) => !r.large).map((item, i) =>
+            <motion.div key={i} variants={fadeInUp} className="bg-card rounded-2xl border border-border/50 overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                 <div className="relative h-44 overflow-hidden">
                   <img src={item.image} alt={item.title} className="w-full h-full object-cover" loading="lazy" />
                   <span className={`absolute top-3 left-3 text-xs font-semibold px-3 py-1 rounded-lg ${item.badgeColor}`}>
@@ -211,7 +211,7 @@ const FreeResources = () => {
                   </div>
                 </div>
               </motion.div>
-            ))}
+            )}
           </motion.div>
         </div>
       </section>
@@ -259,17 +259,17 @@ const FreeResources = () => {
             <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">Coming Soon</motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground mb-10">More resources are being created for you.</motion.p>
             <motion.div variants={fadeInUp} className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-              {["TTC Emotional Wellness Workbook", "IVF Emotional Care Guide", "Miscarriage Healing Prompts", "Calm Waiting Ritual PDF"].map((item, i) => (
-                <div key={i} className="p-4 rounded-xl bg-background border border-border/50 text-sm text-muted-foreground">{item}</div>
-              ))}
+              {["TTC Emotional Wellness Workbook", "IVF Emotional Care Guide", "Miscarriage Healing Prompts", "Calm Waiting Ritual PDF"].map((item, i) =>
+              <div key={i} className="p-4 rounded-xl bg-background border border-border/50 text-sm text-muted-foreground">{item}</div>
+              )}
             </motion.div>
           </motion.div>
         </div>
       </section>
 
       <Footer />
-    </div>
-  );
+    </div>);
+
 };
 
 export default FreeResources;
