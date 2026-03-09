@@ -120,20 +120,20 @@ const Community = () => {
       </section>
 
       {/* What Members Experience */}
-      <section className="py-16 md:py-24 px-4 bg-card">
+      <section className="py-20 md:py-28 px-4 bg-card">
         <div className="container mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             {/* Left checklist */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-0">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2">
               {experienceData.map((item, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-3 py-5 border-b border-border/50"
+                  className="flex items-start gap-4 py-6 border-b border-border/40"
                 >
-                  <CheckCircle2 className="h-5 w-5 text-secondary mt-0.5 shrink-0" />
+                  <CheckCircle2 className="h-6 w-6 text-secondary mt-0.5 shrink-0" />
                   <div>
-                    <h4 className="font-heading font-bold text-foreground text-sm">{item.title}</h4>
-                    <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
+                    <h4 className="font-heading font-bold text-foreground text-base md:text-lg">{item.title}</h4>
+                    <p className="text-sm text-muted-foreground mt-1 leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               ))}
