@@ -122,13 +122,13 @@ const Community = () => {
       {/* What Members Experience */}
       <section className="py-20 md:py-28 px-4 bg-card">
         <div className="container mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
             {/* Left checklist */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
               {experienceData.map((item, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-4 py-6 border-b border-border/40"
+                  className="flex items-start gap-4 p-5 rounded-xl bg-background border border-border/60 shadow-[var(--shadow-soft)] hover:shadow-[var(--shadow-elevated)] transition-shadow duration-300"
                 >
                   <CheckCircle2 className="h-6 w-6 text-secondary mt-0.5 shrink-0" />
                   <div>
@@ -140,7 +140,7 @@ const Community = () => {
             </div>
 
             {/* Right content */}
-            <div>
+            <div className="lg:sticky lg:top-28">
               <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
                 What Members Experience
               </h2>
@@ -150,7 +150,7 @@ const Community = () => {
               <img
                 src={communityMeditation}
                 alt="Woman meditating in peaceful sunlight"
-                className="w-full rounded-2xl shadow-lg object-cover aspect-[4/3]"
+                className="w-full max-w-md rounded-2xl shadow-lg object-cover aspect-[4/3]"
               />
             </div>
           </div>
