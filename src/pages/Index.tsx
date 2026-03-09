@@ -395,7 +395,7 @@ const Index = () => {
                 <h3 className="text-3xl font-heading text-primary-foreground mb-3">{step.title}</h3>
                 <p className="text-primary-foreground/90 mb-6 text-sm leading-relaxed max-w-[200px]">{step.desc}</p>
                 <Link
-                  to="/work-with-me"
+                  to="/contact"
                   className="bg-card/20 hover:bg-card/30 backdrop-blur-sm text-primary-foreground border border-primary-foreground/50 px-6 py-2 rounded-full text-sm font-medium transition-colors"
                 >
                   Find Out More →
