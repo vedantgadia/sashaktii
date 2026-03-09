@@ -540,7 +540,7 @@ const Index = () => {
       </section>
 
       {/* ===== CTA BANNER ===== */}
-      <section className="py-20 bg-background px-4 sm:px-6 lg:px-8">
+      <section className="py-14 bg-background px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <div className="relative rounded-[2.5rem] overflow-hidden">
             <div className="absolute -inset-1 bg-gradient-to-r from-secondary via-accent to-secondary rounded-[3rem] blur opacity-30"></div>
