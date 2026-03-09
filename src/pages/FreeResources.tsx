@@ -156,7 +156,7 @@ const FreeResources = () => {
               </motion.p>
             </div>
             <motion.div variants={fadeInUp}>
-              <a href="#download" className="text-primary font-medium text-sm flex items-center gap-1 hover:gap-2 transition-all">
+              <a href="#download" className="text-primary font-semibold text-xs uppercase tracking-[0.15em] flex items-center gap-1.5 hover:gap-2.5 transition-all">
                 Explore All Resources <ArrowRight className="h-4 w-4" />
               </a>
             </motion.div>
