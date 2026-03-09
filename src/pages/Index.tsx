@@ -316,7 +316,7 @@ const Index = () => {
       </section>
 
       {/* ===== The Real Problem ===== */}
-      <section className="py-16 md:py-24 bg-card px-4">
+      <section className="py-12 md:py-16 bg-card px-4">
         <div className="container mx-auto max-w-4xl">
           <motion.div
             initial="hidden"
