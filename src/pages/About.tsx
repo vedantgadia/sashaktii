@@ -205,13 +205,12 @@ const About = () => {
               <motion.div variants={fadeInUp} className="relative">
                 <div className="rounded-2xl overflow-hidden shadow-sm border border-accent/20">
                   <img
-                    src={archanaSeated}
-                    alt="Session essentials"
+                    src={storyHealingEssentials}
+                    alt="Healing essentials — candles, botanicals, and grounding stones"
                     className="w-full aspect-[4/3] object-cover"
-                    style={{ filter: "sepia(0.3) contrast(0.9) brightness(1.05)" }}
                   />
                 </div>
-                <p className="text-xs text-muted-foreground mt-2 italic">Session Essentials</p>
+                <p className="text-xs text-muted-foreground mt-2 italic">Healing Essentials</p>
               </motion.div>
               <motion.div variants={fadeInUp} className="relative ml-8">
                 <div className="rounded-2xl overflow-hidden border border-accent/20 bg-accent/10 aspect-[4/3] flex items-center justify-center">
