@@ -170,7 +170,7 @@ const Index = () => {
       </section>
 
       {/* ===== QUOTES — Floating Bubbles ===== */}
-      <section className="py-24 bg-card relative overflow-hidden">
+      <section className="py-16 bg-card relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
@@ -231,7 +231,7 @@ const Index = () => {
       </section>
 
       {/* ===== WHO THIS IS FOR — Staggered Cards ===== */}
-      <section className="py-24 lg:py-32 bg-background relative overflow-hidden">
+      <section className="py-16 lg:py-20 bg-background relative overflow-hidden">
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
           <div className="absolute -top-[10%] -right-[5%] w-[500px] h-[500px] rounded-full bg-secondary/5 blur-3xl" />
           <div className="absolute top-[40%] -left-[10%] w-[600px] h-[600px] rounded-full bg-primary/5 blur-3xl" />
@@ -316,7 +316,7 @@ const Index = () => {
       </section>
 
       {/* ===== The Real Problem ===== */}
-      <section className="py-16 md:py-24 bg-card px-4">
+      <section className="py-12 md:py-16 bg-card px-4">
         <div className="container mx-auto max-w-4xl">
           <motion.div
             initial="hidden"
@@ -358,7 +358,7 @@ const Index = () => {
       </section>
 
       {/* ===== FRAMEWORK — Full-bleed Panels ===== */}
-      <section className="py-20 bg-card">
+      <section className="py-14 bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center">
           <motion.div
             initial="hidden"
@@ -403,7 +403,7 @@ const Index = () => {
       </section>
 
       {/* ===== What SaShaktii Helps With ===== */}
-      <section className="py-16 md:py-24 bg-background px-4">
+      <section className="py-12 md:py-16 bg-background px-4">
         <div className="container mx-auto max-w-5xl">
           <motion.div
             initial="hidden"
@@ -450,7 +450,7 @@ const Index = () => {
       </section>
 
       {/* ===== TESTIMONIALS — Carousel ===== */}
-      <section className="py-20 bg-card overflow-hidden">
+      <section className="py-14 bg-card overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial="hidden"
@@ -540,7 +540,7 @@ const Index = () => {
       </section>
 
       {/* ===== CTA BANNER ===== */}
-      <section className="py-20 bg-background px-4 sm:px-6 lg:px-8">
+      <section className="py-14 bg-background px-4 sm:px-6 lg:px-8">
         <div className="max-w-5xl mx-auto">
           <div className="relative rounded-[2.5rem] overflow-hidden">
             <div className="absolute -inset-1 bg-gradient-to-r from-secondary via-accent to-secondary rounded-[3rem] blur opacity-30"></div>
@@ -558,7 +558,7 @@ const Index = () => {
       </section>
 
       {/* ===== FOUNDER ===== */}
-      <section className="py-24 bg-gradient-to-b from-background to-muted relative overflow-hidden">
+      <section className="py-16 bg-gradient-to-b from-background to-muted relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
           <Flower2 className="w-[800px] h-[800px]" />
         </div>
@@ -601,7 +601,7 @@ const Index = () => {
       </section>
 
       {/* ===== FINAL CTA ===== */}
-      <section className="py-20 md:py-28 bg-primary/5 px-4">
+      <section className="py-14 md:py-20 bg-primary/5 px-4">
         <div className="container mx-auto max-w-3xl text-center">
           <motion.div
             initial="hidden"
