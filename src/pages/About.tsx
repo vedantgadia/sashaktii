@@ -333,7 +333,7 @@ const About = () => {
                   {
                     icon: Brain,
                     color: "bg-primary/15 text-primary",
-                    title: "NLP Practitioner",
+                    title: "Master NLP Practitioner",
                     desc: "Neuro-Linguistic Programming for mindset shifts and cognitive reframing.",
                   },
                   {
