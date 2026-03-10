@@ -692,7 +692,7 @@ const Index = () => {
                 <img
                   src={archanaCasual}
                   alt="Archana Khemka"
-                  className="w-full h-full move-down object-cover object-[center_15%]"
+                  className="w-full h-full pt-10 object-cover object-[center_15%]"
                 />
               </div>
             </motion.div>
