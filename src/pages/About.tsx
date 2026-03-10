@@ -368,7 +368,7 @@ const About = () => {
 
             {/* Right – Image */}
             <motion.div variants={fadeInUp} className="relative">
-              <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-[var(--shadow-elevated)] border-2 border-accent/25 bg-card p-4 flex items-center justify-center">
+              <div className="rounded-2xl overflow-hidden shadow-[var(--shadow-elevated)] border-2 border-accent/25 bg-card p-3 flex items-center justify-center">
                 <img
                   src={certificateNlp}
                   alt="Licensed Master Practitioner of Neuro-Linguistic Programming Certificate"
