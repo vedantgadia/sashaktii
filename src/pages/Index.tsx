@@ -590,9 +590,9 @@ const Index = () => {
             <motion.div variants={fadeInUp} className="w-full md:w-1/2">
               <div className="relative rounded-t-full rounded-b-[3rem] overflow-hidden aspect-[4/5] shadow-2xl border-8 border-card">
                  <img
-                   src={archanaSeated}
+                   src={archanaCasual}
                    alt="Archana Khemka"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-[center_15%]"
                 />
               </div>
             </motion.div>
