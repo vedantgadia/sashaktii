@@ -9,6 +9,7 @@ import logoPinkLotus from "@/assets/logo-pink-lotus.png";
 import archanaHero from "@/assets/archana-hero.jpg";
 import archanaProfessional from "@/assets/archana-professional.jpg";
 import archanaSeated from "@/assets/archana-seated.jpg";
+import archanaCasual from "@/assets/archana-casual.jpg";
 import frameworkStabilize from "@/assets/framework-stabilize.jpg";
 import frameworkStrengthen from "@/assets/framework-strengthen.jpg";
 import frameworkAlign from "@/assets/framework-align.jpg";
@@ -590,9 +591,9 @@ const Index = () => {
             <motion.div variants={fadeInUp} className="w-full md:w-1/2">
               <div className="relative rounded-t-full rounded-b-[3rem] overflow-hidden aspect-[4/5] shadow-2xl border-8 border-card">
                  <img
-                   src={archanaSeated}
+                   src={archanaCasual}
                    alt="Archana Khemka"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover object-[center_15%]"
                 />
               </div>
             </motion.div>
