@@ -9,6 +9,7 @@ import logoPinkLotus from "@/assets/logo-pink-lotus.png";
 import archanaHero from "@/assets/archana-hero.jpg";
 import archanaProfessional from "@/assets/archana-professional.jpg";
 import archanaSeated from "@/assets/archana-seated.jpg";
+import archanaCasual from "@/assets/archana-casual.jpg";
 import frameworkStabilize from "@/assets/framework-stabilize.jpg";
 import frameworkStrengthen from "@/assets/framework-strengthen.jpg";
 import frameworkAlign from "@/assets/framework-align.jpg";
