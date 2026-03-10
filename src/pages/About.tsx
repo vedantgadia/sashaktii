@@ -8,7 +8,7 @@ import Footer from "@/components/layout/Footer";
 import { fadeInUp, stagger } from "@/lib/animations";
 import archanaCasual from "@/assets/archana-casual.jpg";
 import archanaProfessional from "@/assets/archana-professional.jpg";
-import certificateNlp from "@/assets/certificate-nlp.jpg";
+import certificateNlp from "@/assets/certificate-nlp.png";
 import archanaSeated from "@/assets/archana-seated.jpg";
 import archanaHero from "@/assets/archana-hero.jpg";
 import storyHealingEssentials from "@/assets/story-healing-essentials.jpg";
