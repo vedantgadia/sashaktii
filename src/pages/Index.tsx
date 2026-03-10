@@ -90,6 +90,13 @@ const Index = () => {
       desc: "A gentle space for the bereaved. Honoring your loss and healing the heart with absolute compassion.",
       bg: "bg-gradient-to-br from-secondary/5 to-card",
       iconBg: "bg-secondary/10"
+    },
+    {
+      icon: <Brain className="w-7 h-7 text-primary" fill="currentColor" />,
+      title: "Emotionally Exhausted & Confused",
+      desc: "When the overwhelm takes over and you don't know what to feel anymore. A space to find clarity and calm.",
+      bg: "bg-gradient-to-br from-primary/5 to-card",
+      iconBg: "bg-primary/10"
     }
   ];
 
