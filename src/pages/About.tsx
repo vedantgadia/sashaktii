@@ -376,7 +376,7 @@ const About = () => {
                   style={{ filter: "sepia(0.08) contrast(1.05) brightness(1.02)" }}
                 />
               </div>
-              <p className="text-xs text-muted-foreground mt-3 italic text-center">NLP Practitioner Certification</p>
+              <p className="text-xs text-muted-foreground mt-3 italic text-center">Licensed Master Practitioner of NLP — Alphastars Academy of Excellence</p>
             </motion.div>
           </motion.div>
         </div>
