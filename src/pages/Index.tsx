@@ -193,18 +193,18 @@ const Index = () => {
             className="flex flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto"
           >
             {[
-              { text: "My body feels betrayed.", featured: false },
+              { text: "My body feels betrayed.", featured: true },
               { text: "I keep blaming myself.", featured: false },
-              { text: "I'm scared to hope again.", featured: false },
-              { text: "This journey is hurting my relationship.", featured: true },
-              { text: "I don't recognize myself.", featured: false },
+              { text: "I'm scared to hope again.", featured: true },
+              { text: "This journey is hurting my relationship.", featured: false },
+              { text: "I don't recognize myself.", featured: true },
               { text: "I'm tired of being strong.", featured: false },
               { text: "This is overwhelming.", featured: false },
-              { text: "Everyone around me is pregnant.", featured: false },
-              { text: "I feel like I'm failing.", featured: false },
-              { text: "No one truly understands.", featured: true },
+              { text: "Everyone around me is pregnant.", featured: true },
+              { text: "I feel like I'm failing.", featured: true },
+              { text: "No one truly understands.", featured: false },
               { text: "I've lost who I was before this.", featured: false },
-              { text: "I can't enjoy anything anymore.", featured: false },
+              { text: "I can't enjoy anything anymore.", featured: true },
             ].map((item, idx) => (
               <motion.div
                 key={idx}
