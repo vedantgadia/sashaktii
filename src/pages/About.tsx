@@ -368,11 +368,12 @@ const About = () => {
 
             {/* Right – Image */}
             <motion.div variants={fadeInUp} className="relative">
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] border border-accent/20 bg-card">
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-[var(--shadow-soft)] border border-accent/20 bg-card p-6 flex items-center justify-center">
                 <img
                   src={certificateNlp}
-                  alt="NLP Practitioner Certificate of Completion"
-                  className="w-full h-full object-cover"
+                  alt="Licensed Master Practitioner of Neuro-Linguistic Programming Certificate"
+                  className="w-full h-auto object-contain drop-shadow-md"
+                  style={{ filter: "sepia(0.08) contrast(1.05) brightness(1.02)" }}
                 />
               </div>
               <p className="text-xs text-muted-foreground mt-3 italic text-center">NLP Practitioner Certification</p>
