@@ -410,16 +410,16 @@ const About = () => {
 
             {/* Italic paragraphs */}
             <motion.div variants={fadeInUp} className="space-y-5 mb-14 max-w-2xl mx-auto text-center">
-              <p className="text-base md:text-lg italic text-foreground/80 leading-relaxed">
+              <p className="text-lg md:text-xl font-heading font-medium italic text-foreground/80 leading-[1.8]">
                 If you are reading this and feeling exhausted, if your heart
                 feels heavy with the wait, I want you to take a deep breath.
               </p>
-              <p className="text-base md:text-lg italic text-foreground/80 leading-relaxed">
+              <p className="text-lg md:text-xl font-heading font-medium italic text-foreground/80 leading-[1.8]">
                 You are more than your biological clock. You are more than a
                 medical report. You are a powerful, divine woman who deserves to
                 feel peace, regardless of where you are on your path.
               </p>
-              <p className="text-base md:text-lg italic text-foreground/80 leading-relaxed">
+              <p className="text-lg md:text-xl font-heading font-medium italic text-foreground/80 leading-[1.8]">
                 I am here to walk beside you. Not as a distant expert, but as a
                 sister who found the way out of the darkness and into the light.
               </p>
