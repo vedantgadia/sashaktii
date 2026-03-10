@@ -14,11 +14,10 @@ const Footer = () => {
               <img src={logoCombined} alt="SaShaktii" className="h-12 w-auto brightness-0 invert opacity-90" />
             </Link>
             <p className="text-sm text-primary-foreground/70 leading-relaxed">
-              Emotional healing support for women and couples navigating fertility journeys with safety, compassion, and strength.
+              Emotional healing support for women, men and couples navigating fertility journeys with safety,
+              compassion, and strength.
             </p>
-            <p className="mt-4 text-xs italic text-primary-foreground/50">
-              Healing the Energy of Creation.
-            </p>
+            <p className="mt-4 text-xs italic text-primary-foreground/50">Healing the Energy of Creation.</p>
           </div>
 
           {/* Quick Links */}
@@ -33,7 +32,10 @@ const Footer = () => {
                 { label: "Success Stories", path: "/testimonials" },
               ].map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors">
+                  <Link
+                    to={link.path}
+                    className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -54,7 +56,10 @@ const Footer = () => {
                 { label: "Contact", path: "/contact" },
               ].map((link) => (
                 <li key={link.path}>
-                  <Link to={link.path} className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors">
+                  <Link
+                    to={link.path}
+                    className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                  >
                     {link.label}
                   </Link>
                 </li>
@@ -68,9 +73,7 @@ const Footer = () => {
             <p className="text-sm text-primary-foreground/70 leading-relaxed mb-4">
               You don't have to walk this journey alone. Reach out — we're here.
             </p>
-            <p className="text-sm text-primary-foreground/70">
-              sashaktii9@gmail.com
-            </p>
+            <p className="text-sm text-primary-foreground/70">sashaktii9@gmail.com</p>
             <div className="mt-6">
               <Link
                 to="/emotional-mapping-call"
@@ -94,7 +97,11 @@ const Footer = () => {
               { label: "Terms", path: "/terms" },
               { label: "Disclaimer", path: "/disclaimer" },
             ].map((link) => (
-              <Link key={link.path} to={link.path} className="text-xs text-primary-foreground/50 hover:text-primary-foreground/70 transition-colors">
+              <Link
+                key={link.path}
+                to={link.path}
+                className="text-xs text-primary-foreground/50 hover:text-primary-foreground/70 transition-colors"
+              >
                 {link.label}
               </Link>
             ))}
@@ -103,7 +110,9 @@ const Footer = () => {
 
         {/* Ethical note */}
         <p className="mt-6 text-[11px] text-primary-foreground/30 text-center max-w-2xl mx-auto leading-relaxed">
-          SaShaktii provides emotional healing support and coaching. It does not offer medical advice, diagnosis, or treatment, and does not guarantee pregnancy outcomes. Please consult qualified medical professionals for fertility treatment decisions.
+          SaShaktii provides emotional healing support and coaching. It does not offer medical advice, diagnosis, or
+          treatment, and does not guarantee pregnancy outcomes. Please consult qualified medical professionals for
+          fertility treatment decisions.
         </p>
       </div>
     </footer>
