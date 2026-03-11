@@ -33,7 +33,7 @@ const Testimonials = () => {
               <span className="text-primary italic">Journey</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Real emotional transformations. Not pregnancy guarantees — but the healing that makes the journey bearable, meaningful, and whole.
+              Real emotional transformations. Not pregnancy guarantees, but the healing that makes the journey bearable, meaningful, and whole.
             </motion.p>
           </motion.div>
         </div>
