@@ -29,7 +29,7 @@ import frameworkStabilize from "@/assets/framework-stabilize.jpg";
 import frameworkStrengthen from "@/assets/framework-strengthen.jpg";
 import frameworkAlign from "@/assets/framework-align.jpg";
 import frameworkBloom from "@/assets/framework-bloom.jpg";
-import lotusWatermark from "@/assets/lotus-watermark.png";
+import LotusWatermark from "@/components/LotusWatermark";
 
 import { fadeInUp, stagger } from "@/lib/animations";
 
