@@ -267,7 +267,7 @@ const Index = () => {
             viewport={{ once: true }}
             className="text-primary font-medium mt-8"
           >
-            If any of this resonates — you've found a safe place.
+            If any of this resonates, you've found a safe place.
           </motion.p>
         </div>
       </section>
