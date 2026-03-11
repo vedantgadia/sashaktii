@@ -44,13 +44,15 @@ Deno.serve(async (req) => {
       emails.push({
         from: fromEmail,
         to: [email],
-        subject: `We received your message, ${name} 💛`,
+        subject: `Thank you for reaching out to SaShaktii`,
         html: `
-          <h2>Thank you for reaching out, ${name}!</h2>
-          <p>We've received your message and will get back to you within 24–48 hours.</p>
-          <p>Here's a copy of what you sent:</p>
-          <blockquote style="border-left: 3px solid #e8998d; padding-left: 12px; color: #666;">${message}</blockquote>
-          <p>With love,<br/>Team Sashaktii 💛</p>
+          <p>Hi,</p>
+          <p>Thank you for reaching out to SaShaktii. We've received your message and will review it shortly.</p>
+          <p>If you've already scheduled a meeting, wonderful — we look forward to speaking with you.</p>
+          <p>If not, you can book a convenient time to connect with Archana Khemka using the link below:<br/>
+          <a href="https://calendly.com/sashaktii9/30min">https://calendly.com/sashaktii9/30min</a></p>
+          <p>Looking forward to speaking with you.</p>
+          <p>Best regards,<br/>Team SaShaktii</p>
         `,
       });
     } else if (type === 'toolkit') {
