@@ -601,6 +601,48 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ===== CTA ===== */}
+      <section className="py-14 md:py-20 bg-primary/5 px-4">
+        <div className="container mx-auto max-w-3xl text-center">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={stagger}
+          >
+            <motion.p variants={fadeInUp} className="text-lg italic text-primary mb-4">
+              You don't have to be strong here.
+            </motion.p>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading font-bold text-foreground mb-6">
+              Heal the Woman First — <span className="text-primary italic">The Womb Follows</span>
+            </motion.h2>
+            <motion.p
+              variants={fadeInUp}
+              className="text-muted-foreground text-lg max-w-xl mx-auto mb-10 leading-relaxed"
+            >
+              Take the first step toward emotional safety. Whether it's a free resource, a conversation, or a deeper
+              program — we're here when you're ready.
+            </motion.p>
+            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-base px-8 py-6 rounded-xl">
+                <Link to="/emotional-mapping-call">
+                  Book a Free Call
+                  <Heart className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-primary/30 text-primary hover:bg-primary/5 text-base px-8 py-6 rounded-xl"
+              >
+                <Link to="/free-resources">Get the Free Toolkit</Link>
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ===== TESTIMONIALS — Moving Carousel ===== */}
       <section className="py-14 bg-card overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -622,7 +664,6 @@ const Index = () => {
 
         {/* Infinite scrolling marquee */}
         <div className="relative">
-          {/* Gradient fade edges */}
           <div className="absolute left-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-r from-card to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
 
@@ -699,47 +740,6 @@ const Index = () => {
             <Button asChild variant="outline" className="rounded-xl border-primary/30 text-primary">
               <Link to="/faq">View All FAQs</Link>
             </Button>
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="py-14 md:py-20 bg-primary/5 px-4">
-        <div className="container mx-auto max-w-3xl text-center">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={stagger}
-          >
-            <motion.p variants={fadeInUp} className="text-lg italic text-primary mb-4">
-              You don't have to be strong here.
-            </motion.p>
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading font-bold text-foreground mb-6">
-              Heal the Woman First — <span className="text-primary italic">The Womb Follows</span>
-            </motion.h2>
-            <motion.p
-              variants={fadeInUp}
-              className="text-muted-foreground text-lg max-w-xl mx-auto mb-10 leading-relaxed"
-            >
-              Take the first step toward emotional safety. Whether it's a free resource, a conversation, or a deeper
-              program — we're here when you're ready.
-            </motion.p>
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-base px-8 py-6 rounded-xl">
-                <Link to="/emotional-mapping-call">
-                  Book a Free Call
-                  <Heart className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-primary/30 text-primary hover:bg-primary/5 text-base px-8 py-6 rounded-xl"
-              >
-                <Link to="/free-resources">Get the Free Toolkit</Link>
-              </Button>
-            </motion.div>
           </motion.div>
         </div>
       </section>
