@@ -615,7 +615,7 @@ const Index = () => {
               You don't have to be strong here.
             </motion.p>
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading font-bold text-foreground mb-6">
-              Heal the Woman First — <span className="text-primary italic">The Womb Follows</span>
+              Heal the Woman First. <span className="text-primary italic">The Womb Follows.</span>
             </motion.h2>
             <motion.p
               variants={fadeInUp}
