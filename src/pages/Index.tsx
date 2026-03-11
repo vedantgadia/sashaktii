@@ -29,6 +29,7 @@ import frameworkStabilize from "@/assets/framework-stabilize.jpg";
 import frameworkStrengthen from "@/assets/framework-strengthen.jpg";
 import frameworkAlign from "@/assets/framework-align.jpg";
 import frameworkBloom from "@/assets/framework-bloom.jpg";
+import lotusWatermark from "@/assets/lotus-watermark.png";
 
 import { fadeInUp, stagger } from "@/lib/animations";
 
@@ -45,7 +46,6 @@ const Index = () => {
       return data ?? [];
     },
   });
-
 
   const testimonials = [
     {
@@ -137,13 +137,13 @@ const Index = () => {
       <section className="relative pt-20 overflow-hidden bg-muted">
         {/* Background lotus */}
         <div className="absolute top-0 right-0 opacity-[0.06] pointer-events-none transform translate-x-1/4 -translate-y-1/4">
-          <Flower2 className="w-[500px] h-[500px] text-secondary" />
+          <img src={lotusWatermark} alt="" className="w-[500px] h-[500px] object-contain" />
         </div>
 
         {/* Green accent block */}
         <div className="absolute top-0 left-0 w-full md:w-[35%] h-full bg-primary">
           <div className="absolute bottom-0 left-0 opacity-10 pointer-events-none transform -translate-x-1/4 translate-y-1/4">
-            <Flower2 className="w-[400px] h-[400px] text-primary-foreground" />
+            <img src={lotusWatermark} alt="" className="w-[400px] h-[400px] object-contain brightness-0 invert" />
           </div>
         </div>
 
@@ -555,7 +555,7 @@ const Index = () => {
       {/* ===== FOUNDER ===== */}
       <section className="py-16 bg-gradient-to-b from-background to-muted relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
-          <Flower2 className="w-[800px] h-[800px]" />
+          <img src={lotusWatermark} alt="" className="w-[800px] h-[800px] object-contain" />
         </div>
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
