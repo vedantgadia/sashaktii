@@ -39,6 +39,7 @@ const Contact = () => {
 
     setSubmitting(false);
     toast.success("Message sent! We'll get back to you soon. 💛");
+    setSubmitted(true);
     setForm({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
     setPhone("");
   };
