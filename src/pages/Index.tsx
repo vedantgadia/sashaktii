@@ -395,7 +395,7 @@ const Index = () => {
               variants={fadeInUp}
               className="text-muted-foreground text-lg max-w-2xl mx-auto mb-12 leading-relaxed"
             >
-              Women receive medical protocols, medications, and procedures — but almost no one addresses the emotional
+              Women receive medical protocols, medications, and procedures, but almost no one addresses the emotional
               weight of it all.
             </motion.p>
           </motion.div>
