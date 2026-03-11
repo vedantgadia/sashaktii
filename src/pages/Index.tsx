@@ -544,7 +544,7 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ===== TESTIMONIALS — Carousel ===== */}
+      {/* ===== TESTIMONIALS — Moving Carousel ===== */}
       <section className="py-14 bg-card overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -552,7 +552,7 @@ const Index = () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="text-center mb-16"
+            className="text-center mb-14"
           >
             <motion.h2 variants={fadeInUp} className="text-4xl font-heading text-foreground mb-4">
               Our Testimonials
@@ -561,92 +561,35 @@ const Index = () => {
               What our community is saying about us.
             </motion.p>
           </motion.div>
+        </div>
 
-          <div className="relative">
-            <div className="flex justify-center items-center gap-6">
-              {/* Left faded card */}
-              <div className="hidden md:block w-1/3 opacity-40 scale-95">
-                <div className="bg-muted rounded-3xl p-8 border border-border/50">
-                  <Quote className="text-border w-8 h-8 mb-4" />
-                  <p className="text-muted-foreground mb-6">
-                    "
-                    {testimonials[(activeTestimonial - 1 + testimonials.length) % testimonials.length].quote.slice(
-                      0,
-                      100,
-                    )}
-                    ..."
-                  </p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-border rounded-full"></div>
-                    <p className="font-medium text-foreground text-sm">
-                      {testimonials[(activeTestimonial - 1 + testimonials.length) % testimonials.length].name}
-                    </p>
-                  </div>
-                </div>
-              </div>
+        {/* Infinite scrolling marquee */}
+        <div className="relative">
+          {/* Gradient fade edges */}
+          <div className="absolute left-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-r from-card to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
 
-              {/* Center card */}
-              <div className="w-full md:w-1/3 z-10 shadow-2xl">
-                <div className="bg-secondary/5 rounded-3xl p-8 border border-secondary/20 relative">
-                  <Quote className="text-secondary/40 w-10 h-10 mb-4" />
-                  <p className="text-foreground font-medium mb-8 text-lg leading-relaxed">
-                    "{testimonials[activeTestimonial].quote}"
-                  </p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 bg-secondary/20 rounded-full flex items-center justify-center">
-                      <Heart className="w-5 h-5 text-secondary" />
-                    </div>
-                    <div>
-                      <p className="font-medium text-foreground">{testimonials[activeTestimonial].name}</p>
-                      <p className="text-sm text-muted-foreground">{testimonials[activeTestimonial].context}</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Right faded card */}
-              <div className="hidden md:block w-1/3 opacity-40 scale-95">
-                <div className="bg-muted rounded-3xl p-8 border border-border/50">
-                  <Quote className="text-border w-8 h-8 mb-4" />
-                  <p className="text-muted-foreground mb-6">
-                    "{testimonials[(activeTestimonial + 1) % testimonials.length].quote.slice(0, 100)}..."
-                  </p>
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-border rounded-full"></div>
-                    <p className="font-medium text-foreground text-sm">
-                      {testimonials[(activeTestimonial + 1) % testimonials.length].name}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Navigation */}
-            <div className="flex justify-center mt-10 gap-4">
-              <button
-                onClick={() => setActiveTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length)}
-                className="w-12 h-12 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-secondary transition-colors"
+          <div className="flex animate-[marquee_30s_linear_infinite] hover:[animation-play-state:paused] w-max gap-6 px-6">
+            {[...testimonials, ...testimonials].map((t, i) => (
+              <div
+                key={i}
+                className="w-[340px] md:w-[400px] flex-shrink-0 bg-secondary/5 rounded-3xl p-8 border border-secondary/15 hover:border-secondary/30 transition-colors"
               >
-                <ChevronLeft className="w-6 h-6" />
-              </button>
-              <button
-                onClick={() => setActiveTestimonial((prev) => (prev + 1) % testimonials.length)}
-                className="w-12 h-12 rounded-full border border-border flex items-center justify-center text-muted-foreground hover:bg-muted hover:text-secondary transition-colors"
-              >
-                <ChevronRight className="w-6 h-6" />
-              </button>
-            </div>
-
-            {/* Dots */}
-            <div className="flex justify-center mt-6 gap-2">
-              {testimonials.map((_, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActiveTestimonial(i)}
-                  className={`w-2 h-2 rounded-full transition-colors ${i === activeTestimonial ? "bg-secondary" : "bg-border"}`}
-                />
-              ))}
-            </div>
+                <Quote className="text-secondary/30 w-8 h-8 mb-4" />
+                <p className="text-foreground text-sm md:text-base leading-relaxed mb-6">
+                  "{t.quote}"
+                </p>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-secondary/15 rounded-full flex items-center justify-center">
+                    <Heart className="w-4 h-4 text-secondary" />
+                  </div>
+                  <div>
+                    <p className="font-medium text-foreground text-sm">{t.name}</p>
+                    <p className="text-xs text-muted-foreground">{t.context}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
