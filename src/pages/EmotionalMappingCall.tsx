@@ -163,6 +163,17 @@ const EmotionalMappingCall = () => {
         </div>
       </section>
 
+      {showCalendly && (
+        <section className="py-12 md:py-20 px-4 bg-card" id="calendly">
+          <div className="container mx-auto max-w-3xl">
+            <CalendlyEmbed
+              title="Pick a Time That Works for You"
+              subtitle="Choose a convenient 30-minute slot for your free Emotional Mapping Call."
+            />
+          </div>
+        </section>
+      )}
+
       <Footer />
     </div>
   );
