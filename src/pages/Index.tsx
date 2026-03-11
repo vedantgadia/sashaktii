@@ -592,28 +592,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ===== CTA BANNER ===== */}
-      <section className="py-14 bg-background px-4 sm:px-6 lg:px-8">
-        <div className="max-w-5xl mx-auto">
-          <div className="relative rounded-[2.5rem] overflow-hidden">
-            <div className="absolute -inset-1 bg-gradient-to-r from-secondary via-accent to-secondary rounded-[3rem] blur opacity-30"></div>
-            <div className="relative bg-primary px-8 py-16 md:py-20 text-center rounded-[2.5rem] border border-primary-foreground/10">
-              <h2 className="text-4xl md:text-5xl font-heading text-primary-foreground mb-6">Free Toolkit</h2>
-              <p className="text-primary-foreground/70 text-lg mb-10 max-w-2xl mx-auto">
-                Meet your goals and reclaim your sense of self with our fertility emotional well-being toolkit.
-              </p>
-              <Button
-                asChild
-                size="lg"
-                className="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-8 py-6 rounded-full text-lg shadow-lg"
-              >
-                <Link to="/free-resources">Download Free Toolkit</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ===== FOUNDER ===== */}
       <section className="py-16 bg-gradient-to-b from-background to-muted relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
