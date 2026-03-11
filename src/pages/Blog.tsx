@@ -59,7 +59,7 @@ const Blog = () => {
               <span className="text-primary italic">Hold You</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Compassionate, honest writing about the emotional reality of fertility. Not medical advice — emotional truth.
+              Compassionate, honest writing about the emotional reality of fertility. Not medical advice. Emotional truth.
             </motion.p>
           </motion.div>
         </div>
