@@ -103,7 +103,7 @@ const Index = () => {
     {
       icon: <Heart className="w-7 h-7 text-secondary" fill="currentColor" />,
       title: "TTC Journey",
-      desc: "For those navigating the natural path, feeling the monthly weight of hope and disappointment.",
+      desc: "For those on the natural path, carrying the monthly weight of hope and disappointment.",
       bg: "bg-gradient-to-br from-secondary/5 to-card",
       iconBg: "bg-secondary/10",
     },
