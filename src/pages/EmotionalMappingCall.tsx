@@ -56,7 +56,10 @@ const EmotionalMappingCall = () => {
       <Navbar />
       {showForm && <BookingForm />}
 
-      <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4">
+      <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4 relative overflow-hidden">
+        <div className="absolute top-0 left-0 opacity-[0.04] pointer-events-none transform -translate-x-1/3 -translate-y-1/4">
+          <LotusWatermark className="w-[450px] h-[450px]" />
+        </div>
         <div className="container mx-auto max-w-4xl text-center">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">Your First Step</motion.p>
