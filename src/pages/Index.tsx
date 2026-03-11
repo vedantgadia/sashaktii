@@ -143,7 +143,7 @@ const Index = () => {
         {/* Green accent block */}
         <div className="absolute top-0 left-0 w-full md:w-[35%] h-full bg-primary">
           <div className="absolute bottom-0 left-0 opacity-10 pointer-events-none transform -translate-x-1/4 translate-y-1/4">
-            <Flower2 className="w-[400px] h-[400px] text-primary-foreground" />
+            <img src={lotusWatermark} alt="" className="w-[400px] h-[400px] object-contain brightness-0 invert" />
           </div>
         </div>
 
