@@ -30,7 +30,7 @@ import frameworkBloom from "@/assets/framework-bloom.jpg";
 import { fadeInUp, stagger } from "@/lib/animations";
 
 const Index = () => {
-  const [activeTestimonial, setActiveTestimonial] = useState(1);
+  
 
   const testimonials = [
     {
