@@ -542,6 +542,55 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ===== FOUNDER ===== */}
+      <section className="py-16 bg-gradient-to-b from-background to-muted relative overflow-hidden">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
+          <Flower2 className="w-[800px] h-[800px]" />
+        </div>
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="flex flex-col md:flex-row items-center gap-12 lg:gap-20"
+          >
+            <motion.div variants={fadeInUp} className="w-full md:w-1/2">
+              <div className="relative rounded-t-full rounded-b-[3rem] overflow-hidden aspect-[4/5] shadow-2xl border-8 border-card">
+                <img
+                  src={archanaCasual}
+                  alt="Archana Khemka"
+                  className="w-full h-full move-down object-cover object-[center_15%]"
+                />
+              </div>
+            </motion.div>
+
+            <motion.div
+              variants={fadeInUp}
+              className="w-full md:w-1/2 bg-card/60 backdrop-blur-md p-10 lg:p-12 rounded-[2.5rem] shadow-xl border border-card"
+            >
+              <span className="text-secondary font-semibold tracking-wider uppercase text-sm">Founder's Story</span>
+              <h2 className="text-4xl lg:text-5xl font-heading text-foreground mt-2 mb-6">Archana Khemka</h2>
+              <div className="space-y-4 text-muted-foreground leading-relaxed mb-8">
+                <p>
+                  Archana Khemka founded SaShaktii after her own challenging journey through fertility treatments. She
+                  realized that while medical support was abundant, emotional and psychological support was severely
+                  lacking.
+                </p>
+                <p>
+                  Her mission is to provide a safe haven for women to process their emotions, rebuild their self-esteem,
+                  and find joy again, regardless of where their journey takes them.
+                </p>
+              </div>
+              <Button asChild className="bg-foreground hover:bg-foreground/90 text-background px-8 py-3.5 rounded-full">
+                <Link to="/about">Read My Full Story</Link>
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ===== TESTIMONIALS — Moving Carousel ===== */}
       <section className="py-14 bg-card overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -589,55 +638,6 @@ const Index = () => {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ===== FOUNDER ===== */}
-      <section className="py-16 bg-gradient-to-b from-background to-muted relative overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
-          <Flower2 className="w-[800px] h-[800px]" />
-        </div>
-
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="flex flex-col md:flex-row items-center gap-12 lg:gap-20"
-          >
-            <motion.div variants={fadeInUp} className="w-full md:w-1/2">
-              <div className="relative rounded-t-full rounded-b-[3rem] overflow-hidden aspect-[4/5] shadow-2xl border-8 border-card">
-                <img
-                  src={archanaCasual}
-                  alt="Archana Khemka"
-                  className="w-full h-full move-down object-cover object-[center_15%]"
-                />
-              </div>
-            </motion.div>
-
-            <motion.div
-              variants={fadeInUp}
-              className="w-full md:w-1/2 bg-card/60 backdrop-blur-md p-10 lg:p-12 rounded-[2.5rem] shadow-xl border border-card"
-            >
-              <span className="text-secondary font-semibold tracking-wider uppercase text-sm">Founder's Story</span>
-              <h2 className="text-4xl lg:text-5xl font-heading text-foreground mt-2 mb-6">Archana Khemka</h2>
-              <div className="space-y-4 text-muted-foreground leading-relaxed mb-8">
-                <p>
-                  Archana Khemka founded SaShaktii after her own challenging journey through fertility treatments. She
-                  realized that while medical support was abundant, emotional and psychological support was severely
-                  lacking.
-                </p>
-                <p>
-                  Her mission is to provide a safe haven for women to process their emotions, rebuild their self-esteem,
-                  and find joy again, regardless of where their journey takes them.
-                </p>
-              </div>
-              <Button asChild className="bg-foreground hover:bg-foreground/90 text-background px-8 py-3.5 rounded-full">
-                <Link to="/about">Read My Full Story</Link>
-              </Button>
-            </motion.div>
-          </motion.div>
         </div>
       </section>
 
