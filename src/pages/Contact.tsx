@@ -4,6 +4,7 @@ import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
@@ -14,6 +15,7 @@ const Contact = () => {
   const [phone, setPhone] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
   const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,6 +39,7 @@ const Contact = () => {
 
     setSubmitting(false);
     toast.success("Message sent! We'll get back to you soon. 💛");
+    setSubmitted(true);
     setForm({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
     setPhone("");
   };
@@ -118,6 +121,17 @@ const Contact = () => {
           </motion.div>
         </div>
       </section>
+
+      {submitted && (
+        <section className="py-12 md:py-20 px-4 bg-card">
+          <div className="container mx-auto max-w-3xl">
+            <CalendlyEmbed
+              title="Want to Talk? Book a Call"
+              subtitle="If you'd like to speak with Archana directly, pick a time below."
+            />
+          </div>
+        </section>
+      )}
 
       <Footer />
     </div>);

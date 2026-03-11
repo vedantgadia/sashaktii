@@ -5,6 +5,7 @@ import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
 import { useState } from "react";
@@ -12,6 +13,7 @@ import { toast } from "sonner";
 
 const EmotionalMappingCall = () => {
   const [showForm, setShowForm] = useState(false);
+  const [showCalendly, setShowCalendly] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
 
@@ -24,9 +26,10 @@ const EmotionalMappingCall = () => {
     if (error) {
       toast.error("Something went wrong. Please try again.");
     } else {
-      toast.success("Your call request has been submitted! We'll reach out to schedule. 💛");
+      toast.success("Your details have been saved! Now pick a time below. 💛");
       setForm({ name: "", email: "", phone: "", message: "" });
       setShowForm(false);
+      setShowCalendly(true);
     }
   };
 
@@ -159,6 +162,17 @@ const EmotionalMappingCall = () => {
           </motion.div>
         </div>
       </section>
+
+      {showCalendly && (
+        <section className="py-12 md:py-20 px-4 bg-card" id="calendly">
+          <div className="container mx-auto max-w-3xl">
+            <CalendlyEmbed
+              title="Pick a Time That Works for You"
+              subtitle="Choose a convenient 30-minute slot for your free Emotional Mapping Call."
+            />
+          </div>
+        </section>
+      )}
 
       <Footer />
     </div>
