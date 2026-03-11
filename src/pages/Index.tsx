@@ -358,23 +358,24 @@ const Index = () => {
                 {/* Column 2 — Staggered */}
                 <div className="flex flex-col gap-6 lg:gap-8 sm:pt-16">
                   {[whoCards[1], whoCards[3]].map((card, idx) => (
-                    <motion.div
-                      key={idx}
-                      variants={fadeInUp}
-                      className={`group relative ${card.bg} rounded-[2.5rem] p-8 md:p-10 shadow-sm border border-card hover:shadow-lg hover:-translate-y-1 transition-all duration-500 overflow-hidden`}
-                    >
-                      <div className="absolute top-0 right-0 w-32 h-32 bg-card/40 rounded-full blur-2xl transform translate-x-1/2 -translate-y-1/2 group-hover:scale-150 transition-transform duration-700"></div>
-                      <div
-                        className={`w-16 h-16 ${card.iconBg} rounded-2xl flex items-center justify-center mb-8 relative z-10 group-hover:scale-110 transition-transform duration-500`}
+                    <Link to="/contact" key={idx}>
+                      <motion.div
+                        variants={fadeInUp}
+                        className={`group relative ${card.bg} rounded-[2.5rem] p-8 md:p-10 shadow-sm border border-card hover:shadow-lg hover:-translate-y-1 transition-all duration-500 overflow-hidden cursor-pointer`}
                       >
-                        {card.icon}
-                      </div>
-                      <h3 className="text-2xl font-heading text-foreground mb-4 relative z-10">{card.title}</h3>
-                      <p className="text-muted-foreground leading-relaxed relative z-10">{card.desc}</p>
-                      <div className="mt-8 flex items-center text-sm font-medium text-secondary opacity-0 transform translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 relative z-10">
-                        Learn more <ArrowRight className="ml-2 w-4 h-4" />
-                      </div>
-                    </motion.div>
+                        <div className="absolute top-0 right-0 w-32 h-32 bg-card/40 rounded-full blur-2xl transform translate-x-1/2 -translate-y-1/2 group-hover:scale-150 transition-transform duration-700"></div>
+                        <div
+                          className={`w-16 h-16 ${card.iconBg} rounded-2xl flex items-center justify-center mb-8 relative z-10 group-hover:scale-110 transition-transform duration-500`}
+                        >
+                          {card.icon}
+                        </div>
+                        <h3 className="text-2xl font-heading text-foreground mb-4 relative z-10">{card.title}</h3>
+                        <p className="text-muted-foreground leading-relaxed relative z-10">{card.desc}</p>
+                        <div className="mt-8 flex items-center text-sm font-medium text-secondary opacity-0 transform translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 relative z-10">
+                          Learn more <ArrowRight className="ml-2 w-4 h-4" />
+                        </div>
+                      </motion.div>
+                    </Link>
                   ))}
                 </div>
               </div>
