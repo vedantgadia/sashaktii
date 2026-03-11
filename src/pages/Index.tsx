@@ -415,7 +415,7 @@ const Index = () => {
               {
                 icon: Heart,
                 title: "Emotional Isolation",
-                desc: "Shame, silence, and social pressure create deep loneliness — even surrounded by people.",
+                desc: "Shame, silence, and social pressure create deep loneliness, even when surrounded by people.",
               },
               {
                 icon: Users,
