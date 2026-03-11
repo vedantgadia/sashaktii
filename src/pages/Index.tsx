@@ -110,7 +110,7 @@ const Index = () => {
     {
       icon: <BriefcaseMedical className="w-7 h-7 text-primary" fill="currentColor" />,
       title: "IUI/IVF Cycles",
-      desc: "Supporting the clinical emotional toll. Finding calm amidst injections, appointments, and waiting.",
+      desc: "Supporting you through the emotional toll of clinical treatment. Finding calm between injections, appointments, and waiting.",
       bg: "bg-gradient-to-br from-primary/5 to-card",
       iconBg: "bg-primary/10",
     },
