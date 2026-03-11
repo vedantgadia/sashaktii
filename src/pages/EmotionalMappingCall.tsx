@@ -26,9 +26,10 @@ const EmotionalMappingCall = () => {
     if (error) {
       toast.error("Something went wrong. Please try again.");
     } else {
-      toast.success("Your call request has been submitted! We'll reach out to schedule. 💛");
+      toast.success("Your details have been saved! Now pick a time below. 💛");
       setForm({ name: "", email: "", phone: "", message: "" });
       setShowForm(false);
+      setShowCalendly(true);
     }
   };
 
