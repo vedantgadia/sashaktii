@@ -90,16 +90,6 @@ const Contact = () => {
                 </div>
               </div>
               <div>
-                <label className="text-sm font-medium text-foreground mb-1.5 block">Inquiry Type</label>
-                <select value={form.inquiry_type} onChange={(e) => setForm({ ...form, inquiry_type: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30">
-                  <option>General Inquiry</option>
-                  <option>Program / Support Question</option>
-                  <option>Clinic / Partnership Inquiry</option>
-                  <option>Speaking / Media</option>
-                  <option>Other</option>
-                </select>
-              </div>
-              <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Your Message *</label>
                 <textarea rows={5} placeholder="Share what's on your heart — we'll respond with care." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
               </div>
