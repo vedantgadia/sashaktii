@@ -177,8 +177,8 @@ const About = () => {
                 After numerous treatments and the profound emotional toll of
                 infertility, I reached a breaking point. But in that breakdown, I
                 found an opening. I realized that the medical aspect is only one
-                piece of the puzzle. The woman — her spirit, her emotions, her
-                nervous system — was being left behind in the pursuit of a result.
+                piece of the puzzle. The woman, her spirit, her emotions, her
+                nervous system, was being left behind in the pursuit of a result.
               </motion.p>
 
               {/* Highlighted callout */}
