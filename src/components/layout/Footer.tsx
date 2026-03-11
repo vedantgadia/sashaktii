@@ -82,7 +82,7 @@ const Footer = () => {
             <p className="text-sm text-primary-foreground/70 leading-relaxed mb-4">
               You don't have to walk this journey alone. Reach out — we're here.
             </p>
-            <p className="text-sm text-primary-foreground/70">sashaktii9@gmail.com</p>
+            <p className="text-sm text-primary-foreground/70">hello@sashaktii.com</p>
             <div className="mt-5">
               <Link
                 to="/emotional-mapping-call"
