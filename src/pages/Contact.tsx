@@ -57,7 +57,7 @@ const Contact = () => {
               <span className="text-primary italic">You're Ready</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-xl mx-auto">
-              Whether you have a question, want to explore support, or are interested in collaboration — we'd love to hear from you.
+              Whether you have a question, want to explore support, or are interested in collaboration, we'd love to hear from you.
             </motion.p>
           </motion.div>
         </div>

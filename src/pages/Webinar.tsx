@@ -40,11 +40,11 @@ const Webinar = () => {
               <span className="text-primary italic">3 Emotional Shifts Every IVF Couple Must Make</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
-              A free, compassionate webinar by Archana Khemka — for women and couples who feel emotionally overwhelmed by fertility treatment and want a different way through.
+              A free, compassionate webinar by Archana Khemka for women and couples who feel emotionally overwhelmed by fertility treatment and want a different way through.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex items-center justify-center gap-2 text-sm text-primary mb-8">
               <Calendar className="h-4 w-4" />
-              <span>Date & time to be announced — register to be notified</span>
+              <span>Date and time to be announced. Register to be notified.</span>
             </motion.div>
             <motion.div variants={fadeInUp}>
               <Button size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base" onClick={() => document.getElementById("register-form")?.scrollIntoView({ behavior: "smooth" })}>

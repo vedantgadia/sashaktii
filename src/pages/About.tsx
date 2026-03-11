@@ -52,7 +52,7 @@ const About = () => {
                 variants={fadeInUp}
                 className="text-4xl md:text-5xl lg:text-[3.5rem] font-heading font-extrabold text-foreground leading-[1.1] mb-6"
               >
-                I Know This Pain —{" "}
+                I Know This Pain.{" "}
                 <span className="text-primary italic">Because I Lived It</span>
               </motion.h1>
 
@@ -177,8 +177,8 @@ const About = () => {
                 After numerous treatments and the profound emotional toll of
                 infertility, I reached a breaking point. But in that breakdown, I
                 found an opening. I realized that the medical aspect is only one
-                piece of the puzzle. The woman — her spirit, her emotions, her
-                nervous system — was being left behind in the pursuit of a result.
+                piece of the puzzle. The woman, her spirit, her emotions, her
+                nervous system, was being left behind in the pursuit of a result.
               </motion.p>
 
               {/* Highlighted callout */}

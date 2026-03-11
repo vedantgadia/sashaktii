@@ -36,7 +36,7 @@ const Partnership = () => {
             {[
               { icon: Heart, title: "Better Patient Experience", desc: "Emotionally supported patients feel safer, more compliant, and more resilient through treatment cycles." },
               { icon: Users, title: "Stronger Relationships", desc: "Couples who receive emotional support navigate treatment with less conflict and more connection." },
-              { icon: Stethoscope, title: "Complementary Care", desc: "We don't compete with medical care — we complement it. Emotional healing alongside medical treatment." },
+              { icon: Stethoscope, title: "Complementary Care", desc: "We don't compete with medical care. We complement it. Emotional healing alongside medical treatment." },
             ].map((item, i) => (
               <motion.div key={i} variants={fadeInUp} className="p-8 rounded-2xl bg-background border border-border/50 text-center">
                 <item.icon className="h-7 w-7 text-primary mx-auto mb-4" />
@@ -76,7 +76,7 @@ const Partnership = () => {
         <div className="container mx-auto max-w-3xl text-center">
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">Let's Collaborate</h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
-            If you're a clinic, practitioner, or organization that believes emotional care belongs in the fertility journey — we'd love to connect.
+            If you're a clinic, practitioner, or organization that believes emotional care belongs in the fertility journey, we'd love to connect.
           </p>
           <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-xl">
             <Link to="/contact">Start a Conversation <ArrowRight className="ml-2 h-4 w-4" /></Link>

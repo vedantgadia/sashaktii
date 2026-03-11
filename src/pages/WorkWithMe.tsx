@@ -78,7 +78,7 @@ const WorkWithMe = () => {
               <span className="text-primary italic">Meets You Where You Are</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              Whether you need a gentle starting point or deep, personal guidance — there's a path here for you. No pressure. Just options.
+              Whether you need a gentle starting point or deep, personal guidance, there's a path here for you. No pressure. Just options.
             </motion.p>
           </motion.div>
         </div>

@@ -33,7 +33,7 @@ const Testimonials = () => {
               <span className="text-primary italic">Journey</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Real emotional transformations. Not pregnancy guarantees — but the healing that makes the journey bearable, meaningful, and whole.
+              Real emotional transformations. Not pregnancy guarantees, but the healing that makes the journey bearable, meaningful, and whole.
             </motion.p>
           </motion.div>
         </div>
@@ -70,7 +70,7 @@ const Testimonials = () => {
 
       <section className="py-12 bg-card px-4">
         <p className="text-center text-xs text-muted-foreground max-w-xl mx-auto">
-          Names are abbreviated for privacy. Success at SaShaktii is measured through emotional healing, self-worth, relationship health, and inner peace — not pregnancy outcomes.
+          Names are abbreviated for privacy. Success at SaShaktii is measured through emotional healing, self-worth, relationship health, and inner peace, not pregnancy outcomes.
         </p>
       </section>
 

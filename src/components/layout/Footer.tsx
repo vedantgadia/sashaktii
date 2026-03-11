@@ -98,7 +98,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="mt-10 pt-6 border-t border-primary-foreground/10 flex flex-col md:flex-row items-center justify-between gap-3">
           <p className="text-xs text-primary-foreground/50">
-            © {new Date().getFullYear()} SaShaktii — Fertility Journey with Archana Khemka. All rights reserved.
+            © {new Date().getFullYear()} SaShaktii. Fertility Journey with Archana Khemka. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             {[

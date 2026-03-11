@@ -59,7 +59,7 @@ const Blog = () => {
               <span className="text-primary italic">Hold You</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Compassionate, honest writing about the emotional reality of fertility. Not medical advice — emotional truth.
+              Compassionate, honest writing about the emotional reality of fertility. Not medical advice. Emotional truth.
             </motion.p>
           </motion.div>
         </div>
@@ -98,7 +98,7 @@ const Blog = () => {
         <div className="container mx-auto max-w-xl text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-3">Stay Connected</motion.h2>
-            <motion.p variants={fadeInUp} className="text-muted-foreground mb-6">Receive gentle, thoughtful emails with new articles and resources. No spam — just support.</motion.p>
+            <motion.p variants={fadeInUp} className="text-muted-foreground mb-6">Receive gentle, thoughtful emails with new articles and resources. No spam. Just support.</motion.p>
             <motion.form variants={fadeInUp} className="flex flex-col sm:flex-row gap-3" onSubmit={handleSubscribe}>
               <input type="email" placeholder="Your email" value={subEmail} onChange={(e) => setSubEmail(e.target.value)} className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
               <Button type="submit" className="bg-primary hover:bg-primary/90" disabled={submitting}>{submitting ? "Subscribing..." : "Subscribe"}</Button>

@@ -68,7 +68,7 @@ const EmotionalMappingCall = () => {
               <span className="text-primary italic">Call</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
-              A free, private, no-pressure conversation with Archana. Not a sales call — a support-led clarity session designed to help you feel seen, heard, and understood.
+              A free, private, no-pressure conversation with Archana. Not a sales call. A support-led clarity session designed to help you feel seen, heard, and understood.
             </motion.p>
             <motion.p variants={fadeInUp} className="text-sm italic text-primary/80 mb-8">
               You don't have to have everything figured out. Just show up as you are.
@@ -93,7 +93,7 @@ const EmotionalMappingCall = () => {
                 "We map your emotional landscape together",
                 "You gain clarity on what kind of support you actually need",
                 "You leave feeling seen, validated, and less alone",
-                "If there's a fit, we share relevant next steps — gently",
+                "If there's a fit, we share relevant next steps, gently",
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-background border border-border/50">
                   <Check className="h-4 w-4 text-primary mt-1 shrink-0" />

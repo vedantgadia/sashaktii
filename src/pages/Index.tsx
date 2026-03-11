@@ -103,14 +103,14 @@ const Index = () => {
     {
       icon: <Heart className="w-7 h-7 text-secondary" fill="currentColor" />,
       title: "TTC Journey",
-      desc: "For those navigating the natural path, feeling the monthly weight of hope and disappointment.",
+      desc: "For those on the natural path, carrying the monthly weight of hope and disappointment.",
       bg: "bg-gradient-to-br from-secondary/5 to-card",
       iconBg: "bg-secondary/10",
     },
     {
       icon: <BriefcaseMedical className="w-7 h-7 text-primary" fill="currentColor" />,
       title: "IUI/IVF Cycles",
-      desc: "Supporting the clinical emotional toll. Finding calm amidst injections, appointments, and waiting.",
+      desc: "Supporting you through the emotional toll of clinical treatment. Finding calm between injections, appointments, and waiting.",
       bg: "bg-gradient-to-br from-primary/5 to-card",
       iconBg: "bg-primary/10",
     },
@@ -191,8 +191,8 @@ const Index = () => {
                   <span className="text-secondary italic">Grace.</span>
                 </motion.h1>
                 <motion.p variants={fadeInUp} className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">
-                  Evidence-based emotional healing for women and couples during their path to motherhood. Don't lose
-                  yourself — find strength.
+              Evidence-based emotional healing for women and couples on their path to motherhood. Don't lose
+                  yourself. Find strength.
                 </motion.p>
                 <motion.div variants={fadeInUp} className="flex flex-wrap gap-4">
                   <Button
@@ -267,7 +267,7 @@ const Index = () => {
             viewport={{ once: true }}
             className="text-primary font-medium mt-8"
           >
-            If any of this resonates — you've found a safe place.
+            If any of this resonates, you've found a safe place.
           </motion.p>
         </div>
       </section>
@@ -395,7 +395,7 @@ const Index = () => {
               variants={fadeInUp}
               className="text-muted-foreground text-lg max-w-2xl mx-auto mb-12 leading-relaxed"
             >
-              Women receive medical protocols, medications, and procedures — but almost no one addresses the emotional
+              Women receive medical protocols, medications, and procedures, but almost no one addresses the emotional
               weight of it all.
             </motion.p>
           </motion.div>
@@ -415,7 +415,7 @@ const Index = () => {
               {
                 icon: Heart,
                 title: "Emotional Isolation",
-                desc: "Shame, silence, and social pressure create deep loneliness — even surrounded by people.",
+                desc: "Shame, silence, and social pressure create deep loneliness, even when surrounded by people.",
               },
               {
                 icon: Users,
@@ -615,14 +615,14 @@ const Index = () => {
               You don't have to be strong here.
             </motion.p>
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading font-bold text-foreground mb-6">
-              Heal the Woman First — <span className="text-primary italic">The Womb Follows</span>
+              Heal the Woman First. <span className="text-primary italic">The Womb Follows.</span>
             </motion.h2>
             <motion.p
               variants={fadeInUp}
               className="text-muted-foreground text-lg max-w-xl mx-auto mb-10 leading-relaxed"
             >
               Take the first step toward emotional safety. Whether it's a free resource, a conversation, or a deeper
-              program — we're here when you're ready.
+              program, we're here when you're ready.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-base px-8 py-6 rounded-xl">
