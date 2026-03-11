@@ -137,7 +137,7 @@ const Index = () => {
       <section className="relative pt-20 overflow-hidden bg-muted">
         {/* Background lotus */}
         <div className="absolute top-0 right-0 opacity-[0.06] pointer-events-none transform translate-x-1/4 -translate-y-1/4">
-          <img src={lotusWatermark} alt="" className="w-[500px] h-[500px] object-contain" />
+          <LotusWatermark className="w-[500px] h-[500px]" />
         </div>
 
         {/* Green accent block */}
