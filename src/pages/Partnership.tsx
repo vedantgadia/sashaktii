@@ -76,7 +76,7 @@ const Partnership = () => {
         <div className="container mx-auto max-w-3xl text-center">
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">Let's Collaborate</h2>
           <p className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
-            If you're a clinic, practitioner, or organization that believes emotional care belongs in the fertility journey — we'd love to connect.
+            If you're a clinic, practitioner, or organization that believes emotional care belongs in the fertility journey, we'd love to connect.
           </p>
           <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-xl">
             <Link to="/contact">Start a Conversation <ArrowRight className="ml-2 h-4 w-4" /></Link>

@@ -93,7 +93,7 @@ const EmotionalMappingCall = () => {
                 "We map your emotional landscape together",
                 "You gain clarity on what kind of support you actually need",
                 "You leave feeling seen, validated, and less alone",
-                "If there's a fit, we share relevant next steps — gently",
+                "If there's a fit, we share relevant next steps, gently",
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-background border border-border/50">
                   <Check className="h-4 w-4 text-primary mt-1 shrink-0" />

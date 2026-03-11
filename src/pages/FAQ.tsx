@@ -64,7 +64,7 @@ const FAQ = () => {
       <section className="py-20 md:py-28 bg-primary/5 px-4">
         <div className="container mx-auto max-w-3xl text-center">
           <h2 className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">Still Have Questions?</h2>
-          <p className="text-muted-foreground mb-8">We're here to help. Reach out anytime — no question is too small.</p>
+          <p className="text-muted-foreground mb-8">We're here to help. Reach out anytime. No question is too small.</p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-xl">
               <Link to="/contact">Contact Us <ArrowRight className="ml-2 h-4 w-4" /></Link>

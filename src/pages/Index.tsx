@@ -622,7 +622,7 @@ const Index = () => {
               className="text-muted-foreground text-lg max-w-xl mx-auto mb-10 leading-relaxed"
             >
               Take the first step toward emotional safety. Whether it's a free resource, a conversation, or a deeper
-              program — we're here when you're ready.
+              program, we're here when you're ready.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 text-base px-8 py-6 rounded-xl">
