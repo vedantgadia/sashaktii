@@ -15,7 +15,7 @@ const Footer = () => {
           {/* Brand */}
           <div className="lg:col-span-1">
             <Link to="/" className="inline-block mb-3">
-              <img src={logoCombined} alt="SaShaktii" className="h-12 w-auto brightness-0 invert opacity-90" />
+              <img src={logoFull} alt="SaShaktii" className="h-14 w-auto brightness-0 invert opacity-90" />
             </Link>
             <p className="text-sm text-primary-foreground/70 leading-relaxed">
               Emotional healing support for women, men and couples navigating fertility journeys with safety,
