@@ -555,7 +555,7 @@ const Index = () => {
       {/* ===== FOUNDER ===== */}
       <section className="py-16 bg-gradient-to-b from-background to-muted relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
-          <img src={lotusWatermark} alt="" className="w-[800px] h-[800px] object-contain" />
+          <LotusWatermark className="w-[800px] h-[800px]" />
         </div>
 
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
