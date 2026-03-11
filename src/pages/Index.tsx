@@ -165,7 +165,7 @@ const Index = () => {
               </div>
               {/* Floating icon */}
               <div className="absolute right-[10%] md:right-[20%] top-1/2 transform translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-card/40 backdrop-blur-md rounded-full flex items-center justify-center border border-card/50 shadow-lg z-20">
-                <img src={logoPinkLotus} alt="" className="w-10 h-10" />
+                <img src={lotusIconCircle} alt="" className="w-14 h-14 object-contain" />
               </div>
             </motion.div>
 
