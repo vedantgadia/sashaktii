@@ -45,7 +45,7 @@ const Index = () => {
       return data ?? [];
     },
   });
-
+import lotusWatermark from "@/assets/lotus-watermark.png";
 
   const testimonials = [
     {
