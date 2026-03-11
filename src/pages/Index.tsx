@@ -201,13 +201,6 @@ const Index = () => {
                   >
                     <Link to="/emotional-mapping-call">Book a Discovery Call</Link>
                   </Button>
-                  <Button
-                    asChild
-                    size="lg"
-                    className="bg-foreground hover:bg-foreground/90 text-background px-8 py-6 rounded-full shadow-lg"
-                  >
-                    <Link to="/free-resources">Download Free Toolkit</Link>
-                  </Button>
                 </motion.div>
               </div>
             </motion.div>
