@@ -16,6 +16,9 @@ import {
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { useQuery } from "@tanstack/react-query";
+import { supabase } from "@/integrations/supabase/client";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 import logoPinkLotus from "@/assets/logo-pink-lotus.png";
 import archanaHero from "@/assets/archana-hero.jpg";
