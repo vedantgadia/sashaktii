@@ -36,7 +36,7 @@ const FAQ = () => {
               <span className="text-primary italic">Be Holding</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              We believe in clear, honest answers. If your question isn't here, please reach out — we're happy to help.
+              We believe in clear, honest answers. If your question isn't here, please reach out. We're happy to help.
             </motion.p>
           </motion.div>
         </div>
