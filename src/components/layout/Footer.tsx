@@ -59,8 +59,8 @@ const Footer = () => {
             <ul className="space-y-2.5">
               {[
                 { label: "About Archana", path: "/about" },
-                { label: "Our Framework", path: "/framework" },
                 { label: "Free Resources", path: "/free-resources" },
+                { label: "Testimonials", path: "/testimonials" },
                 { label: "FAQ", path: "/faq" },
                 { label: "Contact", path: "/contact" },
               ].map((link) => (
@@ -82,10 +82,10 @@ const Footer = () => {
             <p className="text-sm text-primary-foreground/70 leading-relaxed mb-4">
               You don't have to walk this journey alone. Reach out — we're here.
             </p>
-            <p className="text-sm text-primary-foreground/70">sashaktii9@gmail.com</p>
+            <p className="text-sm text-primary-foreground/70">hello@sashaktii.com</p>
             <div className="mt-5">
               <Link
-                to="/emotional-mapping-call"
+                to="/contact"
                 className="inline-flex items-center gap-2 text-sm font-medium bg-primary-foreground/10 hover:bg-primary-foreground/20 px-4 py-2.5 rounded-lg transition-colors"
               >
                 <Heart className="h-4 w-4" />
