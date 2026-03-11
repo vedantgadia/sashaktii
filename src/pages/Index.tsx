@@ -33,7 +33,19 @@ import frameworkBloom from "@/assets/framework-bloom.jpg";
 import { fadeInUp, stagger } from "@/lib/animations";
 
 const Index = () => {
-  
+  const { data: faqs } = useQuery({
+    queryKey: ["faqs-home"],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("faqs")
+        .select("*")
+        .eq("is_published", true)
+        .order("sort_order")
+        .limit(5);
+      return data ?? [];
+    },
+  });
+
 
   const testimonials = [
     {
