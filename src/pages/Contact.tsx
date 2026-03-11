@@ -122,6 +122,17 @@ const Contact = () => {
         </div>
       </section>
 
+      {submitted && (
+        <section className="py-12 md:py-20 px-4 bg-card">
+          <div className="container mx-auto max-w-3xl">
+            <CalendlyEmbed
+              title="Want to Talk? Book a Call"
+              subtitle="If you'd like to speak with Archana directly, pick a time below."
+            />
+          </div>
+        </section>
+      )}
+
       <Footer />
     </div>);
 
