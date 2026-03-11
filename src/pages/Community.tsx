@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Heart, Shield, Users, Flower2, Lock, CheckCircle2, HeartHandshake } from "lucide-react";
+import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -32,7 +33,10 @@ const Community = () => {
       <Navbar />
 
       {/* Hero — split layout */}
-      <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4">
+      <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4 relative overflow-hidden">
+        <div className="absolute bottom-0 right-0 opacity-[0.04] pointer-events-none transform translate-x-1/3 translate-y-1/4">
+          <LotusWatermark className="w-[450px] h-[450px]" />
+        </div>
         <div className="container mx-auto max-w-6xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <div>

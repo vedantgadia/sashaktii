@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Check, Heart, Star, Crown, Gem } from "lucide-react";
+import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -65,7 +66,10 @@ const WorkWithMe = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4">
+      <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4 relative overflow-hidden">
+        <div className="absolute top-0 left-0 opacity-[0.04] pointer-events-none transform -translate-x-1/3 -translate-y-1/4">
+          <LotusWatermark className="w-[500px] h-[500px]" />
+        </div>
         <div className="container mx-auto max-w-4xl text-center">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">Work With Me</motion.p>

@@ -1,11 +1,15 @@
 import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
 import logoCombined from "@/assets/logo-combined.png";
+import LotusWatermark from "@/components/LotusWatermark";
 
 const Footer = () => {
   return (
     <footer className="bg-primary text-primary-foreground relative overflow-hidden">
       <div className="absolute top-0 right-0 w-96 h-96 rounded-full bg-white/3 blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 opacity-[0.05] pointer-events-none transform translate-x-1/4 translate-y-1/3">
+        <LotusWatermark className="w-[400px] h-[400px] text-primary-foreground [&_*]:!text-primary-foreground" />
+      </div>
       <div className="container mx-auto px-4 md:px-6 py-16 md:py-20 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 md:gap-8">
           {/* Brand */}

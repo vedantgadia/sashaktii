@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown, Heart, ShieldCheck, Sparkles, Brain, Hand, Infinity } from "lucide-react";
+import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -22,6 +23,10 @@ const About = () => {
 
       {/* ═══════════════ HERO ═══════════════ */}
       <section className="relative pt-28 md:pt-36 pb-20 lg:pb-32 px-4 overflow-hidden">
+        {/* Lotus watermark */}
+        <div className="absolute bottom-0 left-0 opacity-[0.04] pointer-events-none transform -translate-x-1/4 translate-y-1/4">
+          <LotusWatermark className="w-[500px] h-[500px]" />
+        </div>
         {/* Soft pink gradient blob behind image */}
         <div
           className="absolute top-0 right-0 w-[60%] h-full bg-secondary/[0.06] pointer-events-none"

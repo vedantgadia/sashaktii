@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
+import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import Navbar from "@/components/layout/Navbar";
@@ -23,7 +24,10 @@ const FAQ = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4">
+      <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4 relative overflow-hidden">
+        <div className="absolute bottom-0 left-0 opacity-[0.04] pointer-events-none transform -translate-x-1/4 translate-y-1/3">
+          <LotusWatermark className="w-[400px] h-[400px]" />
+        </div>
         <div className="container mx-auto max-w-4xl text-center">
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">FAQ</motion.p>
