@@ -191,8 +191,8 @@ const Index = () => {
                   <span className="text-secondary italic">Grace.</span>
                 </motion.h1>
                 <motion.p variants={fadeInUp} className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">
-                  Evidence-based emotional healing for women and couples during their path to motherhood. Don't lose
-                  yourself — find strength.
+              Evidence-based emotional healing for women and couples on their path to motherhood. Don't lose
+                  yourself. Find strength.
                 </motion.p>
                 <motion.div variants={fadeInUp} className="flex flex-wrap gap-4">
                   <Button
