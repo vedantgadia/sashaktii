@@ -36,7 +36,7 @@ const Partnership = () => {
             {[
               { icon: Heart, title: "Better Patient Experience", desc: "Emotionally supported patients feel safer, more compliant, and more resilient through treatment cycles." },
               { icon: Users, title: "Stronger Relationships", desc: "Couples who receive emotional support navigate treatment with less conflict and more connection." },
-              { icon: Stethoscope, title: "Complementary Care", desc: "We don't compete with medical care — we complement it. Emotional healing alongside medical treatment." },
+              { icon: Stethoscope, title: "Complementary Care", desc: "We don't compete with medical care. We complement it. Emotional healing alongside medical treatment." },
             ].map((item, i) => (
               <motion.div key={i} variants={fadeInUp} className="p-8 rounded-2xl bg-background border border-border/50 text-center">
                 <item.icon className="h-7 w-7 text-primary mx-auto mb-4" />
