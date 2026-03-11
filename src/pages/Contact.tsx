@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Mail, MessageCircle } from "lucide-react";
+import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
