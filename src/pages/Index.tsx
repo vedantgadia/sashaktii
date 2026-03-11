@@ -644,7 +644,58 @@ const Index = () => {
         </div>
       </section>
 
-      {/* ===== FINAL CTA ===== */}
+      {/* ===== FAQ ===== */}
+      <section className="py-16 md:py-24 bg-muted/20 px-4">
+        <div className="container mx-auto max-w-3xl">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={stagger}
+            className="text-center mb-12"
+          >
+            <motion.p variants={fadeInUp} className="text-xs font-medium text-secondary tracking-[0.25em] uppercase mb-4">
+              ✦ Common Questions
+            </motion.p>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
+              Frequently Asked Questions
+            </motion.h2>
+            <motion.p variants={fadeInUp} className="text-muted-foreground max-w-lg mx-auto">
+              Everything you need to know about SaShaktii and how we support you.
+            </motion.p>
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
+            {faqs && faqs.length > 0 ? (
+              <Accordion type="single" collapsible className="space-y-3">
+                {faqs.map((faq) => (
+                  <AccordionItem
+                    key={faq.id}
+                    value={faq.id}
+                    className="bg-card rounded-2xl border border-border/50 px-6 data-[state=open]:border-secondary/30 transition-colors"
+                  >
+                    <AccordionTrigger className="text-left font-heading font-semibold text-foreground hover:no-underline py-5">
+                      {faq.question}
+                    </AccordionTrigger>
+                    <AccordionContent className="text-muted-foreground leading-relaxed pb-5">
+                      {faq.answer}
+                    </AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            ) : (
+              <p className="text-center text-muted-foreground">Loading...</p>
+            )}
+          </motion.div>
+
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mt-8">
+            <Button asChild variant="outline" className="rounded-xl border-primary/30 text-primary">
+              <Link to="/faq">View All FAQs</Link>
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
       <section className="py-14 md:py-20 bg-primary/5 px-4">
         <div className="container mx-auto max-w-3xl text-center">
           <motion.div
