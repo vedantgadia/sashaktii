@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Heart } from "lucide-react";
-import logoCombined from "@/assets/logo-combined.png";
+import logoFull from "@/assets/logo-full.png";
 import LotusWatermark from "@/components/LotusWatermark";
 
 const Footer = () => {
