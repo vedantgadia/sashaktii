@@ -121,13 +121,6 @@ const Contact = () => {
               <h3 className="font-heading font-semibold text-foreground mb-1">Support</h3>
               <p className="text-sm text-muted-foreground">All our services are offered online — available worldwide.</p>
             </motion.div>
-            <motion.div variants={fadeInUp} className="p-6 rounded-xl bg-card border border-border/50">
-              <h3 className="font-heading font-semibold text-foreground mb-2">For Clinics & Partners</h3>
-              <p className="text-sm text-muted-foreground mb-3">Interested in offering emotional support to your patients? Let's talk.</p>
-              <Button asChild variant="outline" size="sm" className="border-primary/30 text-primary">
-                <a href="/partnership">Learn About Partnerships</a>
-              </Button>
-            </motion.div>
           </motion.div>
         </div>
       </section>
