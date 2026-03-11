@@ -52,7 +52,7 @@ const About = () => {
                 variants={fadeInUp}
                 className="text-4xl md:text-5xl lg:text-[3.5rem] font-heading font-extrabold text-foreground leading-[1.1] mb-6"
               >
-                I Know This Pain —{" "}
+                I Know This Pain.{" "}
                 <span className="text-primary italic">Because I Lived It</span>
               </motion.h1>
 
