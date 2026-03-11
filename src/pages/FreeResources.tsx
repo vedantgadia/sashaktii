@@ -244,7 +244,10 @@ const FreeResources = () => {
       </section>
 
       {/* What to Expect */}
-      <section className="py-20 md:py-28 px-4 bg-muted/20">
+      <section className="py-20 md:py-28 px-4 bg-muted/20 relative overflow-hidden">
+        <div className="absolute bottom-0 right-0 opacity-[0.04] pointer-events-none transform translate-x-1/4 translate-y-1/4">
+          <LotusWatermark className="w-[500px] h-[500px]" />
+        </div>
         <div className="container mx-auto max-w-4xl">
           <motion.div
             initial="hidden"
