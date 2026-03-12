@@ -176,7 +176,7 @@ const Index = () => {
                   <br />
                   <span className="text-secondary italic">Grace.</span>
                 </motion.h1>
-                <motion.p variants={fadeInUp} className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">Restore emotional balance, rebuild body trust, and stay connected to yourself and your partner through the journey to parenthood.
+                <motion.p variants={fadeInUp} className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">Evidence-based emotional healing and nervous-system support for women and couples navigating the fertility journey. Find emotional balance, body trust, and deeper connection along the path to parenthood.
 
 
                 </motion.p>
