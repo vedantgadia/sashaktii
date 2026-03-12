@@ -35,7 +35,7 @@ const Blog = () => {
     e.preventDefault();
     if (!subEmail.trim()) return;
     setSubmitting(true);
-    const { error } = await supabase.from("newsletter_subscribers").insert({ email: subEmail.trim(), source: "blog" });
+    const { error } = await supabase.from("toolkit_interests").insert({ email: subEmail.trim(), source: "blog" });
     setSubmitting(false);
     if (error) {
       if (error.code === "23505") toast.success("You're already subscribed!");

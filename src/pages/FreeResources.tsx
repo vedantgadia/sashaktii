@@ -32,7 +32,7 @@ const FreeResources = () => {
 
     const fullPhone = `${countryCode} ${phone.trim()}`;
 
-    const { error } = await supabase.from("newsletter_subscribers").insert({
+    const { error } = await supabase.from("toolkit_interests").insert({
       email: form.email.trim(),
       first_name: form.first_name.trim(),
       source: "toolkit_interest",

@@ -1,0 +1,1 @@
+ALTER TABLE public.newsletter_subscribers RENAME TO toolkit_interests;
