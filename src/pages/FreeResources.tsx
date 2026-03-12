@@ -51,7 +51,7 @@ const FreeResources = () => {
     // Send notification email
     await supabase.functions.invoke("send-email", {
       body: {
-        type: "toolkit_interest",
+        type: "toolkit",
         data: {
           first_name: form.first_name.trim(),
           email: form.email.trim(),
