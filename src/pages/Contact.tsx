@@ -7,8 +7,9 @@ import Footer from "@/components/layout/Footer";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { toast } from "sonner";
+import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
@@ -16,6 +17,11 @@ const Contact = () => {
   const [countryCode, setCountryCode] = useState("+91");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,7 +29,24 @@ const Contact = () => {
       toast.error("Please fill in all required fields.");
       return;
     }
+    if (!turnstileToken) {
+      toast.error("Please complete the verification check.");
+      return;
+    }
     setSubmitting(true);
+
+    // Verify turnstile token server-side
+    const { data: verifyData, error: verifyError } = await supabase.functions.invoke("verify-turnstile", {
+      body: { token: turnstileToken },
+    });
+    if (verifyError || !verifyData?.success) {
+      setSubmitting(false);
+      toast.error("Verification failed. Please try again.");
+      resetTurnstile();
+      setTurnstileToken(null);
+      return;
+    }
+
     const fullPhone = `${countryCode} ${phone.trim()}`;
     const { error } = await supabase.from("contact_submissions").insert(form);
     if (error) {
@@ -32,7 +55,6 @@ const Contact = () => {
       return;
     }
 
-    // Send emails via edge function
     await supabase.functions.invoke("send-email", {
       body: { type: "contact", data: { ...form, phone: fullPhone } }
     });
@@ -42,6 +64,8 @@ const Contact = () => {
     setSubmitted(true);
     setForm({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
     setPhone("");
+    resetTurnstile();
+    setTurnstileToken(null);
   };
 
   return (
