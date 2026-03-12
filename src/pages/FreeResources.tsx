@@ -6,9 +6,10 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { toast } from "sonner";
 import heroArches from "@/assets/toolkit-hero-arches.jpg";
+import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
 
 const comingSoonItems = [
   { icon: Leaf, label: "Anxiety Reset Audio" },
@@ -24,11 +25,32 @@ const FreeResources = () => {
   const [phone, setPhone] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.first_name.trim() || !form.email.trim() || !phone.trim()) return;
+    if (!turnstileToken) {
+      toast.error("Please complete the verification check.");
+      return;
+    }
     setSubmitting(true);
+
+    // Verify turnstile token server-side
+    const { data: verifyData, error: verifyError } = await supabase.functions.invoke("verify-turnstile", {
+      body: { token: turnstileToken },
+    });
+    if (verifyError || !verifyData?.success) {
+      setSubmitting(false);
+      toast.error("Verification failed. Please try again.");
+      resetTurnstile();
+      setTurnstileToken(null);
+      return;
+    }
 
     const fullPhone = `${countryCode} ${phone.trim()}`;
 
@@ -48,7 +70,6 @@ const FreeResources = () => {
       return;
     }
 
-    // Send notification email
     await supabase.functions.invoke("send-email", {
       body: {
         type: "toolkit",
@@ -64,6 +85,8 @@ const FreeResources = () => {
     toast.success("You're on the list! We'll let you know when the toolkit is ready. 💛");
     setForm({ first_name: "", email: "" });
     setPhone("");
+    resetTurnstile();
+    setTurnstileToken(null);
   };
 
   return (
