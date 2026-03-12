@@ -123,14 +123,15 @@ const Contact = () => {
       </section>
 
       {submitted && (
-        <section className="py-12 md:py-20 px-4 bg-card">
-          <div className="container mx-auto max-w-3xl">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setSubmitted(false)}>
+          <div className="bg-card rounded-2xl border border-border/50 p-6 max-w-lg w-full relative" onClick={(e) => e.stopPropagation()}>
+            <button onClick={() => setSubmitted(false)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground text-xl">✕</button>
             <CalendlyEmbed
               title="Want to Talk? Book a Call"
               subtitle="If you'd like to speak with Archana directly, pick a time below."
             />
           </div>
-        </section>
+        </div>
       )}
 
       <Footer />
