@@ -8,19 +8,41 @@ import Footer from "@/components/layout/Footer";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { toast } from "sonner";
+import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
 
 const EmotionalMappingCall = () => {
   const [showForm, setShowForm] = useState(false);
   const [showCalendly, setShowCalendly] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim()) return;
+    if (!turnstileToken) {
+      toast.error("Please complete the verification check.");
+      return;
+    }
     setSubmitting(true);
+
+    const { data: verifyData, error: verifyError } = await supabase.functions.invoke("verify-turnstile", {
+      body: { token: turnstileToken },
+    });
+    if (verifyError || !verifyData?.success) {
+      setSubmitting(false);
+      toast.error("Verification failed. Please try again.");
+      resetTurnstile();
+      setTurnstileToken(null);
+      return;
+    }
+
     const { error } = await supabase.from("call_bookings").insert(form);
     setSubmitting(false);
     if (error) {
@@ -30,6 +52,8 @@ const EmotionalMappingCall = () => {
       setForm({ name: "", email: "", phone: "", message: "" });
       setShowForm(false);
       setShowCalendly(true);
+      resetTurnstile();
+      setTurnstileToken(null);
     }
   };
 
@@ -46,7 +70,8 @@ const EmotionalMappingCall = () => {
           <input type="email" placeholder="Your email" maxLength={255} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
           <input type="tel" placeholder="Phone number (optional)" maxLength={20} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
           <textarea rows={3} placeholder="Anything you'd like us to know? (optional)" maxLength={5000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" />
-          <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
+          <TurnstileWidget onVerify={handleTurnstileVerify} onExpire={() => setTurnstileToken(null)} className="flex justify-center" />
+          <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting || !turnstileToken}>
             {submitting ? "Submitting..." : "Request My Free Call"}
           </Button>
         </form>

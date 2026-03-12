@@ -6,17 +6,39 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { toast } from "sonner";
+import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
 
 const Webinar = () => {
   const [form, setForm] = useState({ first_name: "", email: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.first_name.trim() || !form.email.trim()) return;
+    if (!turnstileToken) {
+      toast.error("Please complete the verification check.");
+      return;
+    }
     setSubmitting(true);
+
+    const { data: verifyData, error: verifyError } = await supabase.functions.invoke("verify-turnstile", {
+      body: { token: turnstileToken },
+    });
+    if (verifyError || !verifyData?.success) {
+      setSubmitting(false);
+      toast.error("Verification failed. Please try again.");
+      resetTurnstile();
+      setTurnstileToken(null);
+      return;
+    }
+
     const { error } = await supabase.from("webinar_registrations").insert(form);
     setSubmitting(false);
     if (error) {
@@ -24,6 +46,8 @@ const Webinar = () => {
     } else {
       toast.success("You're registered! We'll notify you when the date is set. 💛");
       setForm({ first_name: "", email: "" });
+      resetTurnstile();
+      setTurnstileToken(null);
     }
   };
 
@@ -111,7 +135,8 @@ const Webinar = () => {
             <motion.form variants={fadeInUp} className="max-w-sm mx-auto space-y-4" onSubmit={handleRegister}>
               <input type="text" placeholder="Your first name" maxLength={200} value={form.first_name} onChange={(e) => setForm({ ...form, first_name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
               <input type="email" placeholder="Your email address" maxLength={255} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
-              <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
+              <TurnstileWidget onVerify={handleTurnstileVerify} onExpire={() => setTurnstileToken(null)} className="flex justify-center" />
+              <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting || !turnstileToken}>
                 {submitting ? "Registering..." : "Register Free"} <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
               <p className="text-xs text-muted-foreground">We respect your privacy. Unsubscribe anytime.</p>
