@@ -83,9 +83,6 @@ const Navbar = () => {
               </Link>
             ))}
             <div className="flex flex-col gap-2 mt-3 pt-3 border-t border-border/50">
-              <Button asChild variant="outline" className="border-primary/30 text-primary">
-                <Link to="/free-resources" onClick={() => setIsOpen(false)}>Free Toolkit</Link>
-              </Button>
               <Button asChild className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
                 <Link to="/emotional-mapping-call" onClick={() => setIsOpen(false)}>Book a Call</Link>
               </Button>
