@@ -3,6 +3,27 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
 };
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+
+function isValidEmail(email: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 255;
+}
+
+const VALID_INQUIRY_TYPES = [
+  'General Inquiry',
+  'Coaching',
+  'Collaboration',
+  'Media',
+  'Other',
+];
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
@@ -11,10 +32,22 @@ Deno.serve(async (req) => {
   try {
     const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY');
     if (!RESEND_API_KEY) {
-      throw new Error('RESEND_API_KEY not configured');
+      console.error('RESEND_API_KEY not configured');
+      return new Response(JSON.stringify({ error: 'Service temporarily unavailable' }), {
+        status: 503,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
-    const { type, data } = await req.json();
+    const body = await req.json();
+    const { type, data } = body;
+
+    if (!type || !data || typeof data !== 'object') {
+      return new Response(JSON.stringify({ error: 'Invalid request' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     const adminEmail = 'sashaktii9@gmail.com';
     const fromEmail = 'noreply@updates.sashaktii.com';
@@ -24,26 +57,50 @@ Deno.serve(async (req) => {
     if (type === 'contact') {
       const { name, email, inquiry_type, message, phone } = data;
 
-      // Email to admin
+      // Validate required fields
+      if (!name || !email || !message) {
+        return new Response(JSON.stringify({ error: 'Missing required fields' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      // Validate types and lengths
+      if (typeof name !== 'string' || name.length > 200 ||
+          typeof email !== 'string' || !isValidEmail(email) ||
+          typeof message !== 'string' || message.length > 5000 ||
+          (phone && (typeof phone !== 'string' || phone.length > 30)) ||
+          (inquiry_type && !VALID_INQUIRY_TYPES.includes(inquiry_type))) {
+        return new Response(JSON.stringify({ error: 'Invalid input' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const safeName = escapeHtml(name.trim());
+      const safeEmail = escapeHtml(email.trim());
+      const safePhone = phone ? escapeHtml(String(phone).trim()) : 'N/A';
+      const safeInquiry = escapeHtml(inquiry_type || 'General Inquiry');
+      const safeMessage = escapeHtml(message.trim());
+
       emails.push({
         from: fromEmail,
         to: [adminEmail],
-        subject: `New Contact Form: ${inquiry_type} from ${name}`,
+        subject: `New Contact Form: ${safeInquiry} from ${safeName}`,
         html: `
           <h2>New Contact Submission</h2>
-          <p><strong>Name:</strong> ${name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Phone:</strong> ${phone || 'N/A'}</p>
-          <p><strong>Inquiry Type:</strong> ${inquiry_type}</p>
+          <p><strong>Name:</strong> ${safeName}</p>
+          <p><strong>Email:</strong> ${safeEmail}</p>
+          <p><strong>Phone:</strong> ${safePhone}</p>
+          <p><strong>Inquiry Type:</strong> ${safeInquiry}</p>
           <p><strong>Message:</strong></p>
-          <p>${message}</p>
+          <p>${safeMessage}</p>
         `,
       });
 
-      // Email to user
       emails.push({
         from: fromEmail,
-        to: [email],
+        to: [email.trim()],
         subject: `Thank you for reaching out to SaShaktii`,
         html: `
           <p>Hi,</p>
@@ -58,35 +115,57 @@ Deno.serve(async (req) => {
     } else if (type === 'toolkit') {
       const { first_name, email, phone } = data;
 
-      // Email to admin
+      if (!email) {
+        return new Response(JSON.stringify({ error: 'Missing required fields' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      if (typeof email !== 'string' || !isValidEmail(email) ||
+          (first_name && (typeof first_name !== 'string' || first_name.length > 200)) ||
+          (phone && (typeof phone !== 'string' || phone.length > 30))) {
+        return new Response(JSON.stringify({ error: 'Invalid input' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const safeName = first_name ? escapeHtml(String(first_name).trim()) : '';
+      const safeEmail = escapeHtml(email.trim());
+      const safePhone = phone ? escapeHtml(String(phone).trim()) : 'N/A';
+
       emails.push({
         from: fromEmail,
         to: [adminEmail],
-        subject: `New Toolkit Download: ${first_name}`,
+        subject: `New Toolkit Download: ${safeName || 'Unknown'}`,
         html: `
           <h2>New Toolkit Download Request</h2>
-          <p><strong>Name:</strong> ${first_name}</p>
-          <p><strong>Email:</strong> ${email}</p>
-          <p><strong>Phone:</strong> ${phone || 'N/A'}</p>
+          <p><strong>Name:</strong> ${safeName || 'N/A'}</p>
+          <p><strong>Email:</strong> ${safeEmail}</p>
+          <p><strong>Phone:</strong> ${safePhone}</p>
         `,
       });
 
-      // Email to user
       emails.push({
         from: fromEmail,
-        to: [email],
-        subject: `Your Inner Calm Fertility Toolkit is here, ${first_name} 💛`,
+        to: [email.trim()],
+        subject: safeName ? `Your Inner Calm Fertility Toolkit is here, ${safeName} 💛` : `Your Inner Calm Fertility Toolkit is here 💛`,
         html: `
-          <h2>Welcome, ${first_name}!</h2>
+          <h2>Welcome${safeName ? `, ${safeName}` : ''}!</h2>
           <p>Thank you for downloading the Inner Calm Fertility Toolkit.</p>
           <p>We're preparing your toolkit and it will arrive in your inbox shortly.</p>
           <p>In the meantime, know that you are not alone on this journey. 💛</p>
           <p>With love,<br/>Team Sashaktii</p>
         `,
       });
+    } else {
+      return new Response(JSON.stringify({ error: 'Invalid request type' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
-    // Send all emails
     const results = await Promise.all(
       emails.map((email) =>
         fetch('https://api.resend.com/emails', {
@@ -104,7 +183,7 @@ Deno.serve(async (req) => {
     if (failed.length > 0) {
       const errorText = await failed[0].text();
       console.error('Resend error:', errorText);
-      return new Response(JSON.stringify({ error: 'Failed to send some emails', details: errorText }), {
+      return new Response(JSON.stringify({ error: 'Failed to send emails' }), {
         status: 500,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       });
@@ -115,7 +194,7 @@ Deno.serve(async (req) => {
     });
   } catch (error) {
     console.error('Error:', error);
-    return new Response(JSON.stringify({ error: error.message }), {
+    return new Response(JSON.stringify({ error: 'An unexpected error occurred' }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
