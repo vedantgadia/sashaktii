@@ -11,8 +11,8 @@ import {
   Brain,
   Quote,
   BriefcaseMedical,
-  Cloud,
-} from "lucide-react";
+  Cloud } from
+"lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -36,85 +36,85 @@ const Index = () => {
   const { data: faqs } = useQuery({
     queryKey: ["faqs-home"],
     queryFn: async () => {
-      const { data } = await supabase
-        .from("faqs")
-        .select("*")
-        .eq("is_published", true)
-        .order("sort_order")
-        .limit(5);
+      const { data } = await supabase.
+      from("faqs").
+      select("*").
+      eq("is_published", true).
+      order("sort_order").
+      limit(5);
       return data ?? [];
-    },
+    }
   });
 
   const { data: testimonials = [] } = useQuery({
     queryKey: ["testimonials-home"],
     queryFn: async () => {
-      const { data } = await supabase
-        .from("testimonials")
-        .select("*")
-        .eq("is_published", true)
-        .order("sort_order");
+      const { data } = await supabase.
+      from("testimonials").
+      select("*").
+      eq("is_published", true).
+      order("sort_order");
       return data ?? [];
-    },
+    }
   });
 
   const frameworkSteps = [
-    {
-      title: "Stabilize",
-      desc: "Restore calm, process grief, and find your footing.",
-      image: frameworkStabilize,
-      color: "from-primary/90",
-    },
-    {
-      title: "Strengthen",
-      desc: "Rebuild resilience, boundaries, and self-trust.",
-      image: frameworkStrengthen,
-      color: "from-accent/90",
-    },
-    {
-      title: "Align",
-      desc: "Connect with your intuition and authentic desires.",
-      image: frameworkAlign,
-      color: "from-foreground/90",
-    },
-    {
-      title: "Bloom",
-      desc: "Embrace your journey with renewed purpose and joy.",
-      image: frameworkBloom,
-      color: "from-primary/90",
-    },
-  ];
+  {
+    title: "Stabilize",
+    desc: "Restore calm, process grief, and find your footing.",
+    image: frameworkStabilize,
+    color: "from-primary/90"
+  },
+  {
+    title: "Strengthen",
+    desc: "Rebuild resilience, boundaries, and self-trust.",
+    image: frameworkStrengthen,
+    color: "from-accent/90"
+  },
+  {
+    title: "Align",
+    desc: "Connect with your intuition and authentic desires.",
+    image: frameworkAlign,
+    color: "from-foreground/90"
+  },
+  {
+    title: "Bloom",
+    desc: "Embrace your journey with renewed purpose and joy.",
+    image: frameworkBloom,
+    color: "from-primary/90"
+  }];
+
 
   const whoCards = [
-    {
-      icon: <Heart className="w-7 h-7 text-secondary" fill="currentColor" />,
-      title: "TTC Journey",
-      desc: "For those on the natural path, carrying the monthly weight of hope and disappointment.",
-      bg: "bg-gradient-to-br from-secondary/5 to-card",
-      iconBg: "bg-secondary/10",
-    },
-    {
-      icon: <BriefcaseMedical className="w-7 h-7 text-primary" fill="currentColor" />,
-      title: "IUI/IVF Cycles",
-      desc: "Supporting you through the emotional toll of clinical treatment. Finding calm between injections, appointments, and waiting.",
-      bg: "bg-gradient-to-br from-primary/5 to-card",
-      iconBg: "bg-primary/10",
-    },
-    {
-      icon: <Cloud className="w-7 h-7 text-secondary" fill="currentColor" />,
-      title: "Healing from Loss",
-      desc: "A gentle space for the bereaved. Honoring your loss and healing the heart with absolute compassion.",
-      bg: "bg-gradient-to-br from-secondary/5 to-card",
-      iconBg: "bg-secondary/10",
-    },
-    {
-      icon: <Brain className="w-7 h-7 text-primary" fill="currentColor" />,
-      title: "Emotionally Exhausted & Confused",
-      desc: "When the overwhelm takes over and you don't know what to feel anymore. A space to find clarity and calm.",
-      bg: "bg-gradient-to-br from-primary/5 to-card",
-      iconBg: "bg-primary/10",
-    },
-  ];
+  {
+    icon: <Heart className="w-7 h-7 text-secondary" fill="currentColor" />,
+    title: "TTC Journey",
+    desc: "For those on the natural path, carrying the monthly weight of hope and disappointment.",
+    bg: "bg-gradient-to-br from-secondary/5 to-card",
+    iconBg: "bg-secondary/10"
+  },
+  {
+    icon: <BriefcaseMedical className="w-7 h-7 text-primary" fill="currentColor" />,
+    title: "IUI/IVF Cycles",
+    desc: "Supporting you through the emotional toll of clinical treatment. Finding calm between injections, appointments, and waiting.",
+    bg: "bg-gradient-to-br from-primary/5 to-card",
+    iconBg: "bg-primary/10"
+  },
+  {
+    icon: <Cloud className="w-7 h-7 text-secondary" fill="currentColor" />,
+    title: "Healing from Loss",
+    desc: "A gentle space for the bereaved. Honoring your loss and healing the heart with absolute compassion.",
+    bg: "bg-gradient-to-br from-secondary/5 to-card",
+    iconBg: "bg-secondary/10"
+  },
+  {
+    icon: <Brain className="w-7 h-7 text-primary" fill="currentColor" />,
+    title: "Emotionally Exhausted & Confused",
+    desc: "When the overwhelm takes over and you don't know what to feel anymore. A space to find clarity and calm.",
+    bg: "bg-gradient-to-br from-primary/5 to-card",
+    iconBg: "bg-primary/10"
+  }];
+
 
   return (
     <div className="min-h-screen bg-background">
@@ -141,14 +141,14 @@ const Index = () => {
               initial={{ opacity: 0, x: -40 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.7 }}
-              className="w-full md:w-1/2 relative flex justify-center md:justify-start md:pl-8 lg:pl-16 mb-12 md:mb-0"
-            >
+              className="w-full md:w-1/2 relative flex justify-center md:justify-start md:pl-8 lg:pl-16 mb-12 md:mb-0">
+              
               <div className="relative w-4/5 max-w-md rounded-2xl overflow-hidden shadow-2xl">
                 <img
                   src={archanaHero}
                   alt="Archana Khemka — Emotional Creation Mentor"
-                  className="w-full h-auto object-cover aspect-[4/5]"
-                />
+                  className="w-full h-auto object-cover aspect-[4/5]" />
+                
               </div>
               {/* Floating icon */}
               <div className="absolute right-[10%] md:right-[20%] top-1/2 transform translate-x-1/2 -translate-y-1/2 w-20 h-20 bg-card/40 backdrop-blur-md rounded-full flex items-center justify-center border border-card/50 shadow-lg z-20">
@@ -161,13 +161,13 @@ const Index = () => {
               initial="hidden"
               animate="visible"
               variants={stagger}
-              className="w-full md:w-1/2 md:pl-8 lg:pl-12"
-            >
+              className="w-full md:w-1/2 md:pl-8 lg:pl-12">
+              
               <div className="max-w-xl">
                 <motion.h1
                   variants={fadeInUp}
-                  className="text-4xl lg:text-6xl font-heading text-foreground leading-[1.1] mb-6"
-                >
+                  className="text-4xl lg:text-6xl font-heading text-foreground leading-[1.1] mb-6">
+                  
                   Reclaim Your Self.
                   <br />
                   Navigate Fertility
@@ -176,16 +176,16 @@ const Index = () => {
                   <br />
                   <span className="text-secondary italic">Grace.</span>
                 </motion.h1>
-                <motion.p variants={fadeInUp} className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">
-              Evidence-based emotional healing for women and couples on their path to motherhood. Don't lose
-                  yourself. Find strength.
+                <motion.p variants={fadeInUp} className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">Evidence-based emotional healing for women, men and couples on their path to parenthood. Don't lose yourself. Move your body from stress to conception.
+
+
                 </motion.p>
                 <motion.div variants={fadeInUp} className="flex flex-wrap gap-4">
                   <Button
                     asChild
                     size="lg"
-                    className="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-8 py-6 rounded-full shadow-lg"
-                  >
+                    className="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-8 py-6 rounded-full shadow-lg">
+                    
                     <Link to="/emotional-mapping-call">Book a Discovery Call</Link>
                   </Button>
                 </motion.div>
@@ -202,8 +202,8 @@ const Index = () => {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-heading text-foreground mb-10"
-          >
+            className="text-4xl md:text-5xl font-heading text-foreground mb-10">
+            
             You Are Not Alone
           </motion.h2>
 
@@ -212,47 +212,47 @@ const Index = () => {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="flex flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto"
-          >
+            className="flex flex-wrap items-center justify-center gap-3 max-w-3xl mx-auto">
+            
             {[
-              { text: "My body feels betrayed.", featured: true },
-              { text: "I keep blaming myself.", featured: false },
-              { text: "I'm scared to hope again.", featured: true },
-              { text: "This journey is hurting my relationship.", featured: false },
-              { text: "I don't recognize myself.", featured: true },
-              { text: "I'm tired of being strong.", featured: false },
-              { text: "This is overwhelming.", featured: false },
-              { text: "Everyone around me is pregnant.", featured: true },
-              { text: "I feel like I'm failing.", featured: true },
-              { text: "No one truly understands.", featured: false },
-              { text: "I've lost who I was before this.", featured: false },
-              { text: "I can't enjoy anything anymore.", featured: true },
-            ].map((item, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.05, duration: 0.4 }}
-                className={`px-5 py-2.5 rounded-full shadow-sm border border-card ${
-                  item.featured
-                    ? "bg-gradient-to-r from-secondary/10 to-secondary/15 scale-105"
-                    : "bg-gradient-to-r from-primary/5 to-primary/10"
-                }`}
-              >
+            { text: "My body feels betrayed.", featured: true },
+            { text: "I keep blaming myself.", featured: false },
+            { text: "I'm scared to hope again.", featured: true },
+            { text: "This journey is hurting my relationship.", featured: false },
+            { text: "I don't recognize myself.", featured: true },
+            { text: "I'm tired of being strong.", featured: false },
+            { text: "This is overwhelming.", featured: false },
+            { text: "Everyone around me is pregnant.", featured: true },
+            { text: "I feel like I'm failing.", featured: true },
+            { text: "No one truly understands.", featured: false },
+            { text: "I've lost who I was before this.", featured: false },
+            { text: "I can't enjoy anything anymore.", featured: true }].
+            map((item, idx) =>
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, scale: 0.9 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: idx * 0.05, duration: 0.4 }}
+              className={`px-5 py-2.5 rounded-full shadow-sm border border-card ${
+              item.featured ?
+              "bg-gradient-to-r from-secondary/10 to-secondary/15 scale-105" :
+              "bg-gradient-to-r from-primary/5 to-primary/10"}`
+              }>
+              
                 <p className={`font-medium text-sm ${item.featured ? "text-foreground" : "text-muted-foreground"}`}>
                   "{item.text}"
                 </p>
               </motion.div>
-            ))}
+            )}
           </motion.div>
 
           <motion.p
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="text-primary font-medium mt-8"
-          >
+            className="text-primary font-medium mt-8">
+            
             If any of this resonates, you've found a safe place.
           </motion.p>
         </div>
@@ -273,12 +273,12 @@ const Index = () => {
               whileInView="visible"
               viewport={{ once: true }}
               variants={stagger}
-              className="w-full lg:w-1/3 lg:sticky lg:top-32"
-            >
+              className="w-full lg:w-1/3 lg:sticky lg:top-32">
+              
               <motion.div
                 variants={fadeInUp}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border/50 shadow-sm mb-6"
-              >
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-card border border-border/50 shadow-sm mb-6">
+                
                 <Flower2 className="w-4 h-4 text-secondary" />
                 <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
                   Your Journey
@@ -286,8 +286,8 @@ const Index = () => {
               </motion.div>
               <motion.h2
                 variants={fadeInUp}
-                className="text-4xl md:text-5xl font-heading text-foreground mb-6 leading-[1.15]"
-              >
+                className="text-4xl md:text-5xl font-heading text-foreground mb-6 leading-[1.15]">
+                
                 Who This Is For
               </motion.h2>
               <motion.p variants={fadeInUp} className="text-muted-foreground text-lg leading-relaxed mb-8">
@@ -296,8 +296,8 @@ const Index = () => {
               </motion.p>
               <motion.div
                 variants={fadeInUp}
-                className="hidden lg:flex items-center gap-4 text-sm font-medium text-foreground"
-              >
+                className="hidden lg:flex items-center gap-4 text-sm font-medium text-foreground">
+                
                 <div className="w-12 h-[1px] bg-border"></div>
                 Explore our specialized support
               </motion.div>
@@ -309,21 +309,21 @@ const Index = () => {
               whileInView="visible"
               viewport={{ once: true }}
               variants={stagger}
-              className="w-full lg:w-2/3"
-            >
+              className="w-full lg:w-2/3">
+              
               <div className="grid sm:grid-cols-2 gap-6 lg:gap-8">
                 {/* Column 1 */}
                 <div className="flex flex-col gap-6 lg:gap-8">
-                  {[whoCards[0], whoCards[2]].map((card, idx) => (
-                    <Link to="/contact" key={idx}>
+                  {[whoCards[0], whoCards[2]].map((card, idx) =>
+                  <Link to="/contact" key={idx}>
                       <motion.div
-                        variants={fadeInUp}
-                        className={`group relative ${card.bg} rounded-[2.5rem] p-8 md:p-10 shadow-sm border border-card hover:shadow-lg hover:-translate-y-1 transition-all duration-500 overflow-hidden cursor-pointer`}
-                      >
+                      variants={fadeInUp}
+                      className={`group relative ${card.bg} rounded-[2.5rem] p-8 md:p-10 shadow-sm border border-card hover:shadow-lg hover:-translate-y-1 transition-all duration-500 overflow-hidden cursor-pointer`}>
+                      
                         <div className="absolute top-0 right-0 w-32 h-32 bg-card/40 rounded-full blur-2xl transform translate-x-1/2 -translate-y-1/2 group-hover:scale-150 transition-transform duration-700"></div>
                         <div
-                          className={`w-16 h-16 ${card.iconBg} rounded-2xl flex items-center justify-center mb-8 relative z-10 group-hover:scale-110 transition-transform duration-500`}
-                        >
+                        className={`w-16 h-16 ${card.iconBg} rounded-2xl flex items-center justify-center mb-8 relative z-10 group-hover:scale-110 transition-transform duration-500`}>
+                        
                           {card.icon}
                         </div>
                         <h3 className="text-2xl font-heading text-foreground mb-4 relative z-10">{card.title}</h3>
@@ -333,20 +333,20 @@ const Index = () => {
                         </div>
                       </motion.div>
                     </Link>
-                  ))}
+                  )}
                 </div>
                 {/* Column 2 — Staggered */}
                 <div className="flex flex-col gap-6 lg:gap-8 sm:pt-16">
-                  {[whoCards[1], whoCards[3]].map((card, idx) => (
-                    <Link to="/contact" key={idx}>
+                  {[whoCards[1], whoCards[3]].map((card, idx) =>
+                  <Link to="/contact" key={idx}>
                       <motion.div
-                        variants={fadeInUp}
-                        className={`group relative ${card.bg} rounded-[2.5rem] p-8 md:p-10 shadow-sm border border-card hover:shadow-lg hover:-translate-y-1 transition-all duration-500 overflow-hidden cursor-pointer`}
-                      >
+                      variants={fadeInUp}
+                      className={`group relative ${card.bg} rounded-[2.5rem] p-8 md:p-10 shadow-sm border border-card hover:shadow-lg hover:-translate-y-1 transition-all duration-500 overflow-hidden cursor-pointer`}>
+                      
                         <div className="absolute top-0 right-0 w-32 h-32 bg-card/40 rounded-full blur-2xl transform translate-x-1/2 -translate-y-1/2 group-hover:scale-150 transition-transform duration-700"></div>
                         <div
-                          className={`w-16 h-16 ${card.iconBg} rounded-2xl flex items-center justify-center mb-8 relative z-10 group-hover:scale-110 transition-transform duration-500`}
-                        >
+                        className={`w-16 h-16 ${card.iconBg} rounded-2xl flex items-center justify-center mb-8 relative z-10 group-hover:scale-110 transition-transform duration-500`}>
+                        
                           {card.icon}
                         </div>
                         <h3 className="text-2xl font-heading text-foreground mb-4 relative z-10">{card.title}</h3>
@@ -356,7 +356,7 @@ const Index = () => {
                         </div>
                       </motion.div>
                     </Link>
-                  ))}
+                  )}
                 </div>
               </div>
             </motion.div>
@@ -372,15 +372,15 @@ const Index = () => {
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
             variants={stagger}
-            className="text-center"
-          >
+            className="text-center">
+            
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
               Fertility Is Not Just Medical. <span className="text-primary italic">It Is Emotional.</span>
             </motion.h2>
             <motion.p
               variants={fadeInUp}
-              className="text-muted-foreground text-lg max-w-2xl mx-auto mb-12 leading-relaxed"
-            >
+              className="text-muted-foreground text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
+              
               Women receive medical protocols, medications, and procedures, but almost no one addresses the emotional
               weight of it all.
             </motion.p>
@@ -390,37 +390,37 @@ const Index = () => {
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
             variants={stagger}
-            className="grid grid-cols-1 md:grid-cols-3 gap-6"
-          >
+            className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
             {[
-              {
-                icon: Brain,
-                title: "Nervous System Dysregulation",
-                desc: "Constant anxiety, hypervigilance, and emotional overwhelm keep your body in survival mode.",
-              },
-              {
-                icon: Heart,
-                title: "Emotional Isolation",
-                desc: "Shame, silence, and social pressure create deep loneliness, even when surrounded by people.",
-              },
-              {
-                icon: Users,
-                title: "Relationship Strain",
-                desc: "Grief, timing pressure, and unspoken pain can quietly damage the relationship you need most.",
-              },
-            ].map((item, i) => (
-              <motion.div
-                key={i}
-                variants={fadeInUp}
-                className="p-8 rounded-2xl bg-background border border-border/50 text-center"
-              >
+            {
+              icon: Brain,
+              title: "Nervous System Dysregulation",
+              desc: "Constant anxiety, hypervigilance, and emotional overwhelm keep your body in survival mode."
+            },
+            {
+              icon: Heart,
+              title: "Emotional Isolation",
+              desc: "Shame, silence, and social pressure create deep loneliness, even when surrounded by people."
+            },
+            {
+              icon: Users,
+              title: "Relationship Strain",
+              desc: "Grief, timing pressure, and unspoken pain can quietly damage the relationship you need most."
+            }].
+            map((item, i) =>
+            <motion.div
+              key={i}
+              variants={fadeInUp}
+              className="p-8 rounded-2xl bg-background border border-border/50 text-center">
+              
                 <div className="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-primary/10 mb-5">
                   <item.icon className="h-6 w-6 text-primary" />
                 </div>
                 <h3 className="font-heading text-lg font-semibold text-foreground mb-3">{item.title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
               </motion.div>
-            ))}
+            )}
           </motion.div>
         </div>
       </section>
@@ -442,31 +442,31 @@ const Index = () => {
         </div>
 
         <div className="flex flex-col md:flex-row h-auto md:h-[600px] w-full">
-          {frameworkSteps.map((step, idx) => (
-            <div
-              key={idx}
-              className="relative flex-1 group overflow-hidden border-b md:border-b-0 md:border-r border-card/20 last:border-r-0 h-[300px] md:h-auto"
-            >
+          {frameworkSteps.map((step, idx) =>
+          <div
+            key={idx}
+            className="relative flex-1 group overflow-hidden border-b md:border-b-0 md:border-r border-card/20 last:border-r-0 h-[300px] md:h-auto">
+            
               <img
-                src={step.image}
-                alt={step.title}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-              />
+              src={step.image}
+              alt={step.title}
+              className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+            
               <div
-                className={`absolute inset-0 bg-gradient-to-t ${step.color} via-foreground/20 to-transparent opacity-80`}
-              ></div>
+              className={`absolute inset-0 bg-gradient-to-t ${step.color} via-foreground/20 to-transparent opacity-80`}>
+            </div>
               <div className="absolute inset-x-0 bottom-0 p-8 flex flex-col items-center text-center">
                 <h3 className="text-3xl font-heading text-primary-foreground mb-3">{step.title}</h3>
                 <p className="text-primary-foreground/90 mb-6 text-sm leading-relaxed max-w-[200px]">{step.desc}</p>
                 <Link
-                  to="/contact"
-                  className="bg-card/20 hover:bg-card/30 backdrop-blur-sm text-primary-foreground border border-primary-foreground/50 px-6 py-2 rounded-full text-sm font-medium transition-colors"
-                >
+                to="/contact"
+                className="bg-card/20 hover:bg-card/30 backdrop-blur-sm text-primary-foreground border border-primary-foreground/50 px-6 py-2 rounded-full text-sm font-medium transition-colors">
+                
                   Find Out More →
                 </Link>
               </div>
             </div>
-          ))}
+          )}
         </div>
       </section>
 
@@ -478,8 +478,8 @@ const Index = () => {
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
             variants={stagger}
-            className="text-center mb-14"
-          >
+            className="text-center mb-14">
+            
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">
               How We Support You
             </motion.p>
@@ -495,46 +495,46 @@ const Index = () => {
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
             variants={stagger}
-            className="grid grid-cols-1 md:grid-cols-3 gap-8"
-          >
+            className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
             {[
-              {
-                icon: Flower2,
-                title: "Free Toolkit",
-                desc: "Download our comprehensive guide to navigating the emotional complexities of fertility treatments.",
-                path: "/free-resources",
-              },
-              {
-                icon: Shield,
-                title: "1-on-1 Coaching",
-                desc: "Personalized coaching sessions tailored to your unique journey and emotional needs.",
-                path: "/contact",
-              },
-              {
-                icon: Users,
-                title: "Community Support",
-                desc: "Join our supportive community of women who truly understand what you're going through.",
-                path: "/community",
-              },
-            ].map((service, idx) => (
-              <motion.div
-                key={idx}
-                variants={fadeInUp}
-                className="bg-card rounded-3xl p-8 shadow-lg border border-border/30 hover:-translate-y-1 transition-transform duration-300"
-              >
+            {
+              icon: Flower2,
+              title: "Free Toolkit",
+              desc: "Download our comprehensive guide to navigating the emotional complexities of fertility treatments.",
+              path: "/free-resources"
+            },
+            {
+              icon: Shield,
+              title: "1-on-1 Coaching",
+              desc: "Personalized coaching sessions tailored to your unique journey and emotional needs.",
+              path: "/contact"
+            },
+            {
+              icon: Users,
+              title: "Community Support",
+              desc: "Join our supportive community of women who truly understand what you're going through.",
+              path: "/community"
+            }].
+            map((service, idx) =>
+            <motion.div
+              key={idx}
+              variants={fadeInUp}
+              className="bg-card rounded-3xl p-8 shadow-lg border border-border/30 hover:-translate-y-1 transition-transform duration-300">
+              
                 <div className="w-12 h-12 bg-secondary/10 rounded-2xl flex items-center justify-center mb-6">
                   <service.icon className="w-6 h-6 text-secondary" />
                 </div>
                 <h3 className="text-xl font-heading text-foreground mb-4">{service.title}</h3>
                 <p className="text-muted-foreground mb-8 leading-relaxed">{service.desc}</p>
                 <Link
-                  to={service.path}
-                  className="inline-flex items-center text-foreground font-medium hover:text-secondary transition-colors"
-                >
+                to={service.path}
+                className="inline-flex items-center text-foreground font-medium hover:text-secondary transition-colors">
+                
                   Learn More <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
               </motion.div>
-            ))}
+            )}
           </motion.div>
         </div>
       </section>
@@ -551,22 +551,22 @@ const Index = () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="flex flex-col md:flex-row items-center gap-12 lg:gap-20"
-          >
+            className="flex flex-col md:flex-row items-center gap-12 lg:gap-20">
+            
             <motion.div variants={fadeInUp} className="w-full md:w-1/2">
               <div className="relative rounded-t-full rounded-b-[3rem] overflow-hidden aspect-[4/5] shadow-2xl border-8 border-card">
                 <img
                   src={archanaCasual}
                   alt="Archana Khemka"
-                  className="w-full h-full move-down object-cover object-[center_15%]"
-                />
+                  className="w-full h-full move-down object-cover object-[center_15%]" />
+                
               </div>
             </motion.div>
 
             <motion.div
               variants={fadeInUp}
-              className="w-full md:w-1/2 bg-card/60 backdrop-blur-md p-10 lg:p-12 rounded-[2.5rem] shadow-xl border border-card"
-            >
+              className="w-full md:w-1/2 bg-card/60 backdrop-blur-md p-10 lg:p-12 rounded-[2.5rem] shadow-xl border border-card">
+              
               <span className="text-secondary font-semibold tracking-wider uppercase text-sm">Founder's Story</span>
               <h2 className="text-4xl lg:text-5xl font-heading text-foreground mt-2 mb-6">Archana Khemka</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed mb-8">
@@ -595,8 +595,8 @@ const Index = () => {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
-            variants={stagger}
-          >
+            variants={stagger}>
+            
             <motion.p variants={fadeInUp} className="text-lg italic text-primary mb-4">
               You don't have to be strong here.
             </motion.p>
@@ -605,8 +605,8 @@ const Index = () => {
             </motion.h2>
             <motion.p
               variants={fadeInUp}
-              className="text-muted-foreground text-lg max-w-xl mx-auto mb-10 leading-relaxed"
-            >
+              className="text-muted-foreground text-lg max-w-xl mx-auto mb-10 leading-relaxed">
+              
               Take the first step toward emotional safety. Whether it's a free resource, a conversation, or a deeper
               program, we're here when you're ready.
             </motion.p>
@@ -621,8 +621,8 @@ const Index = () => {
                 asChild
                 size="lg"
                 variant="outline"
-                className="border-primary/30 text-primary hover:bg-primary/5 text-base px-8 py-6 rounded-xl"
-              >
+                className="border-primary/30 text-primary hover:bg-primary/5 text-base px-8 py-6 rounded-xl">
+                
                 <Link to="/free-resources">Get the Free Toolkit</Link>
               </Button>
             </motion.div>
@@ -638,8 +638,8 @@ const Index = () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="text-center mb-14"
-          >
+            className="text-center mb-14">
+            
             <motion.h2 variants={fadeInUp} className="text-4xl font-heading text-foreground mb-4">
               Our Testimonials
             </motion.h2>
@@ -655,11 +655,11 @@ const Index = () => {
           <div className="absolute right-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-l from-card to-transparent z-10 pointer-events-none" />
 
           <div className="flex animate-[marquee_30s_linear_infinite] hover:[animation-play-state:paused] w-max gap-6 px-6">
-            {[...testimonials, ...testimonials].map((t, i) => (
-              <div
-                key={i}
-                className="w-[340px] md:w-[400px] flex-shrink-0 bg-secondary/5 rounded-3xl p-8 border border-secondary/15 hover:border-secondary/30 transition-colors"
-              >
+            {[...testimonials, ...testimonials].map((t, i) =>
+            <div
+              key={i}
+              className="w-[340px] md:w-[400px] flex-shrink-0 bg-secondary/5 rounded-3xl p-8 border border-secondary/15 hover:border-secondary/30 transition-colors">
+              
                 <Quote className="text-secondary/30 w-8 h-8 mb-4" />
                 <p className="text-foreground text-sm md:text-base leading-relaxed mb-6">
                   "{t.quote}"
@@ -674,7 +674,7 @@ const Index = () => {
                   </div>
                 </div>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -687,8 +687,8 @@ const Index = () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="text-center mb-12"
-          >
+            className="text-center mb-12">
+            
             <motion.p variants={fadeInUp} className="text-xs font-medium text-secondary tracking-[0.25em] uppercase mb-4">
               ✦ Common Questions
             </motion.p>
@@ -701,14 +701,14 @@ const Index = () => {
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp}>
-            {faqs && faqs.length > 0 ? (
-              <Accordion type="single" collapsible className="space-y-3">
-                {faqs.map((faq) => (
-                  <AccordionItem
-                    key={faq.id}
-                    value={faq.id}
-                    className="bg-card rounded-2xl border border-border/50 px-6 data-[state=open]:border-secondary/30 transition-colors"
-                  >
+            {faqs && faqs.length > 0 ?
+            <Accordion type="single" collapsible className="space-y-3">
+                {faqs.map((faq) =>
+              <AccordionItem
+                key={faq.id}
+                value={faq.id}
+                className="bg-card rounded-2xl border border-border/50 px-6 data-[state=open]:border-secondary/30 transition-colors">
+                
                     <AccordionTrigger className="text-left font-heading font-semibold text-foreground hover:no-underline py-5">
                       {faq.question}
                     </AccordionTrigger>
@@ -716,11 +716,11 @@ const Index = () => {
                       {faq.answer}
                     </AccordionContent>
                   </AccordionItem>
-                ))}
-              </Accordion>
-            ) : (
-              <p className="text-center text-muted-foreground">Loading...</p>
-            )}
+              )}
+              </Accordion> :
+
+            <p className="text-center text-muted-foreground">Loading...</p>
+            }
           </motion.div>
 
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeInUp} className="text-center mt-8">
@@ -732,8 +732,8 @@ const Index = () => {
       </section>
 
       <Footer />
-    </div>
-  );
+    </div>);
+
 };
 
 export default Index;
