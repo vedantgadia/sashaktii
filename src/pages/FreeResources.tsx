@@ -161,11 +161,11 @@ const FreeResources = () => {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div>
                     <label className="block text-xs font-medium text-foreground mb-1.5 tracking-wide">
-                      First Name
+                      Full Name
                     </label>
                     <input
                       type="text"
-                      placeholder="Your first name"
+                      placeholder="Your full name"
                       value={form.first_name}
                       onChange={(e) =>
                         setForm({ ...form, first_name: e.target.value })
