@@ -72,11 +72,11 @@ const Contact = () => {
             <motion.form variants={fadeInUp} className="bg-card rounded-2xl border border-border/50 p-8 md:p-10 space-y-5" onSubmit={handleSubmit}>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Your Name *</label>
-                <input type="text" placeholder="First and last name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+                <input type="text" placeholder="First and last name" maxLength={200} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Email *</label>
-                <input type="email" placeholder="your@email.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+                <input type="email" placeholder="your@email.com" maxLength={255} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Phone *</label>
@@ -93,12 +93,12 @@ const Contact = () => {
                     <option value="+81">+81</option>
                     <option value="+86">+86</option>
                   </select>
-                  <input type="tel" placeholder="Phone number" value={phone} onChange={(e) => setPhone(e.target.value)} className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+                  <input type="tel" placeholder="Phone number" maxLength={20} value={phone} onChange={(e) => setPhone(e.target.value)} className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
                 </div>
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Your Message *</label>
-                <textarea rows={5} placeholder="Share what's on your heart — we'll respond with care." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
+                <textarea rows={5} placeholder="Share what's on your heart — we'll respond with care." maxLength={5000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
               </div>
               <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
                 {submitting ? "Sending..." : "Send Message"}

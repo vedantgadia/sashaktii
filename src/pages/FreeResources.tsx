@@ -51,7 +51,7 @@ const FreeResources = () => {
     // Send notification email
     await supabase.functions.invoke("send-email", {
       body: {
-        type: "toolkit_interest",
+        type: "toolkit",
         data: {
           first_name: form.first_name.trim(),
           email: form.email.trim(),
@@ -166,6 +166,7 @@ const FreeResources = () => {
                     <input
                       type="text"
                       placeholder="Your full name"
+                      maxLength={200}
                       value={form.first_name}
                       onChange={(e) =>
                         setForm({ ...form, first_name: e.target.value })
@@ -182,6 +183,7 @@ const FreeResources = () => {
                     <input
                       type="email"
                       placeholder="your@email.com"
+                      maxLength={255}
                       value={form.email}
                       onChange={(e) =>
                         setForm({ ...form, email: e.target.value })
@@ -215,6 +217,7 @@ const FreeResources = () => {
                       <input
                         type="tel"
                         placeholder="Phone number"
+                        maxLength={20}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
