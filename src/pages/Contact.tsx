@@ -93,7 +93,7 @@ const Contact = () => {
                     <option value="+81">+81</option>
                     <option value="+86">+86</option>
                   </select>
-                  <input type="tel" placeholder="Phone number" value={phone} onChange={(e) => setPhone(e.target.value)} className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+                  <input type="tel" placeholder="Phone number" maxLength={20} value={phone} onChange={(e) => setPhone(e.target.value)} className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
                 </div>
               </div>
               <div>
