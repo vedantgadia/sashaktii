@@ -64,7 +64,7 @@ const Webinar = () => {
               <span className="text-primary italic">3 Emotional Shifts Every IVF Couple Must Make</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
-              A free, compassionate webinar by Archana Khemka for women and couples who feel emotionally overwhelmed by fertility treatment and want a different way through.
+              A free, compassionate webinar by Archana Khemka for women, men and couples who feel emotionally overwhelmed by fertility treatment and want a different way through.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex items-center justify-center gap-2 text-sm text-primary mb-8">
               <Calendar className="h-4 w-4" />

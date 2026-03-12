@@ -58,7 +58,7 @@ const Partnership = () => {
               { icon: Building2, title: "Clinic Integration", desc: "Offer SaShaktii emotional support as part of your patient care package. Workshops, resources, or referral pathways." },
               { icon: Handshake, title: "Referral Partnership", desc: "Refer patients who need emotional support during treatment. We'll care for them with the same compassion you do." },
               { icon: Users, title: "Workshops & Talks", desc: "Archana offers workshops for clinic staff or patient groups on emotional safety, partner support, and nervous system care." },
-              { icon: Heart, title: "Custom Collaboration", desc: "Have something else in mind? Let's talk. We're open to creative partnerships that serve women and couples." },
+              { icon: Heart, title: "Custom Collaboration", desc: "Have something else in mind? Let's talk. We're open to creative partnerships that serve women, men and couples." },
             ].map((item, i) => (
               <motion.div key={i} variants={fadeInUp} className="flex items-start gap-4 p-6 rounded-xl bg-card border border-border/50">
                 <item.icon className="h-6 w-6 text-primary shrink-0 mt-1" />
