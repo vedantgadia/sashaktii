@@ -72,7 +72,7 @@ const Contact = () => {
             <motion.form variants={fadeInUp} className="bg-card rounded-2xl border border-border/50 p-8 md:p-10 space-y-5" onSubmit={handleSubmit}>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Your Name *</label>
-                <input type="text" placeholder="First and last name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+                <input type="text" placeholder="First and last name" maxLength={200} value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Email *</label>
