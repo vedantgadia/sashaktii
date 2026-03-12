@@ -76,7 +76,7 @@ const Contact = () => {
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Email *</label>
-                <input type="email" placeholder="your@email.com" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
+                <input type="email" placeholder="your@email.com" maxLength={255} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Phone *</label>
