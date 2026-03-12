@@ -183,6 +183,7 @@ const FreeResources = () => {
                     <input
                       type="email"
                       placeholder="your@email.com"
+                      maxLength={255}
                       value={form.email}
                       onChange={(e) =>
                         setForm({ ...form, email: e.target.value })
