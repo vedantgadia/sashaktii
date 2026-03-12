@@ -166,6 +166,7 @@ const FreeResources = () => {
                     <input
                       type="text"
                       placeholder="Your full name"
+                      maxLength={200}
                       value={form.first_name}
                       onChange={(e) =>
                         setForm({ ...form, first_name: e.target.value })
