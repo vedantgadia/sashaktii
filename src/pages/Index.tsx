@@ -48,29 +48,17 @@ const Index = () => {
     },
   });
 
-  const testimonials = [
-    {
-      quote: "This program changed my perspective entirely. I feel so much more grounded and at peace with my journey.",
-      name: "S.",
-      context: "After 2 IUI cycles",
+  const { data: testimonials = [] } = useQuery({
+    queryKey: ["testimonials-home"],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("testimonials")
+        .select("*")
+        .eq("is_published", true)
+        .order("sort_order");
+      return data ?? [];
     },
-    {
-      quote:
-        "Finding SaShaktii was a turning point in my fertility journey. The emotional support and practical tools helped me reclaim my sense of self when I felt completely lost.",
-      name: "A.",
-      context: "After 3 IVF cycles",
-    },
-    {
-      quote: "The 1-on-1 coaching provided the exact safe space I needed to process my grief and rebuild hope.",
-      name: "R. & S.",
-      context: "Couple navigating fertility",
-    },
-    {
-      quote: "I didn't need someone to fix me. I needed someone who understood. Archana was that person.",
-      name: "P.",
-      context: "IVF journey support",
-    },
-  ];
+  });
 
   const frameworkSteps = [
     {
