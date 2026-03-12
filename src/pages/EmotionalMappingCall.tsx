@@ -8,19 +8,41 @@ import Footer from "@/components/layout/Footer";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { toast } from "sonner";
+import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
 
 const EmotionalMappingCall = () => {
   const [showForm, setShowForm] = useState(false);
   const [showCalendly, setShowCalendly] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.name.trim() || !form.email.trim()) return;
+    if (!turnstileToken) {
+      toast.error("Please complete the verification check.");
+      return;
+    }
     setSubmitting(true);
+
+    const { data: verifyData, error: verifyError } = await supabase.functions.invoke("verify-turnstile", {
+      body: { token: turnstileToken },
+    });
+    if (verifyError || !verifyData?.success) {
+      setSubmitting(false);
+      toast.error("Verification failed. Please try again.");
+      resetTurnstile();
+      setTurnstileToken(null);
+      return;
+    }
+
     const { error } = await supabase.from("call_bookings").insert(form);
     setSubmitting(false);
     if (error) {
@@ -30,6 +52,8 @@ const EmotionalMappingCall = () => {
       setForm({ name: "", email: "", phone: "", message: "" });
       setShowForm(false);
       setShowCalendly(true);
+      resetTurnstile();
+      setTurnstileToken(null);
     }
   };
 
