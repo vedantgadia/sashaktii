@@ -25,7 +25,6 @@ import lotusIconCircle from "@/assets/lotus-icon-circle.png";
 import archanaHero from "@/assets/archana-hero.jpg";
 import archanaCasual from "@/assets/archana-casual.jpg";
 import frameworkStabilize from "@/assets/framework-stabilize.jpg";
-import frameworkStabilize from "@/assets/framework-stabilize.jpg";
 import frameworkStrengthen from "@/assets/framework-strengthen.jpg";
 import frameworkAlign from "@/assets/framework-align.jpg";
 import frameworkBloom from "@/assets/framework-bloom.jpg";
