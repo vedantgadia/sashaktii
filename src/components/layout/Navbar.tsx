@@ -48,9 +48,6 @@ const Navbar = () => {
 
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
-            <Button asChild size="sm" variant="outline" className="border-primary/30 text-primary hover:bg-primary/5">
-              <Link to="/free-resources">Free Toolkit</Link>
-            </Button>
             <Button asChild size="sm" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
               <Link to="/emotional-mapping-call">Book a Call</Link>
             </Button>
