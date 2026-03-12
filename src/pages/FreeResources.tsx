@@ -217,6 +217,7 @@ const FreeResources = () => {
                       <input
                         type="tel"
                         placeholder="Phone number"
+                        maxLength={20}
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
