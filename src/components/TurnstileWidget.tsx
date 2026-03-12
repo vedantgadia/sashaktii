@@ -8,19 +8,21 @@ interface TurnstileWidgetProps {
   className?: string;
 }
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const getWindow = () => window as any;
+
 const TurnstileWidget = ({ onVerify, onExpire, className }: TurnstileWidgetProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
-  const scriptLoadedRef = useRef(false);
 
   const renderWidget = useCallback(() => {
-    if (!containerRef.current || !window.turnstile) return;
-    // Clear any existing widget
+    const w = getWindow();
+    if (!containerRef.current || !w.turnstile) return;
     if (widgetIdRef.current) {
-      window.turnstile.remove(widgetIdRef.current);
+      w.turnstile.remove(widgetIdRef.current);
       widgetIdRef.current = null;
     }
-    widgetIdRef.current = window.turnstile.render(containerRef.current, {
+    widgetIdRef.current = w.turnstile.render(containerRef.current, {
       sitekey: TURNSTILE_SITE_KEY,
       callback: onVerify,
       "expired-callback": onExpire,
@@ -29,22 +31,18 @@ const TurnstileWidget = ({ onVerify, onExpire, className }: TurnstileWidgetProps
   }, [onVerify, onExpire]);
 
   useEffect(() => {
-    // Load script if not already loaded
+    const w = getWindow();
     if (!document.querySelector('script[src*="turnstile"]')) {
       const script = document.createElement("script");
       script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
       script.async = true;
-      script.onload = () => {
-        scriptLoadedRef.current = true;
-        renderWidget();
-      };
+      script.onload = () => renderWidget();
       document.head.appendChild(script);
-    } else if (window.turnstile) {
+    } else if (w.turnstile) {
       renderWidget();
     } else {
-      // Script exists but not loaded yet, wait for it
       const interval = setInterval(() => {
-        if (window.turnstile) {
+        if (getWindow().turnstile) {
           clearInterval(interval);
           renderWidget();
         }
@@ -56,10 +54,10 @@ const TurnstileWidget = ({ onVerify, onExpire, className }: TurnstileWidgetProps
   return <div ref={containerRef} className={className} />;
 };
 
-// Reset a turnstile widget (call after form submission)
 export const resetTurnstile = () => {
-  if (window.turnstile) {
-    window.turnstile.reset();
+  const w = getWindow();
+  if (w.turnstile) {
+    w.turnstile.reset();
   }
 };
 
