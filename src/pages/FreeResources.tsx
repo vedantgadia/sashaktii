@@ -124,10 +124,10 @@ const FreeResources = () => {
                 {comingSoonItems.slice(0, 3).map((item, i) => (
                   <div
                     key={i}
-                    className="flex items-center gap-2 bg-card/60 backdrop-blur-sm rounded-full px-4 py-2 border border-card/20"
+                    className="flex items-center gap-2 bg-background/80 backdrop-blur-sm rounded-full px-4 py-2 border border-border/30 shadow-sm"
                   >
-                    <item.icon className="h-3.5 w-3.5 text-secondary" />
-                    <span className="text-xs text-card/90 font-medium">
+                    <item.icon className="h-3.5 w-3.5 text-primary" />
+                    <span className="text-xs text-foreground font-medium">
                       {item.label}
                     </span>
                   </div>
