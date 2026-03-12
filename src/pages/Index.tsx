@@ -20,11 +20,9 @@ import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-import logoPinkLotus from "@/assets/logo-pink-lotus.png";
+
 import lotusIconCircle from "@/assets/lotus-icon-circle.png";
 import archanaHero from "@/assets/archana-hero.jpg";
-import archanaProfessional from "@/assets/archana-professional.jpg";
-import archanaSeated from "@/assets/archana-seated.jpg";
 import archanaCasual from "@/assets/archana-casual.jpg";
 import frameworkStabilize from "@/assets/framework-stabilize.jpg";
 import frameworkStrengthen from "@/assets/framework-strengthen.jpg";
