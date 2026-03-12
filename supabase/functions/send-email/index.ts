@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
     const { type, data } = await req.json();
 
     const adminEmail = 'sashaktii9@gmail.com';
-    const fromEmail = 'onboarding@resend.dev'; // Change to your verified domain email later
+    const fromEmail = 'noreply@updates.sashaktii.com';
 
     let emails: { from: string; to: string[]; subject: string; html: string }[] = [];
 
