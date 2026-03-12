@@ -12,13 +12,13 @@ import heroArches from "@/assets/toolkit-hero-arches.jpg";
 import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
 
 const comingSoonItems = [
-  { icon: Leaf, label: "Anxiety Reset Audio" },
-  { icon: Heart, label: "Two-Week Wait Survival Guide" },
-  { icon: Sparkles, label: "Self-Blame Release Worksheet" },
-  { icon: Heart, label: "Partner Support Guide" },
-  { icon: Leaf, label: "Emotional Mapping Quiz" },
-  { icon: Sparkles, label: "TTC Emotional Wellness Workbook" },
-];
+{ icon: Leaf, label: "Anxiety Reset Audio" },
+{ icon: Heart, label: "Two-Week Wait Survival Guide" },
+{ icon: Sparkles, label: "Self-Blame Release Worksheet" },
+{ icon: Heart, label: "Partner Support Guide" },
+{ icon: Leaf, label: "Emotional Mapping Quiz" },
+{ icon: Sparkles, label: "TTC Emotional Wellness Workbook" }];
+
 
 const FreeResources = () => {
   const [form, setForm] = useState({ first_name: "", email: "" });
@@ -42,7 +42,7 @@ const FreeResources = () => {
 
     // Verify turnstile token server-side
     const { data: verifyData, error: verifyError } = await supabase.functions.invoke("verify-turnstile", {
-      body: { token: turnstileToken },
+      body: { token: turnstileToken }
     });
     if (verifyError || !verifyData?.success) {
       setSubmitting(false);
@@ -57,7 +57,7 @@ const FreeResources = () => {
     const { error } = await supabase.from("toolkit_interests").insert({
       email: form.email.trim(),
       first_name: form.first_name.trim(),
-      source: "toolkit_interest",
+      source: "toolkit_interest"
     });
 
     if (error) {
@@ -76,9 +76,9 @@ const FreeResources = () => {
         data: {
           first_name: form.first_name.trim(),
           email: form.email.trim(),
-          phone: fullPhone,
-        },
-      },
+          phone: fullPhone
+        }
+      }
     });
 
     setSubmitting(false);
@@ -98,8 +98,8 @@ const FreeResources = () => {
         <img
           src={heroArches}
           alt=""
-          className="absolute inset-0 w-full h-full object-cover"
-        />
+          className="absolute inset-0 w-full h-full object-cover" />
+        
         <div className="absolute inset-0 bg-foreground/30" />
 
         <div className="container mx-auto max-w-6xl relative z-10 px-4 py-16 md:py-24">
@@ -109,12 +109,12 @@ const FreeResources = () => {
               initial="hidden"
               animate="visible"
               variants={stagger}
-              className="text-center lg:text-left"
-            >
+              className="text-center lg:text-left">
+              
               <motion.div
                 variants={fadeInUp}
-                className="inline-flex items-center gap-2 bg-card/80 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-border/50"
-              >
+                className="inline-flex items-center gap-2 bg-card/80 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-border/50">
+                
                 <Sparkles className="h-4 w-4 text-secondary" />
                 <span className="text-xs font-medium text-foreground tracking-wide uppercase">
                   Something Beautiful is Brewing
@@ -123,8 +123,8 @@ const FreeResources = () => {
 
               <motion.h1
                 variants={fadeInUp}
-                className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-card leading-[1.1] mb-6"
-              >
+                className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-card leading-[1.1] mb-6">
+                
                 Inner Calm{" "}
                 <span className="text-secondary italic">Fertility</span>
                 <br />
@@ -133,8 +133,8 @@ const FreeResources = () => {
 
               <motion.p
                 variants={fadeInUp}
-                className="text-base md:text-lg text-card/90 max-w-lg mx-auto lg:mx-0 leading-relaxed mb-8"
-              >
+                className="text-base md:text-lg text-card/90 max-w-lg mx-auto lg:mx-0 leading-relaxed mb-8">
+                
                 A gentle, expert-led sanctuary designed to hold you through
                 every step of your fertility journey. We're carefully crafting
                 each resource with love.
@@ -142,19 +142,19 @@ const FreeResources = () => {
 
               <motion.div
                 variants={fadeInUp}
-                className="flex flex-wrap justify-center lg:justify-start gap-3"
-              >
-                {comingSoonItems.slice(0, 3).map((item, i) => (
-                  <div
-                    key={i}
-                    className="flex items-center gap-2 bg-background/80 backdrop-blur-sm rounded-full px-4 py-2 border border-border/30 shadow-sm"
-                  >
+                className="flex flex-wrap justify-center lg:justify-start gap-3">
+                
+                {comingSoonItems.slice(0, 3).map((item, i) =>
+                <div
+                  key={i}
+                  className="flex items-center gap-2 bg-background/80 backdrop-blur-sm rounded-full px-4 py-2 border border-border/30 shadow-sm">
+                  
                     <item.icon className="h-3.5 w-3.5 text-primary" />
                     <span className="text-xs text-foreground font-medium">
                       {item.label}
                     </span>
                   </div>
-                ))}
+                )}
               </motion.div>
             </motion.div>
 
@@ -162,12 +162,12 @@ const FreeResources = () => {
             <motion.div
               initial="hidden"
               animate="visible"
-              variants={stagger}
-            >
+              variants={stagger}>
+              
               <motion.div
                 variants={fadeInUp}
-                className="bg-card/95 backdrop-blur-md rounded-2xl shadow-xl border border-border/50 p-8 md:p-10"
-              >
+                className="bg-card/95 backdrop-blur-md rounded-2xl shadow-xl border border-border/50 p-8 md:p-10">
+                
                 <div className="text-center mb-8">
                   <div className="w-14 h-14 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-4">
                     <Heart className="h-7 w-7 text-secondary" fill="currentColor" />
@@ -175,9 +175,9 @@ const FreeResources = () => {
                   <h2 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-2">
                     Be the First to Know
                   </h2>
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mx-auto">
-                    Express your interest and we'll send you the toolkit the
-                    moment it's ready.
+                  <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mx-auto">Express your interest and we'll send you the toolkit soon.
+
+
                   </p>
                 </div>
 
@@ -192,11 +192,11 @@ const FreeResources = () => {
                       maxLength={200}
                       value={form.first_name}
                       onChange={(e) =>
-                        setForm({ ...form, first_name: e.target.value })
+                      setForm({ ...form, first_name: e.target.value })
                       }
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
-                      required
-                    />
+                      required />
+                    
                   </div>
 
                   <div>
@@ -209,11 +209,11 @@ const FreeResources = () => {
                       maxLength={255}
                       value={form.email}
                       onChange={(e) =>
-                        setForm({ ...form, email: e.target.value })
+                      setForm({ ...form, email: e.target.value })
                       }
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
-                      required
-                    />
+                      required />
+                    
                   </div>
 
                   <div>
@@ -224,8 +224,8 @@ const FreeResources = () => {
                       <select
                         value={countryCode}
                         onChange={(e) => setCountryCode(e.target.value)}
-                        className="w-24 px-2 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
-                      >
+                        className="w-24 px-2 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all">
+                        
                         <option value="+91">+91</option>
                         <option value="+1">+1</option>
                         <option value="+44">+44</option>
@@ -244,8 +244,8 @@ const FreeResources = () => {
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
-                        required
-                      />
+                        required />
+                      
                     </div>
                   </div>
 
@@ -255,8 +255,8 @@ const FreeResources = () => {
                     type="submit"
                     size="lg"
                     className="w-full py-6 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/90 mt-2"
-                    disabled={submitting || !turnstileToken}
-                  >
+                    disabled={submitting || !turnstileToken}>
+                    
                     <Send className="mr-2 h-4 w-4" />
                     {submitting ? "Submitting..." : "Express Interest"}
                   </Button>
@@ -282,24 +282,24 @@ const FreeResources = () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="text-center mb-14"
-          >
+            className="text-center mb-14">
+            
             <motion.p
               variants={fadeInUp}
-              className="text-xs font-medium text-secondary tracking-[0.25em] uppercase mb-4 flex items-center justify-center gap-2"
-            >
+              className="text-xs font-medium text-secondary tracking-[0.25em] uppercase mb-4 flex items-center justify-center gap-2">
+              
               <span>✦</span> What to Expect
             </motion.p>
             <motion.h2
               variants={fadeInUp}
-              className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4"
-            >
+              className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
+              
               Resources We're Crafting for You
             </motion.h2>
             <motion.p
               variants={fadeInUp}
-              className="text-muted-foreground max-w-lg mx-auto"
-            >
+              className="text-muted-foreground max-w-lg mx-auto">
+              
               Each tool is being thoughtfully designed to nourish your nervous
               system and bring peace to the process.
             </motion.p>
@@ -310,14 +310,14 @@ const FreeResources = () => {
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"
-          >
-            {comingSoonItems.map((item, i) => (
-              <motion.div
-                key={i}
-                variants={fadeInUp}
-                className="bg-card rounded-2xl border border-border/50 p-6 text-center hover:shadow-md hover:border-secondary/20 transition-all group"
-              >
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            
+            {comingSoonItems.map((item, i) =>
+            <motion.div
+              key={i}
+              variants={fadeInUp}
+              className="bg-card rounded-2xl border border-border/50 p-6 text-center hover:shadow-md hover:border-secondary/20 transition-all group">
+              
                 <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary/15 transition-colors">
                   <item.icon className="h-5 w-5 text-secondary" />
                 </div>
@@ -328,14 +328,14 @@ const FreeResources = () => {
                   Coming Soon
                 </span>
               </motion.div>
-            ))}
+            )}
           </motion.div>
         </div>
       </section>
 
       <Footer />
-    </div>
-  );
+    </div>);
+
 };
 
 export default FreeResources;
