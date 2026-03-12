@@ -9,7 +9,7 @@ interface CalendlyEmbedProps {
 }
 
 const CalendlyEmbed = ({
-  url = "https://calendly.com/sashaktii9/30min",
+  url = "https://calendly.com/sashaktii/30min",
   title = "Book Your Call",
   subtitle = "Pick a time that works best for you.",
 }: CalendlyEmbedProps) => {
