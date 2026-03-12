@@ -98,7 +98,7 @@ const Contact = () => {
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Your Message *</label>
-                <textarea rows={5} placeholder="Share what's on your heart — we'll respond with care." value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
+                <textarea rows={5} placeholder="Share what's on your heart — we'll respond with care." maxLength={5000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
               </div>
               <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
                 {submitting ? "Sending..." : "Send Message"}
