@@ -6,17 +6,39 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { toast } from "sonner";
+import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
 
 const Webinar = () => {
   const [form, setForm] = useState({ first_name: "", email: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
+
+  const handleTurnstileVerify = useCallback((token: string) => {
+    setTurnstileToken(token);
+  }, []);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.first_name.trim() || !form.email.trim()) return;
+    if (!turnstileToken) {
+      toast.error("Please complete the verification check.");
+      return;
+    }
     setSubmitting(true);
+
+    const { data: verifyData, error: verifyError } = await supabase.functions.invoke("verify-turnstile", {
+      body: { token: turnstileToken },
+    });
+    if (verifyError || !verifyData?.success) {
+      setSubmitting(false);
+      toast.error("Verification failed. Please try again.");
+      resetTurnstile();
+      setTurnstileToken(null);
+      return;
+    }
+
     const { error } = await supabase.from("webinar_registrations").insert(form);
     setSubmitting(false);
     if (error) {
@@ -24,6 +46,8 @@ const Webinar = () => {
     } else {
       toast.success("You're registered! We'll notify you when the date is set. 💛");
       setForm({ first_name: "", email: "" });
+      resetTurnstile();
+      setTurnstileToken(null);
     }
   };
 
