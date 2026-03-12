@@ -42,7 +42,7 @@ const offers = [
   {
     tier: "Gold",
     name: "Gold Membership",
-    who: "Women and couples needing intensive personal support",
+    who: "Women, men and couples needing intensive personal support",
     features: ["All Silver benefits", "1:1 sessions with Archana", "Personalized healing plan", "Couple support sessions", "Priority access & support"],
     cta: "Learn More",
     path: "/contact",
