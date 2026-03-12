@@ -160,33 +160,6 @@ export type Database = {
         }
         Relationships: []
       }
-      newsletter_subscribers: {
-        Row: {
-          created_at: string
-          email: string
-          first_name: string | null
-          id: string
-          phone: string | null
-          source: string | null
-        }
-        Insert: {
-          created_at?: string
-          email: string
-          first_name?: string | null
-          id?: string
-          phone?: string | null
-          source?: string | null
-        }
-        Update: {
-          created_at?: string
-          email?: string
-          first_name?: string | null
-          id?: string
-          phone?: string | null
-          source?: string | null
-        }
-        Relationships: []
-      }
       testimonials: {
         Row: {
           after_state: string | null
@@ -220,6 +193,33 @@ export type Database = {
           name?: string
           quote?: string
           sort_order?: number
+        }
+        Relationships: []
+      }
+      toolkit_interests: {
+        Row: {
+          created_at: string
+          email: string
+          first_name: string | null
+          id: string
+          phone: string | null
+          source: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          first_name?: string | null
+          id?: string
+          phone?: string | null
+          source?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          first_name?: string | null
+          id?: string
+          phone?: string | null
+          source?: string | null
         }
         Relationships: []
       }
