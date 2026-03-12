@@ -213,7 +213,7 @@ const About = () => {
                   <div className="rounded-2xl overflow-hidden shadow-sm border border-accent/20">
                     <img
                       src={storyHealingEssentials}
-                      alt="Sacred fertility ritual — turmeric milk, pomegranate, and healing crystals"
+                      alt="A joyous woman standing in golden sunlight among blooming flowers, embodying healing and inner peace"
                       className="w-full aspect-square object-cover"
                     />
                   </div>
