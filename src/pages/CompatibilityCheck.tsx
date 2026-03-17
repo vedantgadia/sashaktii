@@ -150,13 +150,20 @@ const CompatibilityCheck = () => {
 
     await supabase.functions.invoke("send-email", {
       body: {
-        type: "contact",
+        type: "compatibility",
         data: {
           name: name.trim(),
           email: email.trim(),
           phone: fullPhone,
-          inquiry_type: "Compatibility Check",
-          message: messageText,
+          journey_stage: journeyStage,
+          emotional_load: emotionalLoad[0],
+          primary_pain: primaryPain,
+          support_level: supportLevel,
+          coping_style: copingStyle,
+          healing_readiness: healingReadiness,
+          desired_outcome: desiredOutcome,
+          buying_readiness: buyingReadiness[0],
+          open_text: openText,
         },
       },
     });
