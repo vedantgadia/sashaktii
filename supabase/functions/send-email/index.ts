@@ -132,32 +132,48 @@ Deno.serve(async (req) => {
       emails.push({
         from: fromEmail,
         to: [adminEmail],
-        subject: `New Enquiry Recorded: ${safeInquiry} from ${safeName}`,
+        subject: `New Enquiry: ${safeInquiry} from ${safeName}`,
         html: `
-          <h2>New Enquiry Recorded on SaShaktii</h2>
-          <p><strong>Name:</strong> ${safeName}</p>
-          <p><strong>Email:</strong> ${safeEmail}</p>
-          <p><strong>Phone:</strong> ${safePhone}</p>
-          <p><strong>Inquiry Type:</strong> ${safeInquiry}</p>
-          <p><strong>Message:</strong></p>
-          <p>${safeMessage}</p>
-          <hr/>
-          <p>📝 <strong>Want deeper insight?</strong> Ask them to complete the <a href="https://sashaktii.lovable.app/compatibility-check">Inner Bloom Compatibility Check</a> for a detailed emotional profile.</p>
+          <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+            <div style="background-color: #4A6741; padding: 20px 24px; border-radius: 12px 12px 0 0;">
+              <h2 style="color: #ffffff; margin: 0; font-size: 20px;">New Enquiry Received</h2>
+              <p style="color: #d4e4d1; margin: 6px 0 0; font-size: 14px;">${safeInquiry}</p>
+            </div>
+            <div style="background-color: #f9faf8; padding: 24px; border: 1px solid #e2e8e0; border-top: none; border-radius: 0 0 12px 12px;">
+              <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                <tr><td style="padding: 8px 0; color: #6b7280; font-size: 13px; width: 100px;">Name</td><td style="padding: 8px 0; font-weight: 600; color: #1f2937;">${safeName}</td></tr>
+                <tr><td style="padding: 8px 0; color: #6b7280; font-size: 13px;">Email</td><td style="padding: 8px 0; color: #1f2937;"><a href="mailto:${safeEmail}" style="color: #4A6741;">${safeEmail}</a></td></tr>
+                <tr><td style="padding: 8px 0; color: #6b7280; font-size: 13px;">Phone</td><td style="padding: 8px 0; color: #1f2937;">${safePhone}</td></tr>
+              </table>
+              <div style="background-color: #ffffff; border-left: 3px solid #4A6741; padding: 16px; border-radius: 6px; margin-bottom: 20px;">
+                <p style="margin: 0 0 4px; font-size: 12px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.5px;">Message</p>
+                <p style="margin: 0; color: #374151; line-height: 1.6;">${safeMessage}</p>
+              </div>
+              <div style="text-align: center; padding-top: 8px;">
+                <a href="mailto:${safeEmail}" style="display: inline-block; background-color: #4A6741; color: #ffffff; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; margin-right: 8px;">Reply via Email</a>
+                <a href="https://sashaktii.lovable.app/compatibility-check" style="display: inline-block; background-color: #ffffff; color: #4A6741; padding: 10px 24px; border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 500; border: 1px solid #4A6741;">Send Compatibility Check</a>
+              </div>
+            </div>
+          </div>
         `,
       });
 
       emails.push({
         from: fromEmail,
         to: [email.trim()],
-        subject: `Thank you for reaching out to SaShaktii`,
+        subject: `Thank you for reaching out, ${safeName} 🤍`,
         html: `
-          <p>Hi,</p>
-          <p>Thank you for reaching out to SaShaktii. We've received your message and will review it shortly.</p>
-          <p>If you've already scheduled a meeting, wonderful — we look forward to speaking with you.</p>
-          <p>If not, you can book a convenient time to connect with Archana Khemka using the link below:<br/>
-          <a href="https://calendly.com/sashaktii/30min">https://calendly.com/sashaktii/30min</a></p>
-          <p>Looking forward to speaking with you.</p>
-          <p>Best regards,<br/>Team SaShaktii</p>
+          <div style="font-family: 'Segoe UI', Arial, sans-serif; max-width: 600px; margin: 0 auto; color: #374151;">
+            <p style="font-size: 16px; line-height: 1.7;">Hi ${safeName},</p>
+            <p style="font-size: 16px; line-height: 1.7;">Thank you for reaching out to SaShaktii. It takes courage to take that first step, and we truly honour that.</p>
+            <p style="font-size: 16px; line-height: 1.7;">We have received your message and will get back to you within 24 to 48 hours.</p>
+            <p style="font-size: 16px; line-height: 1.7;">If you would like to speak with Archana directly, you can book a time that works for you below.</p>
+            <div style="text-align: center; margin: 28px 0;">
+              <a href="https://calendly.com/sashaktii/30min" style="display: inline-block; background-color: #4A6741; color: #ffffff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 600;">Book a Conversation</a>
+            </div>
+            <p style="font-size: 16px; line-height: 1.7;">Remember, you do not have to navigate this alone. We are here when you are ready.</p>
+            <p style="font-size: 16px; line-height: 1.7;">With warmth,<br/>Team SaShaktii</p>
+          </div>
         `,
       });
     } else if (type === 'toolkit') {
