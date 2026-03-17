@@ -135,10 +135,10 @@ const CompatibilityCheck = () => {
   };
 
   const next = () => {
-    if (step === 10) {
+    if (step === 9) {
       handleSubmit();
     } else {
-      setStep((s) => Math.min(s + 1, 10));
+      setStep((s) => Math.min(s + 1, 9));
     }
   };
 
