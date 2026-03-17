@@ -210,6 +210,78 @@ Deno.serve(async (req) => {
           <p>With love,<br/>Team SaShaktii</p>
         `,
       });
+    } else if (type === 'compatibility') {
+      const { name, email, phone, journey_stage, emotional_load, primary_pain, support_level, coping_style, healing_readiness, desired_outcome, buying_readiness, open_text } = data;
+
+      if (!name || !email) {
+        return new Response(JSON.stringify({ error: 'Missing required fields' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      if (typeof name !== 'string' || name.length > 200 ||
+          typeof email !== 'string' || !isValidEmail(email)) {
+        return new Response(JSON.stringify({ error: 'Invalid input' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const safeName = escapeHtml(name.trim());
+      const safeEmail = escapeHtml(email.trim());
+      const safePhone = phone ? escapeHtml(String(phone).trim()) : 'N/A';
+
+      const responses = [
+        { label: 'Journey Stage', value: journey_stage },
+        { label: 'Emotional Load', value: `${emotional_load}/10` },
+        { label: 'Primary Pain', value: primary_pain },
+        { label: 'Support Level', value: support_level },
+        { label: 'Coping Style', value: coping_style },
+        { label: 'Healing Readiness', value: healing_readiness },
+        { label: 'Desired Outcome', value: desired_outcome },
+        { label: 'Buying Readiness', value: `${buying_readiness}/10` },
+        { label: 'Open Text', value: open_text || '(not provided)' },
+      ];
+
+      const responsesHtml = responses.map(r => `<p><strong>${escapeHtml(r.label)}:</strong> ${escapeHtml(String(r.value))}</p>`).join('\n');
+
+      // Admin email with all responses
+      emails.push({
+        from: fromEmail,
+        to: [adminEmail],
+        subject: `New Compatibility Check Submission: ${safeName}`,
+        html: `
+          <h2>New Inner Bloom™ Compatibility Check Submission</h2>
+          <p>A new Compatibility Check has been submitted. Use these insights to prepare for the meeting.</p>
+          <hr/>
+          <h3>Contact Details</h3>
+          <p><strong>Name:</strong> ${safeName}</p>
+          <p><strong>Email:</strong> ${safeEmail}</p>
+          <p><strong>Phone:</strong> ${safePhone}</p>
+          <hr/>
+          <h3>Responses</h3>
+          ${responsesHtml}
+          <hr/>
+          <p><em>📋 Use these insights to prepare for the clarity call.</em></p>
+        `,
+      });
+
+      // User thank-you email
+      emails.push({
+        from: fromEmail,
+        to: [email.trim()],
+        subject: `Thank you for completing the Inner Bloom™ Compatibility Check, ${safeName} 🤍`,
+        html: `
+          <p>Hi ${safeName},</p>
+          <p>Thank you so much for taking the time to complete the Inner Bloom™ Compatibility Check. It takes courage to reflect honestly on where you are — and we truly honour that. 🤍</p>
+          <p>Your responses are being reviewed with care, and they'll help us understand how to best support you on your journey.</p>
+          <p>If this feels aligned, we'd love to connect with you on a gentle clarity call. You can book a convenient time here:<br/>
+          <a href="https://calendly.com/sashaktii/30min">Book Your Clarity Call</a></p>
+          <p>Remember — you don't have to do this alone.</p>
+          <p>With love,<br/>Team SaShaktii</p>
+        `,
+      });
     } else {
       return new Response(JSON.stringify({ error: 'Invalid request type' }), {
         status: 400,
