@@ -97,17 +97,6 @@ const CompatibilityCheck = () => {
     setSubmitting(true);
 
     const fullPhone = `${countryCode} ${phone.trim()}`;
-    const formData = {
-      journey_stage: journeyStage,
-      emotional_load: emotionalLoad[0],
-      primary_pain: primaryPain,
-      support_level: supportLevel,
-      coping_style: copingStyle,
-      healing_readiness: healingReadiness,
-      desired_outcome: desiredOutcome,
-      buying_readiness: buyingReadiness[0],
-      open_text: openText,
-    };
 
 
     const { error } = await supabase.from("compatibility_check_submissions" as any).insert({
