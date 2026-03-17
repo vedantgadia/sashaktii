@@ -120,8 +120,8 @@ const Framework = () => {
                 </ul>
               </div>
               <div className="flex-1 p-8 rounded-2xl bg-primary/5 border border-primary/20">
-                <h3 className="font-heading text-xl font-semibold text-foreground mb-4">After</h3>
-                <ul className="space-y-3 text-sm text-foreground/80 text-left">
+                <h3 className="font-heading text-2xl font-semibold text-foreground mb-4">After</h3>
+                <ul className="space-y-3 text-base text-foreground/80 text-left">
                   {["Emotional safety and nervous system calm", "Self-compassion and released blame", "Trust in body and renewed intimacy", "Hope held with peace, not pressure", "Living fully while trying to conceive"].map((t, i) => (
                     <li key={i} className="flex items-start gap-2"><span className="text-primary mt-0.5">✓</span>{t}</li>
                   ))}

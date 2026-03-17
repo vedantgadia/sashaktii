@@ -59,7 +59,7 @@ const Testimonials = () => {
                   </div>
                   <div>
                     <p className="text-xs font-medium text-primary uppercase tracking-wider mb-2">After</p>
-                    <p className="text-sm text-foreground/80">{t.after_state}</p>
+                    <p className="text-base text-foreground/80">{t.after_state}</p>
                   </div>
                 </div>
               </motion.div>

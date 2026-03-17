@@ -63,8 +63,8 @@ const Partnership = () => {
               <motion.div key={i} variants={fadeInUp} className="flex items-start gap-4 p-6 rounded-xl bg-card border border-border/50">
                 <item.icon className="h-6 w-6 text-primary shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-heading font-semibold text-foreground mb-1">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                  <h3 className="font-heading text-xl font-semibold text-foreground mb-1">{item.title}</h3>
+                  <p className="text-base text-muted-foreground leading-relaxed">{item.desc}</p>
                 </div>
               </motion.div>
             ))}

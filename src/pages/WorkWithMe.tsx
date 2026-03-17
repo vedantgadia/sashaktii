@@ -130,12 +130,12 @@ const WorkWithMe = () => {
                   <offer.icon className="h-5 w-5 text-primary" />
                   <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{offer.tier}</span>
                 </div>
-                <h3 className="font-heading text-xl font-bold text-foreground mb-2">{offer.name}</h3>
-                <p className="text-sm text-muted-foreground mb-5 leading-relaxed">{offer.who}</p>
+                <h3 className="font-heading text-2xl font-bold text-foreground mb-2">{offer.name}</h3>
+                <p className="text-base text-muted-foreground mb-5 leading-relaxed">{offer.who}</p>
                 <ul className="space-y-2 mb-6 flex-1">
                   {offer.features.map((f, j) => (
-                    <li key={j} className="flex items-start gap-2 text-sm text-foreground/80">
-                      <Check className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                    <li key={j} className="flex items-start gap-2 text-base text-foreground/80">
+                      <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                       {f}
                     </li>
                   ))}

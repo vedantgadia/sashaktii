@@ -105,7 +105,7 @@ const Webinar = () => {
       <section className="py-16 md:py-24 px-4">
         <div className="container mx-auto max-w-3xl text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-6">This Webinar Is For You If…</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">This Webinar Is For You If…</motion.h2>
             <motion.div variants={fadeInUp} className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
               {[
                 "You feel emotionally exhausted by fertility treatment",
@@ -116,8 +116,8 @@ const Webinar = () => {
                 "You feel alone in this struggle",
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-2 p-3 rounded-lg">
-                  <Heart className="h-4 w-4 text-secondary mt-0.5 shrink-0" />
-                  <p className="text-sm text-muted-foreground">{item}</p>
+                  <Heart className="h-5 w-5 text-secondary mt-0.5 shrink-0" />
+                  <p className="text-base text-muted-foreground">{item}</p>
                 </div>
               ))}
             </motion.div>
