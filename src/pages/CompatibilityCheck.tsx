@@ -7,7 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import LotusWatermark from "@/components/LotusWatermark";
-import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
+
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { fadeInUp, stagger } from "@/lib/animations";
