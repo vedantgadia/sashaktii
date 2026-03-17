@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import LotusWatermark from "@/components/LotusWatermark";
-import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
+
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { fadeInUp, stagger } from "@/lib/animations";
@@ -53,13 +53,12 @@ const OUTCOME_OPTIONS = [
   "Hope without pressure",
 ];
 
-const TOTAL_STEPS = 11; // 0=contact, 1-9=questions, 10=submit
+const TOTAL_STEPS = 10; // 0=contact, 1-9=questions
 
 const CompatibilityCheck = () => {
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
 
   // Contact info
   const [name, setName] = useState("");
@@ -78,10 +77,6 @@ const CompatibilityCheck = () => {
   const [buyingReadiness, setBuyingReadiness] = useState([5]);
   const [openText, setOpenText] = useState("");
 
-  const handleTurnstileVerify = useCallback((token: string) => {
-    setTurnstileToken(token);
-  }, []);
-
   const canProceed = () => {
     switch (step) {
       case 0: return name.trim() && email.trim() && phone.trim();
@@ -94,28 +89,12 @@ const CompatibilityCheck = () => {
       case 7: return !!desiredOutcome;
       case 8: return true; // slider always has value
       case 9: return true; // optional
-      case 10: return !!turnstileToken;
       default: return false;
     }
   };
 
   const handleSubmit = async () => {
-    if (!turnstileToken) {
-      toast.error("Please complete the verification check.");
-      return;
-    }
     setSubmitting(true);
-
-    const { data: verifyData, error: verifyError } = await supabase.functions.invoke("verify-turnstile", {
-      body: { token: turnstileToken },
-    });
-    if (verifyError || !verifyData?.success) {
-      setSubmitting(false);
-      toast.error("Verification failed. Please try again.");
-      resetTurnstile();
-      setTurnstileToken(null);
-      return;
-    }
 
     const fullPhone = `${countryCode} ${phone.trim()}`;
     const formData = {
@@ -173,10 +152,10 @@ const CompatibilityCheck = () => {
   };
 
   const next = () => {
-    if (step === 10) {
+    if (step === 9) {
       handleSubmit();
     } else {
-      setStep((s) => Math.min(s + 1, 10));
+      setStep((s) => Math.min(s + 1, 9));
     }
   };
 
@@ -266,7 +245,7 @@ const CompatibilityCheck = () => {
           {/* Header */}
           <motion.div initial="hidden" animate="visible" variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-3">
-              SaShaktii Inner Bloom™
+              SaShaktii Inner Bloom
             </motion.p>
             <motion.h1 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground leading-tight mb-4">
               Compatibility Check
@@ -487,21 +466,6 @@ const CompatibilityCheck = () => {
                   </div>
                 )}
 
-                {step === 10 && (
-                  <div className="text-center space-y-6">
-                    <h2 className="text-xl font-heading font-semibold text-foreground">
-                      Almost there 🤍
-                    </h2>
-                    <p className="text-muted-foreground text-sm">
-                      Please complete the verification below and submit your responses.
-                    </p>
-                    <TurnstileWidget
-                      onVerify={handleTurnstileVerify}
-                      onExpire={() => setTurnstileToken(null)}
-                      className="flex justify-center"
-                    />
-                  </div>
-                )}
               </motion.div>
             </AnimatePresence>
 
@@ -523,7 +487,7 @@ const CompatibilityCheck = () => {
                 disabled={!canProceed() || submitting}
                 className="gap-2 bg-primary hover:bg-primary/90"
               >
-                {step === 10
+                {step === 9
                   ? submitting
                     ? "Submitting..."
                     : "Submit"

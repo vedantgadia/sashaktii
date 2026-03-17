@@ -7,9 +7,8 @@ import Footer from "@/components/layout/Footer";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
-import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
@@ -17,11 +16,6 @@ const Contact = () => {
   const [countryCode, setCountryCode] = useState("+91");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-
-  const handleTurnstileVerify = useCallback((token: string) => {
-    setTurnstileToken(token);
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,23 +23,7 @@ const Contact = () => {
       toast.error("Please fill in all required fields.");
       return;
     }
-    if (!turnstileToken) {
-      toast.error("Please complete the verification check.");
-      return;
-    }
     setSubmitting(true);
-
-    // Verify turnstile token server-side
-    const { data: verifyData, error: verifyError } = await supabase.functions.invoke("verify-turnstile", {
-      body: { token: turnstileToken },
-    });
-    if (verifyError || !verifyData?.success) {
-      setSubmitting(false);
-      toast.error("Verification failed. Please try again.");
-      resetTurnstile();
-      setTurnstileToken(null);
-      return;
-    }
 
     const fullPhone = `${countryCode} ${phone.trim()}`;
     const { error } = await supabase.from("contact_submissions").insert(form);
@@ -64,8 +42,6 @@ const Contact = () => {
     setSubmitted(true);
     setForm({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
     setPhone("");
-    resetTurnstile();
-    setTurnstileToken(null);
   };
 
   return (
@@ -124,8 +100,7 @@ const Contact = () => {
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Your Message *</label>
                 <textarea rows={5} placeholder="Share what's on your heart — we'll respond with care." maxLength={5000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
               </div>
-              <TurnstileWidget onVerify={handleTurnstileVerify} onExpire={() => setTurnstileToken(null)} className="flex justify-center" />
-              <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting || !turnstileToken}>
+              <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
                 {submitting ? "Sending..." : "Send Message"}
               </Button>
               <p className="text-xs text-muted-foreground text-center">We usually respond within 24–48 hours.</p>
