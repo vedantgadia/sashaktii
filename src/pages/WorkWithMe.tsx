@@ -102,7 +102,7 @@ const WorkWithMe = () => {
               </div>
               <div className="p-5 rounded-xl bg-primary/10">
                 <p className="font-heading font-semibold text-foreground mb-2">I need deep, personal guidance</p>
-                <p className="text-sm text-muted-foreground">→ Book an Emotional Mapping Call to explore Gold</p>
+                <p className="text-base text-muted-foreground">→ Book an Emotional Mapping Call to explore Gold</p>
               </div>
             </motion.div>
           </motion.div>
