@@ -132,9 +132,9 @@ Deno.serve(async (req) => {
       emails.push({
         from: fromEmail,
         to: [adminEmail],
-        subject: `New Contact Form: ${safeInquiry} from ${safeName}`,
+        subject: `New Enquiry Recorded: ${safeInquiry} from ${safeName}`,
         html: `
-          <h2>New Contact Submission</h2>
+          <h2>New Enquiry Recorded on SaShaktii</h2>
           <p><strong>Name:</strong> ${safeName}</p>
           <p><strong>Email:</strong> ${safeEmail}</p>
           <p><strong>Phone:</strong> ${safePhone}</p>
@@ -153,7 +153,7 @@ Deno.serve(async (req) => {
           <p>Thank you for reaching out to SaShaktii. We've received your message and will review it shortly.</p>
           <p>If you've already scheduled a meeting, wonderful — we look forward to speaking with you.</p>
           <p>If not, you can book a convenient time to connect with Archana Khemka using the link below:<br/>
-          <a href="https://calendly.com/sashaktii9/30min">https://calendly.com/sashaktii9/30min</a></p>
+          <a href="https://calendly.com/sashaktii/30min">https://calendly.com/sashaktii/30min</a></p>
           <p>Looking forward to speaking with you.</p>
           <p>Best regards,<br/>Team SaShaktii</p>
         `,
@@ -203,7 +203,7 @@ Deno.serve(async (req) => {
           <p>Thank you so much for expressing your interest in the <strong>Inner Calm Fertility Toolkit</strong>. It means the world to us that you're here. 💛</p>
           <p>We're carefully crafting each resource with love, and you'll be among the first to know when it's ready.</p>
           <p>In the meantime, if you'd like to connect with Archana Khemka for a personal conversation, you can book a convenient time here:<br/>
-          <a href="https://calendly.com/sashaktii9/30min">Book a Meeting</a></p>
+          <a href="https://calendly.com/sashaktii/30min">Book a Meeting</a></p>
           <p>Remember — you are not alone on this journey.</p>
           <p>With love,<br/>Team SaShaktii</p>
         `,
