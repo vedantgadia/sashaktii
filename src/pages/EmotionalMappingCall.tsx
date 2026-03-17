@@ -155,7 +155,7 @@ const EmotionalMappingCall = () => {
               </ul>
             </motion.div>
             <motion.div variants={fadeInUp} className="flex-1 p-8 rounded-2xl bg-card border border-border/50">
-              <h3 className="font-heading text-xl font-semibold text-foreground mb-5">This Call May Not Be For You If…</h3>
+              <h3 className="font-heading text-2xl font-semibold text-foreground mb-5">This Call May Not Be For You If…</h3>
               <ul className="space-y-3">
                 {[
                   "You're looking for medical fertility advice",
