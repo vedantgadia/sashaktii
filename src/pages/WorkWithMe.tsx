@@ -75,7 +75,7 @@ const WorkWithMe = () => {
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">Work With Me</motion.p>
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
               Find the Support That{" "}
-              <span className="text-primary italic">Meets You Where You Are</span>
+              <span className="text-secondary italic">Meets You Where You Are</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Whether you need a gentle starting point or deep, personal guidance, there's a path here for you. No pressure. Just options.
@@ -88,21 +88,21 @@ const WorkWithMe = () => {
       <section className="py-4 md:py-8 px-4">
         <div className="container mx-auto max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="bg-card rounded-2xl border border-border/50 p-8 md:p-12 text-center">
-            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
               Which Path Is Right for You?
             </motion.h2>
             <motion.div variants={fadeInUp} className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 text-left">
               <div className="p-5 rounded-xl bg-accent/20">
                 <p className="font-heading font-semibold text-foreground mb-2">I'm just starting to explore</p>
-                <p className="text-sm text-muted-foreground">→ Download the free toolkit or join the webinar</p>
+                <p className="text-base text-muted-foreground">→ Download the free toolkit or join the webinar</p>
               </div>
               <div className="p-5 rounded-xl bg-secondary/10">
                 <p className="font-heading font-semibold text-foreground mb-2">I need structured support</p>
-                <p className="text-sm text-muted-foreground">→ Start with Inner Bloom Starter or Silver Membership</p>
+                <p className="text-base text-muted-foreground">→ Start with Inner Bloom Starter or Silver Membership</p>
               </div>
               <div className="p-5 rounded-xl bg-primary/10">
                 <p className="font-heading font-semibold text-foreground mb-2">I need deep, personal guidance</p>
-                <p className="text-sm text-muted-foreground">→ Book an Emotional Mapping Call to explore Gold</p>
+                <p className="text-base text-muted-foreground">→ Book an Emotional Mapping Call to explore Gold</p>
               </div>
             </motion.div>
           </motion.div>
@@ -130,12 +130,12 @@ const WorkWithMe = () => {
                   <offer.icon className="h-5 w-5 text-primary" />
                   <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">{offer.tier}</span>
                 </div>
-                <h3 className="font-heading text-xl font-bold text-foreground mb-2">{offer.name}</h3>
-                <p className="text-sm text-muted-foreground mb-5 leading-relaxed">{offer.who}</p>
+                <h3 className="font-heading text-2xl font-bold text-foreground mb-2">{offer.name}</h3>
+                <p className="text-base text-muted-foreground mb-5 leading-relaxed">{offer.who}</p>
                 <ul className="space-y-2 mb-6 flex-1">
                   {offer.features.map((f, j) => (
-                    <li key={j} className="flex items-start gap-2 text-sm text-foreground/80">
-                      <Check className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                    <li key={j} className="flex items-start gap-2 text-base text-foreground/80">
+                      <Check className="h-5 w-5 text-primary shrink-0 mt-0.5" />
                       {f}
                     </li>
                   ))}

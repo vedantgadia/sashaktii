@@ -30,7 +30,7 @@ const Partnership = () => {
       <section className="py-16 md:py-24 bg-card px-4">
         <div className="container mx-auto max-w-5xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
-            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">Why Emotional Support Matters</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">Why Emotional Support Matters</motion.h2>
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
@@ -40,8 +40,8 @@ const Partnership = () => {
             ].map((item, i) => (
               <motion.div key={i} variants={fadeInUp} className="p-8 rounded-2xl bg-background border border-border/50 text-center">
                 <item.icon className="h-7 w-7 text-primary mx-auto mb-4" />
-                <h3 className="font-heading text-lg font-semibold text-foreground mb-3">{item.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                <h3 className="font-heading text-xl font-semibold text-foreground mb-3">{item.title}</h3>
+                <p className="text-base text-muted-foreground leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </motion.div>
@@ -51,7 +51,7 @@ const Partnership = () => {
       <section className="py-16 md:py-24 px-4">
         <div className="container mx-auto max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
-            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">Partnership Formats</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">Partnership Formats</motion.h2>
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
@@ -63,8 +63,8 @@ const Partnership = () => {
               <motion.div key={i} variants={fadeInUp} className="flex items-start gap-4 p-6 rounded-xl bg-card border border-border/50">
                 <item.icon className="h-6 w-6 text-primary shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-heading font-semibold text-foreground mb-1">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                  <h3 className="font-heading text-xl font-semibold text-foreground mb-1">{item.title}</h3>
+                  <p className="text-base text-muted-foreground leading-relaxed">{item.desc}</p>
                 </div>
               </motion.div>
             ))}

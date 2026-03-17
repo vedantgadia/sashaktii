@@ -89,11 +89,11 @@ const Framework = () => {
                 <p className="text-sm italic text-secondary">{phase.transform}</p>
               </div>
               <div className="md:w-2/3">
-                <p className="text-sm text-muted-foreground mb-2"><span className="font-medium text-foreground">You're feeling:</span> {phase.emotion}</p>
+                <p className="text-base text-muted-foreground mb-2"><span className="font-medium text-foreground">You're feeling:</span> {phase.emotion}</p>
                 <p className="text-muted-foreground leading-relaxed mb-4">{phase.purpose}</p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {phase.pillars.map((p, j) => (
-                    <li key={j} className="flex items-center gap-2 text-sm text-foreground/80">
+                    <li key={j} className="flex items-center gap-2 text-base text-foreground/80">
                       <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                       {p}
                     </li>
@@ -112,16 +112,16 @@ const Framework = () => {
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-10">The Journey Through Inner Bloom</motion.h2>
             <motion.div variants={fadeInUp} className="md:flex gap-8">
               <div className="flex-1 p-8 rounded-2xl bg-background border border-border/50 mb-6 md:mb-0">
-                <h3 className="font-heading text-xl font-semibold text-foreground mb-4">Before</h3>
-                <ul className="space-y-3 text-sm text-muted-foreground text-left">
+               <h3 className="font-heading text-2xl font-semibold text-foreground mb-4">Before</h3>
+                <ul className="space-y-3 text-base text-muted-foreground text-left">
                   {["Constant anxiety and emotional overwhelm", "Self-blame and feeling broken", "Disconnection from body and partner", "Fear of hoping again", "Life on hold, identity lost"].map((t, i) => (
                     <li key={i} className="flex items-start gap-2"><span className="text-destructive mt-0.5">×</span>{t}</li>
                   ))}
                 </ul>
               </div>
               <div className="flex-1 p-8 rounded-2xl bg-primary/5 border border-primary/20">
-                <h3 className="font-heading text-xl font-semibold text-foreground mb-4">After</h3>
-                <ul className="space-y-3 text-sm text-foreground/80 text-left">
+                <h3 className="font-heading text-2xl font-semibold text-foreground mb-4">After</h3>
+                <ul className="space-y-3 text-base text-foreground/80 text-left">
                   {["Emotional safety and nervous system calm", "Self-compassion and released blame", "Trust in body and renewed intimacy", "Hope held with peace, not pressure", "Living fully while trying to conceive"].map((t, i) => (
                     <li key={i} className="flex items-start gap-2"><span className="text-primary mt-0.5">✓</span>{t}</li>
                   ))}
