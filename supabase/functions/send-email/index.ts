@@ -95,7 +95,7 @@ Deno.serve(async (req) => {
       });
     }
 
-    const adminEmail = 'sashaktii9@gmail.com';
+    const adminEmail = 'hello@sashaktii.com';
     const fromEmail = 'noreply@updates.sashaktii.com';
 
     let emails: { from: string; to: string[]; subject: string; html: string }[] = [];
