@@ -17,6 +17,7 @@ import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import Disclaimer from "./pages/Disclaimer";
 import NotFound from "./pages/NotFound";
+import CompatibilityCheck from "./pages/CompatibilityCheck";
 import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
