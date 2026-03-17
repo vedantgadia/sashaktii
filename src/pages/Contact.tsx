@@ -7,9 +7,8 @@ import Footer from "@/components/layout/Footer";
 import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
-import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
 
 const Contact = () => {
   const [form, setForm] = useState({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
