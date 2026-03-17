@@ -94,7 +94,7 @@ const WorkWithMe = () => {
             <motion.div variants={fadeInUp} className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 text-left">
               <div className="p-5 rounded-xl bg-accent/20">
                 <p className="font-heading font-semibold text-foreground mb-2">I'm just starting to explore</p>
-                <p className="text-sm text-muted-foreground">→ Download the free toolkit or join the webinar</p>
+                <p className="text-base text-muted-foreground">→ Download the free toolkit or join the webinar</p>
               </div>
               <div className="p-5 rounded-xl bg-secondary/10">
                 <p className="font-heading font-semibold text-foreground mb-2">I need structured support</p>
