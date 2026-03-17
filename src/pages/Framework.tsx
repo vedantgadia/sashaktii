@@ -89,11 +89,11 @@ const Framework = () => {
                 <p className="text-sm italic text-secondary">{phase.transform}</p>
               </div>
               <div className="md:w-2/3">
-                <p className="text-sm text-muted-foreground mb-2"><span className="font-medium text-foreground">You're feeling:</span> {phase.emotion}</p>
+                <p className="text-base text-muted-foreground mb-2"><span className="font-medium text-foreground">You're feeling:</span> {phase.emotion}</p>
                 <p className="text-muted-foreground leading-relaxed mb-4">{phase.purpose}</p>
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {phase.pillars.map((p, j) => (
-                    <li key={j} className="flex items-center gap-2 text-sm text-foreground/80">
+                    <li key={j} className="flex items-center gap-2 text-base text-foreground/80">
                       <div className="w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
                       {p}
                     </li>
