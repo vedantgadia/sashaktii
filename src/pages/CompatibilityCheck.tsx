@@ -72,7 +72,6 @@ const CompatibilityCheck = () => {
       case 7: return !!desiredOutcome;
       case 8: return true; // slider always has value
       case 9: return true; // optional
-      case 10: return !!turnstileToken;
       default: return false;
     }
   };
