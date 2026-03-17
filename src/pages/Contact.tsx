@@ -42,8 +42,6 @@ const Contact = () => {
     setSubmitted(true);
     setForm({ name: "", email: "", inquiry_type: "General Inquiry", message: "" });
     setPhone("");
-    resetTurnstile();
-    setTurnstileToken(null);
   };
 
   return (
