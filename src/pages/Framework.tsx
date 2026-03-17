@@ -112,8 +112,8 @@ const Framework = () => {
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-10">The Journey Through Inner Bloom</motion.h2>
             <motion.div variants={fadeInUp} className="md:flex gap-8">
               <div className="flex-1 p-8 rounded-2xl bg-background border border-border/50 mb-6 md:mb-0">
-                <h3 className="font-heading text-xl font-semibold text-foreground mb-4">Before</h3>
-                <ul className="space-y-3 text-sm text-muted-foreground text-left">
+               <h3 className="font-heading text-2xl font-semibold text-foreground mb-4">Before</h3>
+                <ul className="space-y-3 text-base text-muted-foreground text-left">
                   {["Constant anxiety and emotional overwhelm", "Self-blame and feeling broken", "Disconnection from body and partner", "Fear of hoping again", "Life on hold, identity lost"].map((t, i) => (
                     <li key={i} className="flex items-start gap-2"><span className="text-destructive mt-0.5">×</span>{t}</li>
                   ))}
