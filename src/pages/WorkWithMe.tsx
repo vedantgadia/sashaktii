@@ -75,7 +75,7 @@ const WorkWithMe = () => {
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">Work With Me</motion.p>
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
               Find the Support That{" "}
-              <span className="text-primary italic">Meets You Where You Are</span>
+              <span className="text-secondary italic">Meets You Where You Are</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Whether you need a gentle starting point or deep, personal guidance, there's a path here for you. No pressure. Just options.
