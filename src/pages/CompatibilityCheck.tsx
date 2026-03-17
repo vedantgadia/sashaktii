@@ -470,7 +470,7 @@ const CompatibilityCheck = () => {
                 disabled={!canProceed() || submitting}
                 className="gap-2 bg-primary hover:bg-primary/90"
               >
-                {step === 10
+                {step === 9
                   ? submitting
                     ? "Submitting..."
                     : "Submit"
