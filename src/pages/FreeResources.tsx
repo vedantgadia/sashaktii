@@ -167,9 +167,9 @@ const FreeResources = () => {
                       type="text"
                       placeholder="Your full name"
                       maxLength={200}
-                      value={form.first_name}
+                      value={form.full_name}
                       onChange={(e) =>
-                      setForm({ ...form, first_name: e.target.value })
+                      setForm({ ...form, full_name: e.target.value })
                       }
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
                       required />
