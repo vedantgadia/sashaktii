@@ -449,21 +449,6 @@ const CompatibilityCheck = () => {
                   </div>
                 )}
 
-                {step === 10 && (
-                  <div className="text-center space-y-6">
-                    <h2 className="text-xl font-heading font-semibold text-foreground">
-                      Almost there 🤍
-                    </h2>
-                    <p className="text-muted-foreground text-sm">
-                      Please complete the verification below and submit your responses.
-                    </p>
-                    <TurnstileWidget
-                      onVerify={handleTurnstileVerify}
-                      onExpire={() => setTurnstileToken(null)}
-                      className="flex justify-center"
-                    />
-                  </div>
-                )}
               </motion.div>
             </AnimatePresence>
 
