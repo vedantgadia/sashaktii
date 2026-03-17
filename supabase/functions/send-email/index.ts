@@ -252,7 +252,7 @@ Deno.serve(async (req) => {
         to: [adminEmail],
         subject: `New Compatibility Check Submission: ${safeName}`,
         html: `
-          <h2>New Inner Bloom™ Compatibility Check Submission</h2>
+          <h2>New Inner Bloom Compatibility Check Submission</h2>
           <p>A new Compatibility Check has been submitted. Use these insights to prepare for the meeting.</p>
           <hr/>
           <h3>Contact Details</h3>
