@@ -98,7 +98,7 @@ const EmotionalMappingCall = () => {
             <motion.p variants={fadeInUp} className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
               A free, private, no-pressure conversation with Archana. Not a sales call. A support-led clarity session designed to help you feel seen, heard, and understood.
             </motion.p>
-            <motion.p variants={fadeInUp} className="text-sm italic text-primary/80 mb-8">
+            <motion.p variants={fadeInUp} className="text-base italic text-primary/80 mb-8">
               You don't have to have everything figured out. Just show up as you are.
             </motion.p>
             <motion.div variants={fadeInUp}>
