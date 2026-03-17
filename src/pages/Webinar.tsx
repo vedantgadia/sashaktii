@@ -16,22 +16,7 @@ const Webinar = () => {
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!form.first_name.trim() || !form.email.trim()) return;
-    if (!turnstileToken) {
-      toast.error("Please complete the verification check.");
-      return;
-    }
     setSubmitting(true);
-
-    const { data: verifyData, error: verifyError } = await supabase.functions.invoke("verify-turnstile", {
-      body: { token: turnstileToken },
-    });
-    if (verifyError || !verifyData?.success) {
-      setSubmitting(false);
-      toast.error("Verification failed. Please try again.");
-      resetTurnstile();
-      setTurnstileToken(null);
-      return;
-    }
 
     const { error } = await supabase.from("webinar_registrations").insert(form);
     setSubmitting(false);
