@@ -162,8 +162,8 @@ const EmotionalMappingCall = () => {
                   "You need crisis mental health support (please seek a licensed professional)",
                   "You're not open to emotional healing work",
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <X className="h-4 w-4 text-muted-foreground/50 shrink-0 mt-0.5" /> {item}
+                  <li key={i} className="flex items-start gap-2 text-base text-muted-foreground">
+                    <X className="h-5 w-5 text-muted-foreground/50 shrink-0 mt-0.5" /> {item}
                   </li>
                 ))}
               </ul>
