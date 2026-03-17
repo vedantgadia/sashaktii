@@ -53,7 +53,7 @@ const OUTCOME_OPTIONS = [
   "Hope without pressure",
 ];
 
-const TOTAL_STEPS = 11; // 0=contact, 1-9=questions, 10=submit
+const TOTAL_STEPS = 10; // 0=contact, 1-9=questions
 
 const CompatibilityCheck = () => {
   const [step, setStep] = useState(0);
