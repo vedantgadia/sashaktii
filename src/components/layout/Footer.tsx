@@ -59,7 +59,7 @@ const Footer = () => {
             <ul className="space-y-2.5">
               {[
                 { label: "About Archana", path: "/about" },
-                { label: "Free Resources", path: "/free-resources" },
+                { label: "Toolkit", path: "/free-resources" },
                 { label: "Testimonials", path: "/testimonials" },
                 { label: "FAQ", path: "/faq" },
                 { label: "Contact", path: "/contact" },
