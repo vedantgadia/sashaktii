@@ -60,7 +60,7 @@ const Footer = () => {
               {[
                 { label: "About Archana", path: "/about" },
                 { label: "Toolkit", path: "/free-resources" },
-                { label: "Testimonials", path: "/testimonials" },
+                
                 { label: "FAQ", path: "/faq" },
                 { label: "Contact", path: "/contact" },
               ].map((link) => (
