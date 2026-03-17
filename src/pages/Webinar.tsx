@@ -12,11 +12,6 @@ import { toast } from "sonner";
 const Webinar = () => {
   const [form, setForm] = useState({ first_name: "", email: "" });
   const [submitting, setSubmitting] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-
-  const handleTurnstileVerify = useCallback((token: string) => {
-    setTurnstileToken(token);
-  }, []);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
