@@ -116,7 +116,7 @@ const EmotionalMappingCall = () => {
       <section className="py-16 md:py-24 bg-card px-4">
         <div className="container mx-auto max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-heading font-bold text-foreground text-center mb-10">What Happens on the Call</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground text-center mb-10">What Happens on the Call</motion.h2>
             <motion.div variants={fadeInUp} className="space-y-4 max-w-2xl mx-auto">
               {[
                 "We listen — deeply and without judgment",
