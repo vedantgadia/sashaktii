@@ -55,7 +55,7 @@ const Testimonials = () => {
                 <div className="md:w-1/2 md:border-l md:border-border/50 md:pl-8">
                   <div className="mb-4">
                     <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-2">Before</p>
-                    <p className="text-sm text-foreground/60">{t.before_state}</p>
+                    <p className="text-base text-foreground/60">{t.before_state}</p>
                   </div>
                   <div>
                     <p className="text-xs font-medium text-primary uppercase tracking-wider mb-2">After</p>
