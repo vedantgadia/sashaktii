@@ -16,11 +16,6 @@ const EmotionalMappingCall = () => {
   const [showCalendly, setShowCalendly] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", phone: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-
-  const handleTurnstileVerify = useCallback((token: string) => {
-    setTurnstileToken(token);
-  }, []);
 
   const handleBook = async (e: React.FormEvent) => {
     e.preventDefault();
