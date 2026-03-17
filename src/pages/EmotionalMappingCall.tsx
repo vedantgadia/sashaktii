@@ -31,8 +31,6 @@ const EmotionalMappingCall = () => {
       setForm({ name: "", email: "", phone: "", message: "" });
       setShowForm(false);
       setShowCalendly(true);
-      resetTurnstile();
-      setTurnstileToken(null);
     }
   };
 
