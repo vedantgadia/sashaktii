@@ -184,9 +184,10 @@ Deno.serve(async (req) => {
       emails.push({
         from: fromEmail,
         to: [adminEmail],
-        subject: `New Toolkit Download: ${safeName || 'Unknown'}`,
+        subject: `New Toolkit Interest: ${safeName || 'Unknown'}`,
         html: `
-          <h2>New Toolkit Download Request</h2>
+          <h2>New Toolkit Interest Recorded</h2>
+          <p>A new interest has been recorded for the <strong>Inner Calm Fertility Toolkit</strong>.</p>
           <p><strong>Name:</strong> ${safeName || 'N/A'}</p>
           <p><strong>Email:</strong> ${safeEmail}</p>
           <p><strong>Phone:</strong> ${safePhone}</p>
@@ -196,13 +197,15 @@ Deno.serve(async (req) => {
       emails.push({
         from: fromEmail,
         to: [email.trim()],
-        subject: safeName ? `Your Inner Calm Fertility Toolkit is here, ${safeName} 💛` : `Your Inner Calm Fertility Toolkit is here 💛`,
+        subject: safeName ? `Thank you for your interest in the Inner Calm Fertility Toolkit, ${safeName} 💛` : `Thank you for your interest in the Inner Calm Fertility Toolkit 💛`,
         html: `
-          <h2>Welcome${safeName ? `, ${safeName}` : ''}!</h2>
-          <p>Thank you for downloading the Inner Calm Fertility Toolkit.</p>
-          <p>We're preparing your toolkit and it will arrive in your inbox shortly.</p>
-          <p>In the meantime, know that you are not alone on this journey. 💛</p>
-          <p>With love,<br/>Team Sashaktii</p>
+          <p>Hi${safeName ? ` ${safeName}` : ''},</p>
+          <p>Thank you so much for expressing your interest in the <strong>Inner Calm Fertility Toolkit</strong>. It means the world to us that you're here. 💛</p>
+          <p>We're carefully crafting each resource with love, and you'll be among the first to know when it's ready.</p>
+          <p>In the meantime, if you'd like to connect with Archana Khemka for a personal conversation, you can book a convenient time here:<br/>
+          <a href="https://calendly.com/sashaktii9/30min">Book a Meeting</a></p>
+          <p>Remember — you are not alone on this journey.</p>
+          <p>With love,<br/>Team SaShaktii</p>
         `,
       });
     } else {
