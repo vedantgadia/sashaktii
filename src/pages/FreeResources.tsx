@@ -6,10 +6,9 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
 import heroArches from "@/assets/toolkit-hero-arches.jpg";
-import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
 
 const comingSoonItems = [
 { icon: Leaf, label: "Anxiety Reset Audio" },
