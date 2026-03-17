@@ -40,8 +40,8 @@ const Partnership = () => {
             ].map((item, i) => (
               <motion.div key={i} variants={fadeInUp} className="p-8 rounded-2xl bg-background border border-border/50 text-center">
                 <item.icon className="h-7 w-7 text-primary mx-auto mb-4" />
-                <h3 className="font-heading text-lg font-semibold text-foreground mb-3">{item.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{item.desc}</p>
+                <h3 className="font-heading text-xl font-semibold text-foreground mb-3">{item.title}</h3>
+                <p className="text-base text-muted-foreground leading-relaxed">{item.desc}</p>
               </motion.div>
             ))}
           </motion.div>
