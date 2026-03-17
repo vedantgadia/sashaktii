@@ -326,7 +326,7 @@ const Index = () => {
                         
                           {card.icon}
                         </div>
-                        <h3 className="text-2xl font-heading text-foreground mb-4 relative z-10">{card.title}</h3>
+                        <h3 className="text-2xl font-heading font-bold text-foreground mb-4 relative z-10">{card.title}</h3>
                         <p className="text-muted-foreground leading-relaxed relative z-10">{card.desc}</p>
                         <div className="mt-8 flex items-center text-sm font-medium text-secondary opacity-0 transform translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 relative z-10">
                           Learn more <ArrowRight className="ml-2 w-4 h-4" />
