@@ -25,8 +25,6 @@ const Webinar = () => {
     } else {
       toast.success("You're registered! We'll notify you when the date is set. 💛");
       setForm({ first_name: "", email: "" });
-      resetTurnstile();
-      setTurnstileToken(null);
     }
   };
 
