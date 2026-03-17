@@ -98,7 +98,7 @@ const WorkWithMe = () => {
               </div>
               <div className="p-5 rounded-xl bg-secondary/10">
                 <p className="font-heading font-semibold text-foreground mb-2">I need structured support</p>
-                <p className="text-sm text-muted-foreground">→ Start with Inner Bloom Starter or Silver Membership</p>
+                <p className="text-base text-muted-foreground">→ Start with Inner Bloom Starter or Silver Membership</p>
               </div>
               <div className="p-5 rounded-xl bg-primary/10">
                 <p className="font-heading font-semibold text-foreground mb-2">I need deep, personal guidance</p>
