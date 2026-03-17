@@ -47,8 +47,7 @@ const EmotionalMappingCall = () => {
           <input type="email" placeholder="Your email" maxLength={255} value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />
           <input type="tel" placeholder="Phone number (optional)" maxLength={20} value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" />
           <textarea rows={3} placeholder="Anything you'd like us to know? (optional)" maxLength={5000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" />
-          <TurnstileWidget onVerify={handleTurnstileVerify} onExpire={() => setTurnstileToken(null)} className="flex justify-center" />
-          <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting || !turnstileToken}>
+          <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
             {submitting ? "Submitting..." : "Request My Free Call"}
           </Button>
         </form>

@@ -22,23 +22,7 @@ const Contact = () => {
       toast.error("Please fill in all required fields.");
       return;
     }
-    if (!turnstileToken) {
-      toast.error("Please complete the verification check.");
-      return;
-    }
     setSubmitting(true);
-
-    // Verify turnstile token server-side
-    const { data: verifyData, error: verifyError } = await supabase.functions.invoke("verify-turnstile", {
-      body: { token: turnstileToken },
-    });
-    if (verifyError || !verifyData?.success) {
-      setSubmitting(false);
-      toast.error("Verification failed. Please try again.");
-      resetTurnstile();
-      setTurnstileToken(null);
-      return;
-    }
 
     const fullPhone = `${countryCode} ${phone.trim()}`;
     const { error } = await supabase.from("contact_submissions").insert(form);
