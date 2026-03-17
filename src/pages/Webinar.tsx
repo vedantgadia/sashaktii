@@ -83,7 +83,7 @@ const Webinar = () => {
       <section className="py-16 md:py-24 bg-card px-4">
         <div className="container mx-auto max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
-            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-heading font-bold text-foreground text-center mb-10">What You'll Learn</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground text-center mb-10">What You'll Learn</motion.h2>
             <motion.div variants={fadeInUp} className="space-y-4 max-w-2xl mx-auto">
               {[
                 "Why your nervous system holds the key to emotional safety during fertility",
@@ -93,8 +93,8 @@ const Webinar = () => {
                 "A simple daily practice to calm anxiety during treatment",
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-background border border-border/50">
-                  <Check className="h-4 w-4 text-primary mt-1 shrink-0" />
-                  <p className="text-foreground/80 text-sm leading-relaxed">{item}</p>
+                  <Check className="h-5 w-5 text-primary mt-1 shrink-0" />
+                  <p className="text-foreground/80 text-base leading-relaxed">{item}</p>
                 </div>
               ))}
             </motion.div>
