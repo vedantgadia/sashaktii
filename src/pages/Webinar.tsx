@@ -6,9 +6,8 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { toast } from "sonner";
-import TurnstileWidget, { resetTurnstile } from "@/components/TurnstileWidget";
 
 const Webinar = () => {
   const [form, setForm] = useState({ first_name: "", email: "" });
