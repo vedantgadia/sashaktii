@@ -418,7 +418,7 @@ const Index = () => {
         <div className="container mx-auto max-w-4xl">
           <div className="text-center">
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
-              Fertility Is Not Just Medical. <span className="text-primary italic">It Is Emotional.</span>
+              Fertility Is Not Just Medical. <span className="text-secondary italic">It Is Emotional.</span>
             </h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
               Women receive medical protocols, medications, and procedures, but almost no one addresses the emotional
