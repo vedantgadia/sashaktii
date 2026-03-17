@@ -416,24 +416,15 @@ const Index = () => {
       {/* ===== The Real Problem ===== */}
       <section className="py-12 md:py-16 bg-card px-4">
         <div className="container mx-auto max-w-4xl">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.1 }}
-            variants={stagger}
-            className="text-center">
-            
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
+          <div className="text-center">
+            <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
               Fertility Is Not Just Medical. <span className="text-primary italic">It Is Emotional.</span>
-            </motion.h2>
-            <motion.p
-              variants={fadeInUp}
-              className="text-muted-foreground text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
-              
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto mb-12 leading-relaxed">
               Women receive medical protocols, medications, and procedures, but almost no one addresses the emotional
               weight of it all.
-            </motion.p>
-          </motion.div>
+            </p>
+          </div>
           <motion.div
             initial="hidden"
             whileInView="visible"
