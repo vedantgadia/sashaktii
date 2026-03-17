@@ -225,13 +225,11 @@ const FreeResources = () => {
                     </div>
                   </div>
 
-                  <TurnstileWidget onVerify={handleTurnstileVerify} onExpire={() => setTurnstileToken(null)} className="flex justify-center" />
-
                   <Button
                     type="submit"
                     size="lg"
                     className="w-full py-6 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/90 mt-2"
-                    disabled={submitting || !turnstileToken}>
+                    disabled={submitting}>
                     
                     <Send className="mr-2 h-4 w-4" />
                     {submitting ? "Submitting..." : "Express Interest"}
