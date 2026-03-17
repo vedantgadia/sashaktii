@@ -1,0 +1,2 @@
+ALTER TABLE public.contact_submissions DROP CONSTRAINT contact_inquiry_type_valid;
+ALTER TABLE public.contact_submissions ADD CONSTRAINT contact_inquiry_type_valid CHECK (inquiry_type IS NULL OR inquiry_type = ANY(ARRAY['General Inquiry','Coaching','Collaboration','Media','Other','Compatibility Check']));
