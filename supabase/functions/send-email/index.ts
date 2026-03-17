@@ -142,7 +142,7 @@ Deno.serve(async (req) => {
           <p><strong>Message:</strong></p>
           <p>${safeMessage}</p>
           <hr/>
-          <p>📝 <strong>Want deeper insight?</strong> Ask them to complete the <a href="https://sashaktii.lovable.app/compatibility-check">Inner Bloom™ Compatibility Check</a> for a detailed emotional profile.</p>
+          <p>📝 <strong>Want deeper insight?</strong> Ask them to complete the <a href="https://sashaktii.lovable.app/compatibility-check">Inner Bloom Compatibility Check</a> for a detailed emotional profile.</p>
         `,
       });
 
