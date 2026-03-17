@@ -139,7 +139,7 @@ const EmotionalMappingCall = () => {
         <div className="container mx-auto max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="md:flex gap-8">
             <motion.div variants={fadeInUp} className="flex-1 p-8 rounded-2xl bg-primary/5 border border-primary/20 mb-6 md:mb-0">
-              <h3 className="font-heading text-xl font-semibold text-foreground mb-5">This Call Is For You If…</h3>
+              <h3 className="font-heading text-2xl font-semibold text-foreground mb-5">This Call Is For You If…</h3>
               <ul className="space-y-3">
                 {[
                   "You feel emotionally overwhelmed during fertility",
