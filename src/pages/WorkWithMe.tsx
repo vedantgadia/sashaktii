@@ -88,7 +88,7 @@ const WorkWithMe = () => {
       <section className="py-4 md:py-8 px-4">
         <div className="container mx-auto max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="bg-card rounded-2xl border border-border/50 p-8 md:p-12 text-center">
-            <motion.h2 variants={fadeInUp} className="text-2xl md:text-3xl font-heading font-bold text-foreground mb-4">
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
               Which Path Is Right for You?
             </motion.h2>
             <motion.div variants={fadeInUp} className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-8 text-left">
