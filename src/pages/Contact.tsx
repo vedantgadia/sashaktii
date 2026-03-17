@@ -81,7 +81,7 @@ const Contact = () => {
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">Get in Touch</motion.p>
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl font-heading font-bold text-foreground leading-tight mb-6">
               We're Here When{" "}
-              <span className="text-primary italic">You're Ready</span>
+              <span className="text-secondary italic">You're Ready</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-xl mx-auto">
               Whether you have a question, want to explore support, or are interested in collaboration, we'd love to hear from you.
