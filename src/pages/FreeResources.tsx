@@ -62,7 +62,7 @@ const FreeResources = () => {
 
     setSubmitting(false);
     toast.success("You're on the list! We'll let you know when the toolkit is ready. 💛");
-    setForm({ first_name: "", email: "" });
+    setForm({ full_name: "", email: "" });
     setPhone("");
   };
 
