@@ -102,9 +102,11 @@ const EmotionalMappingCall = () => {
               You don't have to have everything figured out. Just show up as you are.
             </motion.p>
             <motion.div variants={fadeInUp}>
-              <Button size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base" onClick={() => setShowForm(true)}>
-                <Calendar className="mr-2 h-4 w-4" />
-                Book Your Free Call
+              <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base">
+                <Link to="/contact">
+                  <Calendar className="mr-2 h-4 w-4" />
+                  Book Your Free Call
+                </Link>
               </Button>
             </motion.div>
           </motion.div>
