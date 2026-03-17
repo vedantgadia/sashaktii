@@ -109,9 +109,6 @@ const CompatibilityCheck = () => {
       open_text: openText,
     };
 
-    const messageText = Object.entries(formData)
-      .map(([k, v]) => `${k.replace(/_/g, " ")}: ${v}`)
-      .join("\n");
 
     const { error } = await supabase.from("compatibility_check_submissions" as any).insert({
       full_name: name.trim(),
