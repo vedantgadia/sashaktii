@@ -136,7 +136,7 @@ const Contact = () => {
             <motion.div variants={fadeInUp} className="p-6 rounded-xl bg-primary/5 border border-primary/20">
               <Mail className="h-5 w-5 text-primary mb-3" />
               <h3 className="font-heading font-semibold text-foreground mb-1">Email</h3>
-              <p className="text-sm text-muted-foreground">hello@sashaktii.com</p>
+              <p className="text-base text-muted-foreground">hello@sashaktii.com</p>
             </motion.div>
             <motion.div variants={fadeInUp} className="p-6 rounded-xl bg-card border border-border/50">
               <MessageCircle className="h-5 w-5 text-secondary mb-3" />
