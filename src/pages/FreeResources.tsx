@@ -53,7 +53,7 @@ const FreeResources = () => {
       body: {
         type: "toolkit",
         data: {
-          first_name: form.first_name.trim(),
+          first_name: form.full_name.trim(),
           email: form.email.trim(),
           phone: fullPhone
         }
