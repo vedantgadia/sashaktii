@@ -34,7 +34,8 @@ const FreeResources = () => {
 
     const { error } = await supabase.from("toolkit_interests").insert({
       email: form.email.trim(),
-      first_name: form.first_name.trim(),
+      full_name: form.full_name.trim(),
+      phone: fullPhone,
       source: "toolkit_interest"
     });
 
