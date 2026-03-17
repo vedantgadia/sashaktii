@@ -63,8 +63,6 @@ const FreeResources = () => {
     toast.success("You're on the list! We'll let you know when the toolkit is ready. 💛");
     setForm({ first_name: "", email: "" });
     setPhone("");
-    resetTurnstile();
-    setTurnstileToken(null);
   };
 
   return (

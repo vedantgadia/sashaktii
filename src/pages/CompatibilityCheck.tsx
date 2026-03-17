@@ -266,7 +266,7 @@ const CompatibilityCheck = () => {
           {/* Header */}
           <motion.div initial="hidden" animate="visible" variants={stagger} className="text-center mb-10">
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-3">
-              SaShaktii Inner Bloom™
+              SaShaktii Inner Bloom
             </motion.p>
             <motion.h1 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground leading-tight mb-4">
               Compatibility Check

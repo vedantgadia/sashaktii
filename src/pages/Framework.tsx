@@ -56,7 +56,7 @@ const Framework = () => {
           <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.p variants={fadeInUp} className="text-sm font-medium text-secondary tracking-widest uppercase mb-4">Our Method</motion.p>
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
-              The Inner Bloom™{" "}
+              The Inner Bloom{" "}
               <span className="text-primary italic">Framework</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
