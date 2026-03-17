@@ -148,8 +148,8 @@ const EmotionalMappingCall = () => {
                   "You want to heal emotionally even during the journey",
                   "You want to clear your emotional blocks and accelerate your fertility journey",
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-foreground/80">
-                    <Heart className="h-4 w-4 text-primary shrink-0 mt-0.5" /> {item}
+                  <li key={i} className="flex items-start gap-2 text-base text-foreground/80">
+                    <Heart className="h-5 w-5 text-primary shrink-0 mt-0.5" /> {item}
                   </li>
                 ))}
               </ul>
