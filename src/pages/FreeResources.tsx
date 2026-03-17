@@ -27,7 +27,7 @@ const FreeResources = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.first_name.trim() || !form.email.trim() || !phone.trim()) return;
+    if (!form.full_name.trim() || !form.email.trim() || !phone.trim()) return;
     setSubmitting(true);
 
     const fullPhone = `${countryCode} ${phone.trim()}`;
