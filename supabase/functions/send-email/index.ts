@@ -271,10 +271,10 @@ Deno.serve(async (req) => {
       emails.push({
         from: fromEmail,
         to: [email.trim()],
-        subject: `Thank you for completing the Inner Bloom™ Compatibility Check, ${safeName} 🤍`,
+        subject: `Thank you for completing the Inner Bloom Compatibility Check, ${safeName} 🤍`,
         html: `
           <p>Hi ${safeName},</p>
-          <p>Thank you so much for taking the time to complete the Inner Bloom™ Compatibility Check. It takes courage to reflect honestly on where you are — and we truly honour that. 🤍</p>
+          <p>Thank you so much for taking the time to complete the Inner Bloom Compatibility Check. It takes courage to reflect honestly on where you are — and we truly honour that. 🤍</p>
           <p>Your responses are being reviewed with care, and they'll help us understand how to best support you on your journey.</p>
           <p>If this feels aligned, we'd love to connect with you on a gentle clarity call. You can book a convenient time here:<br/>
           <a href="https://calendly.com/sashaktii/30min">Book Your Clarity Call</a></p>
