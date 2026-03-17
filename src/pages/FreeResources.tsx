@@ -20,7 +20,7 @@ const comingSoonItems = [
 
 
 const FreeResources = () => {
-  const [form, setForm] = useState({ first_name: "", email: "" });
+  const [form, setForm] = useState({ full_name: "", email: "" });
   const [phone, setPhone] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
   const [submitting, setSubmitting] = useState(false);
