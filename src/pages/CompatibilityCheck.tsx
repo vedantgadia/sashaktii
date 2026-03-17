@@ -59,28 +59,6 @@ const CompatibilityCheck = () => {
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
-
-  // Contact info
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [countryCode, setCountryCode] = useState("+91");
-
-  // Form data
-  const [journeyStage, setJourneyStage] = useState("");
-  const [emotionalLoad, setEmotionalLoad] = useState([5]);
-  const [primaryPain, setPrimaryPain] = useState("");
-  const [supportLevel, setSupportLevel] = useState("");
-  const [copingStyle, setCopingStyle] = useState("");
-  const [healingReadiness, setHealingReadiness] = useState("");
-  const [desiredOutcome, setDesiredOutcome] = useState("");
-  const [buyingReadiness, setBuyingReadiness] = useState([5]);
-  const [openText, setOpenText] = useState("");
-
-  const handleTurnstileVerify = useCallback((token: string) => {
-    setTurnstileToken(token);
-  }, []);
 
   const canProceed = () => {
     switch (step) {
