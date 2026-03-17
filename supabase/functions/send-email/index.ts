@@ -153,7 +153,7 @@ Deno.serve(async (req) => {
           <p>Thank you for reaching out to SaShaktii. We've received your message and will review it shortly.</p>
           <p>If you've already scheduled a meeting, wonderful — we look forward to speaking with you.</p>
           <p>If not, you can book a convenient time to connect with Archana Khemka using the link below:<br/>
-          <a href="https://calendly.com/sashaktii9/30min">https://calendly.com/sashaktii9/30min</a></p>
+          <a href="https://calendly.com/sashaktii/30min">https://calendly.com/sashaktii/30min</a></p>
           <p>Looking forward to speaking with you.</p>
           <p>Best regards,<br/>Team SaShaktii</p>
         `,
