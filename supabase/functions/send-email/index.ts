@@ -203,7 +203,7 @@ Deno.serve(async (req) => {
           <p>Thank you so much for expressing your interest in the <strong>Inner Calm Fertility Toolkit</strong>. It means the world to us that you're here. 💛</p>
           <p>We're carefully crafting each resource with love, and you'll be among the first to know when it's ready.</p>
           <p>In the meantime, if you'd like to connect with Archana Khemka for a personal conversation, you can book a convenient time here:<br/>
-          <a href="https://calendly.com/sashaktii9/30min">Book a Meeting</a></p>
+          <a href="https://calendly.com/sashaktii/30min">Book a Meeting</a></p>
           <p>Remember — you are not alone on this journey.</p>
           <p>With love,<br/>Team SaShaktii</p>
         `,
