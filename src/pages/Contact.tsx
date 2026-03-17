@@ -26,7 +26,7 @@ const Contact = () => {
     setSubmitting(true);
 
     const fullPhone = `${countryCode} ${phone.trim()}`;
-    const { error } = await supabase.from("contact_submissions").insert(form);
+    const { error } = await supabase.from("contact_submissions").insert({ ...form, phone: fullPhone });
     if (error) {
       setSubmitting(false);
       toast.error("Something went wrong. Please try again.");
