@@ -132,9 +132,9 @@ Deno.serve(async (req) => {
       emails.push({
         from: fromEmail,
         to: [adminEmail],
-        subject: `New Contact Form: ${safeInquiry} from ${safeName}`,
+        subject: `New Enquiry Recorded: ${safeInquiry} from ${safeName}`,
         html: `
-          <h2>New Contact Submission</h2>
+          <h2>New Enquiry Recorded on SaShaktii</h2>
           <p><strong>Name:</strong> ${safeName}</p>
           <p><strong>Email:</strong> ${safeEmail}</p>
           <p><strong>Phone:</strong> ${safePhone}</p>
