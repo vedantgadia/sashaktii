@@ -93,7 +93,7 @@ const EmotionalMappingCall = () => {
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-4">Your First Step</motion.p>
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
               Emotional Mapping{" "}
-              <span className="text-primary italic">Call</span>
+              <span className="text-secondary italic">Call</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
               A free, private, no-pressure conversation with Archana. Not a sales call. A support-led clarity session designed to help you feel seen, heard, and understood.
