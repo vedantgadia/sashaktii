@@ -20,21 +20,22 @@ const comingSoonItems = [
 
 
 const FreeResources = () => {
-  const [form, setForm] = useState({ first_name: "", email: "" });
+  const [form, setForm] = useState({ full_name: "", email: "" });
   const [phone, setPhone] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.first_name.trim() || !form.email.trim() || !phone.trim()) return;
+    if (!form.full_name.trim() || !form.email.trim() || !phone.trim()) return;
     setSubmitting(true);
 
     const fullPhone = `${countryCode} ${phone.trim()}`;
 
     const { error } = await supabase.from("toolkit_interests").insert({
       email: form.email.trim(),
-      first_name: form.first_name.trim(),
+      full_name: form.full_name.trim(),
+      phone: fullPhone,
       source: "toolkit_interest"
     });
 
@@ -52,7 +53,7 @@ const FreeResources = () => {
       body: {
         type: "toolkit",
         data: {
-          first_name: form.first_name.trim(),
+          first_name: form.full_name.trim(),
           email: form.email.trim(),
           phone: fullPhone
         }
@@ -61,7 +62,7 @@ const FreeResources = () => {
 
     setSubmitting(false);
     toast.success("You're on the list! We'll let you know when the toolkit is ready. 💛");
-    setForm({ first_name: "", email: "" });
+    setForm({ full_name: "", email: "" });
     setPhone("");
   };
 
@@ -166,9 +167,9 @@ const FreeResources = () => {
                       type="text"
                       placeholder="Your full name"
                       maxLength={200}
-                      value={form.first_name}
+                      value={form.full_name}
                       onChange={(e) =>
-                      setForm({ ...form, first_name: e.target.value })
+                      setForm({ ...form, full_name: e.target.value })
                       }
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
                       required />

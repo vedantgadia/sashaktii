@@ -103,6 +103,57 @@ export type Database = {
         }
         Relationships: []
       }
+      compatibility_check_submissions: {
+        Row: {
+          buying_readiness: number
+          coping_style: string
+          created_at: string
+          desired_outcome: string
+          email: string
+          emotional_load: number
+          full_name: string
+          healing_readiness: string
+          id: string
+          journey_stage: string
+          open_text: string | null
+          phone: string
+          primary_pain: string
+          support_level: string
+        }
+        Insert: {
+          buying_readiness?: number
+          coping_style: string
+          created_at?: string
+          desired_outcome: string
+          email: string
+          emotional_load?: number
+          full_name: string
+          healing_readiness: string
+          id?: string
+          journey_stage: string
+          open_text?: string | null
+          phone: string
+          primary_pain: string
+          support_level: string
+        }
+        Update: {
+          buying_readiness?: number
+          coping_style?: string
+          created_at?: string
+          desired_outcome?: string
+          email?: string
+          emotional_load?: number
+          full_name?: string
+          healing_readiness?: string
+          id?: string
+          journey_stage?: string
+          open_text?: string | null
+          phone?: string
+          primary_pain?: string
+          support_level?: string
+        }
+        Relationships: []
+      }
       contact_submissions: {
         Row: {
           created_at: string
@@ -200,25 +251,25 @@ export type Database = {
         Row: {
           created_at: string
           email: string
-          first_name: string | null
+          full_name: string
           id: string
-          phone: string | null
+          phone: string
           source: string | null
         }
         Insert: {
           created_at?: string
           email: string
-          first_name?: string | null
+          full_name: string
           id?: string
-          phone?: string | null
+          phone: string
           source?: string | null
         }
         Update: {
           created_at?: string
           email?: string
-          first_name?: string | null
+          full_name?: string
           id?: string
-          phone?: string | null
+          phone?: string
           source?: string | null
         }
         Relationships: []
