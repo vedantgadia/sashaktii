@@ -9,6 +9,7 @@ import CalendlyEmbed from "@/components/CalendlyEmbed";
 import LotusWatermark from "@/components/LotusWatermark";
 
 import { supabase } from "@/integrations/supabase/client";
+import { countryCodes } from "@/lib/countryCodes";
 import { toast } from "sonner";
 import { fadeInUp, stagger } from "@/lib/animations";
 
@@ -309,16 +310,9 @@ const CompatibilityCheck = () => {
                           onChange={(e) => setCountryCode(e.target.value)}
                           className="w-24 px-2 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
                         >
-                          <option value="+91">+91</option>
-                          <option value="+1">+1</option>
-                          <option value="+44">+44</option>
-                          <option value="+61">+61</option>
-                          <option value="+971">+971</option>
-                          <option value="+65">+65</option>
-                          <option value="+49">+49</option>
-                          <option value="+33">+33</option>
-                          <option value="+81">+81</option>
-                          <option value="+86">+86</option>
+                          {countryCodes.map((c) => (
+                            <option key={`${c.code}-${c.country}`} value={c.code}>{c.code} {c.country}</option>
+                          ))}
                         </select>
                         <input
                           type="tel"
