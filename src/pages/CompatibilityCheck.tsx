@@ -9,6 +9,7 @@ import CalendlyEmbed from "@/components/CalendlyEmbed";
 import LotusWatermark from "@/components/LotusWatermark";
 
 import { supabase } from "@/integrations/supabase/client";
+import { countryCodes } from "@/lib/countryCodes";
 import { toast } from "sonner";
 import { fadeInUp, stagger } from "@/lib/animations";
 
