@@ -227,7 +227,18 @@ Deno.serve(async (req) => {
         `,
       });
     } else if (type === 'compatibility') {
-      const { name, email, phone, journey_stage, emotional_load, primary_pain, support_level, coping_style, healing_readiness, desired_outcome, buying_readiness, open_text } = data;
+      const {
+        name, email, phone,
+        journey_stage, journey_duration, age_range, medical_context,
+        emotional_load,
+        primary_pain, primary_pain_other,
+        support_level,
+        coping_style, coping_style_other,
+        healing_readiness,
+        desired_outcome, desired_outcome_other,
+        location, referral_source,
+        open_text,
+      } = data;
 
       if (!name || !email) {
         return new Response(JSON.stringify({ error: 'Missing required fields' }), {
@@ -248,53 +259,68 @@ Deno.serve(async (req) => {
       const safeEmail = escapeHtml(email.trim());
       const safePhone = phone ? escapeHtml(String(phone).trim()) : 'N/A';
 
+      const withOther = (val: string, other: string) =>
+        val === 'Other' && other ? `Other: ${other}` : (val || '(not provided)');
+
+      const medicalList = Array.isArray(medical_context) && medical_context.length > 0
+        ? medical_context.join(' • ')
+        : '(not provided)';
+
       const responses = [
-        { label: 'Journey Stage', value: journey_stage },
-        { label: 'Emotional Load', value: `${emotional_load}/10` },
-        { label: 'Primary Pain', value: primary_pain },
-        { label: 'Support Level', value: support_level },
-        { label: 'Coping Style', value: coping_style },
-        { label: 'Healing Readiness', value: healing_readiness },
-        { label: 'Desired Outcome', value: desired_outcome },
-        { label: 'Buying Readiness', value: `${buying_readiness}/10` },
-        { label: 'Open Text', value: open_text || '(not provided)' },
+        { q: 'Q1. Which best describes where you are right now?', a: journey_stage },
+        { q: 'Q2. How long have you been on this journey?', a: journey_duration },
+        { q: 'Q3. How old are you?', a: age_range },
+        { q: 'Q4. What has your medical journey looked like so far?', a: medicalList },
+        { q: 'Q5. How emotionally heavy does life feel right now? (1–10)', a: `${emotional_load}/10` },
+        { q: 'Q6. What feels hardest at this moment?', a: withOther(primary_pain, primary_pain_other) },
+        { q: 'Q7. How emotionally supported do you feel right now?', a: support_level },
+        { q: "Q8. Which statement feels closest to how you're coping?", a: withOther(coping_style, coping_style_other) },
+        { q: 'Q9. Are you open to emotional healing tools (breathing, EFT, reflection)?', a: healing_readiness },
+        { q: 'Q10. If this journey felt emotionally lighter, what would you want most?', a: withOther(desired_outcome, desired_outcome_other) },
+        { q: 'Q11. Where are you based?', a: location || '(not provided)' },
+        { q: 'Q12. How did you find SaShaktii?', a: referral_source },
+        { q: 'Q13. What would you love to feel different about, starting now?', a: open_text || '(not provided)' },
       ];
 
-      const responsesHtml = responses.map(r => `<p><strong>${escapeHtml(r.label)}:</strong> ${escapeHtml(String(r.value))}</p>`).join('\n');
+      const responsesHtml = responses.map(r => `
+        <div style="margin: 14px 0; padding: 12px 14px; background: #faf7f3; border-left: 3px solid #C44779; border-radius: 4px;">
+          <p style="margin: 0 0 6px 0; color: #6b7280; font-size: 12px; font-weight: 600;">${escapeHtml(r.q)}</p>
+          <p style="margin: 0; color: #1f2937; font-size: 14px; white-space: pre-wrap;">${escapeHtml(String(r.a ?? '(not provided)'))}</p>
+        </div>
+      `).join('\n');
 
-      // Admin email with all responses
+      // CONFIDENTIAL: send only to Archana's private inbox. Fall back to adminEmail if not configured.
+      const archanaPrivate = Deno.env.get('ARCHANA_PRIVATE_EMAIL') || adminEmail;
+
       emails.push({
         from: fromEmail,
-        to: [adminEmail],
-        subject: `New Compatibility Check Submission: ${safeName}`,
+        to: [archanaPrivate],
+        subject: `New Compatibility Check from ${safeName}`,
         html: `
-          <h2>New Inner Bloom Compatibility Check Submission</h2>
-          <p>A new Compatibility Check has been submitted. Use these insights to prepare for the meeting.</p>
+          <h2 style="color:#1f2937;">New Compatibility Check Submission</h2>
+          <p style="color:#6b7280;font-size:13px;">Confidential. For Archana only.</p>
           <hr/>
           <h3>Contact Details</h3>
           <p><strong>Name:</strong> ${safeName}</p>
-          <p><strong>Email:</strong> ${safeEmail}</p>
+          <p><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
           <p><strong>Phone:</strong> ${safePhone}</p>
           <hr/>
-          <h3>Responses</h3>
+          <h3>Her Answers</h3>
           ${responsesHtml}
-          <hr/>
-          <p><em>📋 Use these insights to prepare for the clarity call.</em></p>
         `,
       });
 
-      // User thank-you email
       emails.push({
         from: fromEmail,
         to: [email.trim()],
         subject: `Thank you for completing the Inner Bloom Compatibility Check, ${safeName} 🤍`,
         html: `
           <p>Hi ${safeName},</p>
-          <p>Thank you so much for taking the time to complete the Inner Bloom Compatibility Check. It takes courage to reflect honestly on where you are — and we truly honour that. 🤍</p>
-          <p>Your responses are being reviewed with care, and they'll help us understand how to best support you on your journey.</p>
-          <p>If this feels aligned, we'd love to connect with you on a gentle clarity call. You can book a convenient time here:<br/>
-          <a href="https://calendly.com/sashaktii/30min">Book Your Clarity Call</a></p>
-          <p>Remember — you don't have to do this alone.</p>
+          <p>Thank you so much for taking the time to complete the Inner Bloom Compatibility Check. It takes courage to reflect honestly on where you are, and we truly honour that. 🤍</p>
+          <p>Your responses have gone directly and only to Archana. She will read them with care before your call so you never have to start from the beginning.</p>
+          <p>If this feels aligned, you can book your gentle Emotional Mapping Call here:<br/>
+          <a href="https://calendly.com/sashaktii/30min">Book My Emotional Mapping Call →</a></p>
+          <p>Remember, you don't have to do this alone.</p>
           <p>With love,<br/>Team SaShaktii</p>
         `,
       });

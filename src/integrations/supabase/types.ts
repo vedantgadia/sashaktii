@@ -105,51 +105,75 @@ export type Database = {
       }
       compatibility_check_submissions: {
         Row: {
+          age_range: string | null
           buying_readiness: number
           coping_style: string
+          coping_style_other: string | null
           created_at: string
           desired_outcome: string
+          desired_outcome_other: string | null
           email: string
           emotional_load: number
           full_name: string
           healing_readiness: string
           id: string
+          journey_duration: string | null
           journey_stage: string
+          location: string | null
+          medical_context: string[] | null
           open_text: string | null
           phone: string
           primary_pain: string
+          primary_pain_other: string | null
+          referral_source: string | null
           support_level: string
         }
         Insert: {
+          age_range?: string | null
           buying_readiness?: number
           coping_style: string
+          coping_style_other?: string | null
           created_at?: string
           desired_outcome: string
+          desired_outcome_other?: string | null
           email: string
           emotional_load?: number
           full_name: string
           healing_readiness: string
           id?: string
+          journey_duration?: string | null
           journey_stage: string
+          location?: string | null
+          medical_context?: string[] | null
           open_text?: string | null
           phone: string
           primary_pain: string
+          primary_pain_other?: string | null
+          referral_source?: string | null
           support_level: string
         }
         Update: {
+          age_range?: string | null
           buying_readiness?: number
           coping_style?: string
+          coping_style_other?: string | null
           created_at?: string
           desired_outcome?: string
+          desired_outcome_other?: string | null
           email?: string
           emotional_load?: number
           full_name?: string
           healing_readiness?: string
           id?: string
+          journey_duration?: string | null
           journey_stage?: string
+          location?: string | null
+          medical_context?: string[] | null
           open_text?: string | null
           phone?: string
           primary_pain?: string
+          primary_pain_other?: string | null
+          referral_source?: string | null
           support_level?: string
         }
         Relationships: []

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Heart } from "lucide-react";
+import { ArrowLeft, ArrowRight, Heart, Lock, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import Navbar from "@/components/layout/Navbar";
@@ -15,105 +15,179 @@ import { fadeInUp, stagger } from "@/lib/animations";
 
 const JOURNEY_OPTIONS = [
   "Trying naturally",
-  "Undergoing fertility treatment",
-  "Taking a break after failed cycles",
-  "Healing after loss",
-  "Emotionally exhausted and confused",
+  "Undergoing IUI / IVF or other treatment",
+  "Taking a break after one or more failed cycles",
+  "Healing after a loss (miscarriage / failed transfer)",
+  "Emotionally exhausted and not sure what's next",
+];
+
+const DURATION_OPTIONS = [
+  "Less than 6 months",
+  "6 months – 1 year",
+  "1–2 years",
+  "2–4 years",
+  "More than 4 years",
+  "I'm preparing before we begin",
+];
+
+const AGE_OPTIONS = [
+  "Under 28",
+  "28–32",
+  "33–36",
+  "37–40",
+  "Above 40",
+];
+
+const MEDICAL_OPTIONS = [
+  "We have a diagnosis (e.g. PCOS, endometriosis, low AMH, MFI, unexplained)",
+  "We've had tests but no clear answers yet",
+  "We haven't seen a specialist yet",
+  "We've been through one or more failed cycles",
+  "We've experienced a loss (miscarriage / failed transfer)",
+  "I'd rather not share this right now",
 ];
 
 const PAIN_OPTIONS = [
-  "Constant anxiety",
-  "Self-blame",
-  "Relationship strain",
-  "Fear of hoping",
-  "Feeling broken",
-  "Society pressure",
+  "Constant anxiety and overthinking",
+  "Self-blame (\"Is it my fault?\")",
+  "Strain in the relationship with my partner",
+  "Fear of hoping again after disappointment",
+  "Feeling broken or unlike myself",
+  "Pressure from family or society",
+  "Other",
 ];
 
 const SUPPORT_OPTIONS = [
-  "Very supported",
-  "Somewhat supported",
-  "Not supported",
-  "I feel alone",
+  "Very supported. I have people who truly get it",
+  "Somewhat supported. People try but don't fully understand",
+  "Mostly alone. I don't share much",
+  "Completely alone in this",
 ];
 
 const COPING_OPTIONS = [
-  "I try to stay strong but feel tired inside",
-  "I cry often but don't share much",
-  "I distract myself to avoid feeling",
-  "I feel numb lately",
+  "I try to stay strong but feel exhausted inside",
+  "I cry often but keep it to myself",
+  "I keep myself busy to avoid feeling",
+  "I feel numb and disconnected lately",
+  "Other",
 ];
 
-const READINESS_OPTIONS = ["Yes", "Maybe", "Not sure"];
+const READINESS_OPTIONS = [
+  "Yes, I'm open and curious",
+  "Maybe. I want to know more first",
+  "I'm not sure yet",
+];
 
 const OUTCOME_OPTIONS = [
-  "Inner calm",
-  "Better relationship",
-  "Self-love",
-  "Clarity",
-  "Hope without pressure",
+  "Inner calm and less anxiety",
+  "A stronger, more connected relationship with my partner",
+  "To stop blaming myself",
+  "Clarity on who I am beyond this journey",
+  "The ability to hope again, without the fear of falling apart",
+  "Other",
 ];
 
-const TOTAL_STEPS = 10; // 0=contact, 1-9=questions
+const REFERRAL_OPTIONS = [
+  "Instagram",
+  "YouTube",
+  "Google / Search",
+  "A friend or family member recommended me",
+  "My doctor / clinic",
+  "LinkedIn",
+  "A webinar or online event",
+  "Other",
+];
+
+// Steps: 0=contact, 1-13=Q1-Q13 => 14 total
+const TOTAL_STEPS = 14;
+const LAST_STEP = 13;
 
 const CompatibilityCheck = () => {
   const [step, setStep] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
-  // Contact info
+  // Contact
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
 
-  // Form data
+  // Q1-Q13
   const [journeyStage, setJourneyStage] = useState("");
+  const [journeyDuration, setJourneyDuration] = useState("");
+  const [ageRange, setAgeRange] = useState("");
+  const [medicalContext, setMedicalContext] = useState<string[]>([]);
   const [emotionalLoad, setEmotionalLoad] = useState([5]);
   const [primaryPain, setPrimaryPain] = useState("");
+  const [primaryPainOther, setPrimaryPainOther] = useState("");
   const [supportLevel, setSupportLevel] = useState("");
   const [copingStyle, setCopingStyle] = useState("");
+  const [copingStyleOther, setCopingStyleOther] = useState("");
   const [healingReadiness, setHealingReadiness] = useState("");
   const [desiredOutcome, setDesiredOutcome] = useState("");
-  const [buyingReadiness, setBuyingReadiness] = useState([5]);
+  const [desiredOutcomeOther, setDesiredOutcomeOther] = useState("");
+  const [location, setLocation] = useState("");
+  const [referralSource, setReferralSource] = useState("");
   const [openText, setOpenText] = useState("");
+
+  const toggleMedical = (option: string) => {
+    setMedicalContext((prev) => {
+      if (prev.includes(option)) return prev.filter((o) => o !== option);
+      if (prev.length >= 2) return prev;
+      return [...prev, option];
+    });
+  };
 
   const canProceed = () => {
     switch (step) {
       case 0: return name.trim() && email.trim() && phone.trim();
       case 1: return !!journeyStage;
-      case 2: return true; // slider always has value
-      case 3: return !!primaryPain;
-      case 4: return !!supportLevel;
-      case 5: return !!copingStyle;
-      case 6: return !!healingReadiness;
-      case 7: return !!desiredOutcome;
-      case 8: return true; // slider always has value
-      case 9: return true; // optional
+      case 2: return !!journeyDuration;
+      case 3: return !!ageRange;
+      case 4: return medicalContext.length >= 1;
+      case 5: return true; // slider
+      case 6: return !!primaryPain && (primaryPain !== "Other" || primaryPainOther.trim().length > 0);
+      case 7: return !!supportLevel;
+      case 8: return !!copingStyle && (copingStyle !== "Other" || copingStyleOther.trim().length > 0);
+      case 9: return !!healingReadiness;
+      case 10: return !!desiredOutcome && (desiredOutcome !== "Other" || desiredOutcomeOther.trim().length > 0);
+      case 11: return true; // optional
+      case 12: return !!referralSource;
+      case 13: return true; // optional
       default: return false;
     }
   };
 
   const handleSubmit = async () => {
     setSubmitting(true);
-
     const fullPhone = `${countryCode} ${phone.trim()}`;
 
-
-    const { error } = await supabase.from("compatibility_check_submissions" as any).insert({
+    const payload = {
       full_name: name.trim(),
       email: email.trim(),
       phone: fullPhone,
       journey_stage: journeyStage,
+      journey_duration: journeyDuration,
+      age_range: ageRange,
+      medical_context: medicalContext,
       emotional_load: emotionalLoad[0],
       primary_pain: primaryPain,
+      primary_pain_other: primaryPainOther.trim() || null,
       support_level: supportLevel,
       coping_style: copingStyle,
+      coping_style_other: copingStyleOther.trim() || null,
       healing_readiness: healingReadiness,
       desired_outcome: desiredOutcome,
-      buying_readiness: buyingReadiness[0],
+      desired_outcome_other: desiredOutcomeOther.trim() || null,
+      location: location.trim() || null,
+      referral_source: referralSource,
       open_text: openText,
-    });
+    };
+
+    const { error } = await supabase
+      .from("compatibility_check_submissions" as any)
+      .insert(payload as any);
 
     if (error) {
       setSubmitting(false);
@@ -129,13 +203,20 @@ const CompatibilityCheck = () => {
           email: email.trim(),
           phone: fullPhone,
           journey_stage: journeyStage,
+          journey_duration: journeyDuration,
+          age_range: ageRange,
+          medical_context: medicalContext,
           emotional_load: emotionalLoad[0],
           primary_pain: primaryPain,
+          primary_pain_other: primaryPainOther.trim(),
           support_level: supportLevel,
           coping_style: copingStyle,
+          coping_style_other: copingStyleOther.trim(),
           healing_readiness: healingReadiness,
           desired_outcome: desiredOutcome,
-          buying_readiness: buyingReadiness[0],
+          desired_outcome_other: desiredOutcomeOther.trim(),
+          location: location.trim(),
+          referral_source: referralSource,
           open_text: openText,
         },
       },
@@ -146,13 +227,9 @@ const CompatibilityCheck = () => {
   };
 
   const next = () => {
-    if (step === 9) {
-      handleSubmit();
-    } else {
-      setStep((s) => Math.min(s + 1, 9));
-    }
+    if (step === LAST_STEP) handleSubmit();
+    else setStep((s) => Math.min(s + 1, LAST_STEP));
   };
-
   const prev = () => setStep((s) => Math.max(s - 1, 0));
 
   const progress = ((step + 1) / TOTAL_STEPS) * 100;
@@ -193,6 +270,29 @@ const CompatibilityCheck = () => {
     </div>
   );
 
+  const OtherInput = ({
+    show,
+    value,
+    onChange,
+  }: {
+    show: boolean;
+    value: string;
+    onChange: (v: string) => void;
+  }) => {
+    if (!show) return null;
+    return (
+      <input
+        type="text"
+        autoFocus
+        placeholder="Please share, in your own words"
+        maxLength={300}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="mt-3 w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+      />
+    );
+  };
+
   if (submitted) {
     return (
       <div className="min-h-screen bg-background">
@@ -205,17 +305,20 @@ const CompatibilityCheck = () => {
           >
             <Heart className="w-12 h-12 text-secondary mx-auto mb-6" />
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
-              Thank you 🤍
+              Thank you for trusting this space. ♡
             </h2>
-            <p className="text-muted-foreground text-lg mb-8">
-              Your answers help me understand how to support you better.
+            <p className="text-muted-foreground text-base mb-4">
+              Your answers have come directly to Archana. No one else will read them.
             </p>
-            <p className="text-muted-foreground mb-8">
-              If this feels aligned, you can book a gentle clarity call below.
+            <p className="text-muted-foreground text-base mb-8">
+              She will take a few moments to go through what you've shared before your call, so you never have to repeat yourself from the beginning.
+            </p>
+            <p className="text-foreground/80 italic mb-6">
+              If this feels like the right next step, you can book your gentle Emotional Mapping Call below, at no cost, no pressure.
             </p>
             <div className="bg-card rounded-2xl border border-border/50 p-6">
               <CalendlyEmbed
-                title="Book Your Clarity Call"
+                title="Book My Emotional Mapping Call →"
                 subtitle="Pick a time that works best for you."
               />
             </div>
@@ -237,16 +340,30 @@ const CompatibilityCheck = () => {
 
         <div className="container mx-auto max-w-2xl">
           {/* Header */}
-          <motion.div initial="hidden" animate="visible" variants={stagger} className="text-center mb-10">
+          <motion.div initial="hidden" animate="visible" variants={stagger} className="text-center mb-8">
             <motion.p variants={fadeInUp} className="text-sm font-medium text-primary tracking-widest uppercase mb-3">
               SaShaktii Inner Bloom
             </motion.p>
-            <motion.h1 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground leading-tight mb-4">
+            <motion.h1 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground leading-tight mb-3">
               Compatibility Check
             </motion.h1>
-            <motion.p variants={fadeInUp} className="text-muted-foreground max-w-xl mx-auto text-sm">
-              This gentle check helps me understand where you are emotionally and whether my approach is right for you. Please answer honestly. Everything is confidential.
+            <motion.p variants={fadeInUp} className="text-muted-foreground max-w-xl mx-auto text-sm italic">
+              This isn't a test. There are no right answers. Just you, being honest with yourself.
             </motion.p>
+          </motion.div>
+
+          {/* Confidentiality notice */}
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 rounded-2xl border-2 border-secondary/40 bg-secondary/5 p-5"
+          >
+            <div className="flex items-start gap-3">
+              <Lock className="w-5 h-5 text-secondary flex-shrink-0 mt-0.5" />
+              <p className="text-sm text-foreground/85 leading-relaxed">
+                Everything you share here goes directly and only to Archana. No team member, no assistant, no third party will ever see your responses. This is a completely private, safe space, share as honestly as you feel comfortable.
+              </p>
+            </div>
           </motion.div>
 
           {/* Progress bar */}
@@ -341,6 +458,72 @@ const CompatibilityCheck = () => {
                 {step === 2 && (
                   <div>
                     <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
+                      How long have you been on this journey?
+                    </h2>
+                    <p className="text-sm text-muted-foreground mb-5">Choose one</p>
+                    <RadioGroup options={DURATION_OPTIONS} value={journeyDuration} onChange={setJourneyDuration} />
+                  </div>
+                )}
+
+                {step === 3 && (
+                  <div>
+                    <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
+                      How old are you?
+                    </h2>
+                    <p className="text-sm text-muted-foreground mb-5">Choose one</p>
+                    <RadioGroup options={AGE_OPTIONS} value={ageRange} onChange={setAgeRange} />
+                  </div>
+                )}
+
+                {step === 4 && (
+                  <div>
+                    <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
+                      What has your medical journey looked like so far?
+                    </h2>
+                    <p className="text-sm text-muted-foreground mb-5">
+                      Choose up to 2. You don't have to name a diagnosis. Archana can explore this gently on the call.
+                    </p>
+                    <div className="space-y-3">
+                      {MEDICAL_OPTIONS.map((option) => {
+                        const selected = medicalContext.includes(option);
+                        const disabled = !selected && medicalContext.length >= 2;
+                        return (
+                          <button
+                            key={option}
+                            type="button"
+                            onClick={() => toggleMedical(option)}
+                            disabled={disabled}
+                            className={`w-full text-left px-5 py-4 rounded-xl border transition-all text-sm ${
+                              selected
+                                ? "border-primary bg-primary/10 text-foreground ring-2 ring-primary/20"
+                                : disabled
+                                ? "border-border bg-muted/30 text-muted-foreground/60 cursor-not-allowed"
+                                : "border-border bg-card text-foreground/80 hover:border-primary/40 hover:bg-primary/5"
+                            }`}
+                          >
+                            <span className="flex items-center gap-3">
+                              <span
+                                className={`w-4 h-4 rounded-md border-2 flex-shrink-0 flex items-center justify-center ${
+                                  selected ? "border-primary bg-primary" : "border-muted-foreground/40"
+                                }`}
+                              >
+                                {selected && <Check className="w-3 h-3 text-primary-foreground" />}
+                              </span>
+                              {option}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="text-xs text-muted-foreground mt-3">
+                      {medicalContext.length}/2 selected
+                    </p>
+                  </div>
+                )}
+
+                {step === 5 && (
+                  <div>
+                    <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
                       On a scale of 1–10, how emotionally heavy does life feel right now?
                     </h2>
                     <p className="text-sm text-muted-foreground mb-8">Slide to select</p>
@@ -354,98 +537,104 @@ const CompatibilityCheck = () => {
                         className="mb-4"
                       />
                       <div className="flex justify-between text-xs text-muted-foreground">
-                        <span>1 — Light</span>
+                        <span>1. Manageable</span>
                         <span className="text-2xl font-heading font-bold text-primary">{emotionalLoad[0]}</span>
-                        <span>10 — Very heavy</span>
+                        <span>10. Completely overwhelmed</span>
                       </div>
                     </div>
-                  </div>
-                )}
-
-                {step === 3 && (
-                  <div>
-                    <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
-                      What feels hardest at this moment?
-                    </h2>
-                    <p className="text-sm text-muted-foreground mb-5">Choose one</p>
-                    <RadioGroup options={PAIN_OPTIONS} value={primaryPain} onChange={setPrimaryPain} />
-                  </div>
-                )}
-
-                {step === 4 && (
-                  <div>
-                    <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
-                      How supported do you feel emotionally?
-                    </h2>
-                    <p className="text-sm text-muted-foreground mb-5">Choose one</p>
-                    <RadioGroup options={SUPPORT_OPTIONS} value={supportLevel} onChange={setSupportLevel} />
-                  </div>
-                )}
-
-                {step === 5 && (
-                  <div>
-                    <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
-                      Which statement feels closest to you?
-                    </h2>
-                    <p className="text-sm text-muted-foreground mb-5">Choose one</p>
-                    <RadioGroup options={COPING_OPTIONS} value={copingStyle} onChange={setCopingStyle} />
                   </div>
                 )}
 
                 {step === 6 && (
                   <div>
                     <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
-                      Are you open to emotional healing tools (breathing, EFT, reflection)?
+                      What feels hardest at this moment?
                     </h2>
                     <p className="text-sm text-muted-foreground mb-5">Choose one</p>
-                    <RadioGroup options={READINESS_OPTIONS} value={healingReadiness} onChange={setHealingReadiness} />
+                    <RadioGroup options={PAIN_OPTIONS} value={primaryPain} onChange={setPrimaryPain} />
+                    <OtherInput show={primaryPain === "Other"} value={primaryPainOther} onChange={setPrimaryPainOther} />
                   </div>
                 )}
 
                 {step === 7 && (
                   <div>
                     <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
-                      If this journey felt emotionally lighter, what would you want most?
+                      How emotionally supported do you feel right now?
                     </h2>
                     <p className="text-sm text-muted-foreground mb-5">Choose one</p>
-                    <RadioGroup options={OUTCOME_OPTIONS} value={desiredOutcome} onChange={setDesiredOutcome} />
+                    <RadioGroup options={SUPPORT_OPTIONS} value={supportLevel} onChange={setSupportLevel} />
                   </div>
                 )}
 
                 {step === 8 && (
                   <div>
                     <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
-                      On a scale of 1–10, how ready are you to stop doing this alone?
+                      Which statement feels closest to how you're coping?
                     </h2>
-                    <p className="text-sm text-muted-foreground mb-8">Slide to select</p>
-                    <div className="px-2">
-                      <Slider
-                        value={buyingReadiness}
-                        onValueChange={setBuyingReadiness}
-                        min={1}
-                        max={10}
-                        step={1}
-                        className="mb-4"
-                      />
-                      <div className="flex justify-between text-xs text-muted-foreground">
-                        <span>1 — Not ready</span>
-                        <span className="text-2xl font-heading font-bold text-primary">{buyingReadiness[0]}</span>
-                        <span>10 — Very ready</span>
-                      </div>
-                    </div>
+                    <p className="text-sm text-muted-foreground mb-5">Choose one</p>
+                    <RadioGroup options={COPING_OPTIONS} value={copingStyle} onChange={setCopingStyle} />
+                    <OtherInput show={copingStyle === "Other"} value={copingStyleOther} onChange={setCopingStyleOther} />
                   </div>
                 )}
 
                 {step === 9 && (
                   <div>
                     <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
-                      What would you love support with right now?
+                      Are you open to emotional healing tools, like breathing, EFT, or gentle reflection practices?
                     </h2>
-                    <p className="text-sm text-muted-foreground mb-5">Optional — share anything on your heart</p>
+                    <p className="text-sm text-muted-foreground mb-5">Choose one</p>
+                    <RadioGroup options={READINESS_OPTIONS} value={healingReadiness} onChange={setHealingReadiness} />
+                  </div>
+                )}
+
+                {step === 10 && (
+                  <div>
+                    <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
+                      If this journey felt emotionally lighter, what would you want most?
+                    </h2>
+                    <p className="text-sm text-muted-foreground mb-5">Choose one</p>
+                    <RadioGroup options={OUTCOME_OPTIONS} value={desiredOutcome} onChange={setDesiredOutcome} />
+                    <OtherInput show={desiredOutcome === "Other"} value={desiredOutcomeOther} onChange={setDesiredOutcomeOther} />
+                  </div>
+                )}
+
+                {step === 11 && (
+                  <div>
+                    <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
+                      Where are you based?
+                    </h2>
+                    <p className="text-sm text-muted-foreground mb-5">Optional. Helps Archana know if in-person sessions are possible.</p>
+                    <input
+                      type="text"
+                      placeholder="City, Country"
+                      maxLength={120}
+                      value={location}
+                      onChange={(e) => setLocation(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30"
+                    />
+                  </div>
+                )}
+
+                {step === 12 && (
+                  <div>
+                    <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
+                      How did you find SaShaktii?
+                    </h2>
+                    <p className="text-sm text-muted-foreground mb-5">Choose one</p>
+                    <RadioGroup options={REFERRAL_OPTIONS} value={referralSource} onChange={setReferralSource} />
+                  </div>
+                )}
+
+                {step === 13 && (
+                  <div>
+                    <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
+                      In your own words, what would you love to feel different about, starting now?
+                    </h2>
+                    <p className="text-sm text-muted-foreground mb-5">Optional</p>
                     <textarea
-                      rows={5}
+                      rows={6}
                       maxLength={2000}
-                      placeholder="Take your time… there's no wrong answer."
+                      placeholder="There are no right words. Whatever comes to mind, write it."
                       value={openText}
                       onChange={(e) => setOpenText(e.target.value)}
                       className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none"
@@ -474,10 +663,10 @@ const CompatibilityCheck = () => {
                 disabled={!canProceed() || submitting}
                 className="gap-2 bg-primary hover:bg-primary/90"
               >
-                {step === 9
+                {step === LAST_STEP
                   ? submitting
-                    ? "Submitting..."
-                    : "Submit"
+                    ? "Sending..."
+                    : "Send My Answers to Archana →"
                   : (
                     <>
                       Next <ArrowRight className="w-4 h-4" />
