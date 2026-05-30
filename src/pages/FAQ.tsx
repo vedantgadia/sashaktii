@@ -7,18 +7,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { fadeInUp, stagger } from "@/lib/animations";
-import { supabase } from "@/integrations/supabase/client";
-import { useQuery } from "@tanstack/react-query";
+import { useFaqs } from "@/hooks/useFaqs";
 
 const FAQ = () => {
-  const { data: faqs = [] } = useQuery({
-    queryKey: ["faqs"],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("faqs").select("*").eq("is_published", true).order("sort_order");
-      if (error) throw error;
-      return data;
-    },
-  });
+  const { data: faqs = [] } = useFaqs();
 
   return (
     <div className="min-h-screen bg-background">

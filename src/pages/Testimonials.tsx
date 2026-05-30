@@ -4,18 +4,10 @@ import LotusWatermark from "@/components/LotusWatermark";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { fadeInUp, stagger } from "@/lib/animations";
-import { supabase } from "@/integrations/supabase/client";
-import { useQuery } from "@tanstack/react-query";
+import { useTestimonials } from "@/hooks/useTestimonials";
 
 const Testimonials = () => {
-  const { data: testimonials = [] } = useQuery({
-    queryKey: ["testimonials"],
-    queryFn: async () => {
-      const { data, error } = await supabase.from("testimonials").select("*").eq("is_published", true).order("sort_order");
-      if (error) throw error;
-      return data;
-    },
-  });
+  const { data: testimonials = [] } = useTestimonials();
 
   return (
     <div className="min-h-screen bg-background">
