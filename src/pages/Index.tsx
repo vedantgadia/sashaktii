@@ -195,6 +195,77 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ===== THE QUESTION NOBODY IS ASKING YOU ===== */}
+      <section className="relative py-20 md:py-28 bg-muted overflow-hidden px-4">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none">
+          <LotusWatermark className="w-[700px] h-[700px]" />
+        </div>
+        <div className="max-w-4xl mx-auto relative z-10 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
+            <motion.p variants={fadeInUp} className="text-xs font-semibold text-secondary tracking-[0.3em] uppercase mb-6">
+              The Real Question
+            </motion.p>
+            <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl lg:text-6xl font-heading text-foreground leading-[1.15] mb-10">
+              Everyone is asking <span className="italic text-primary">when</span>.
+              <br />
+              Nobody is asking <span className="italic text-secondary">how</span>.
+            </motion.h2>
+            <motion.div variants={fadeInUp} className="space-y-5 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+              <p>
+                The day you get a positive test does not erase the trauma of every negative one. Women who conceive in chronic stress carry that nervous-system dysregulation into pregnancy. Into labour. Into how they hold their baby.
+              </p>
+              <p>
+                The healing is not something you do after. It is something you do <span className="italic text-foreground font-medium">now</span>.
+              </p>
+              <p className="text-foreground font-medium">
+                Time is the only thing you cannot get back. You will spend the next 6 months waiting. What you <span className="italic text-secondary">can</span> choose is who you become while you wait.
+              </p>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ===== EITHER WAY YOU WIN ===== */}
+      <section className="py-16 md:py-20 bg-background px-4">
+        <div className="max-w-6xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+            <motion.p variants={fadeInUp} className="text-xs font-semibold text-primary tracking-[0.3em] uppercase text-center mb-4">
+              The Promise
+            </motion.p>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading text-foreground text-center mb-12">
+              Either Way, <span className="italic text-secondary">You Win Today.</span>
+            </motion.h2>
+            <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+              <motion.div variants={fadeInUp} className="rounded-[2rem] p-8 md:p-10 bg-gradient-to-br from-secondary/10 to-secondary/5 border border-secondary/20 shadow-sm">
+                <p className="text-xs font-semibold text-secondary tracking-[0.25em] uppercase mb-5">
+                  If You Conceive Today
+                </p>
+                <p className="text-xl md:text-2xl font-heading text-foreground leading-snug mb-4">
+                  You enter pregnancy <span className="italic">healed, regulated, ready.</span> Not traumatised.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  Your relationship stays intact. You stay intact. You meet your child as the woman you fought to become, not the woman the waiting made you.
+                </p>
+              </motion.div>
+              <motion.div variants={fadeInUp} className="rounded-[2rem] p-8 md:p-10 bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 shadow-sm">
+                <p className="text-xs font-semibold text-primary tracking-[0.25em] uppercase mb-5">
+                  If It Takes More Time
+                </p>
+                <p className="text-xl md:text-2xl font-heading text-foreground leading-snug mb-4">
+                  You live those months <span className="italic">fully</span>. Not in survival mode. Not in a waiting room.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  Alive. Connected to your partner. Connected to yourself. With tools you will carry for the rest of your life, no matter what comes next.
+                </p>
+              </motion.div>
+            </div>
+            <motion.p variants={fadeInUp} className="text-center mt-10 text-lg md:text-xl font-heading italic text-foreground tracking-wide">
+              Either way, you win today.
+            </motion.p>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ===== QUOTES — Floating Bubbles ===== */}
       <section className="py-12 bg-card relative overflow-hidden">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
