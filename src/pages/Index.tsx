@@ -11,7 +11,8 @@ import {
   Brain,
   Quote,
   BriefcaseMedical,
-  Cloud } from
+  Cloud,
+  X } from
 "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
