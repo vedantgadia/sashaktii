@@ -435,6 +435,47 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ===== WHAT THIS IS NOT ===== */}
+      <section className="py-16 md:py-20 bg-card px-4">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={stagger}
+            className="rounded-[2rem] bg-background border-2 border-border/60 shadow-lg p-8 md:p-12">
+            <motion.p variants={fadeInUp} className="text-xs font-semibold text-secondary tracking-[0.3em] uppercase mb-4 text-center">
+              Before You Read Further
+            </motion.p>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading text-foreground text-center mb-10">
+              Let me be clear about what this is <span className="italic text-secondary">not</span>.
+            </motion.h2>
+            <motion.ul variants={fadeInUp} className="space-y-4 mb-10 max-w-2xl mx-auto">
+              {[
+                "This is NOT medical advice.",
+                "This is NOT a fertility treatment.",
+                "This is NOT a list of foods, yoga poses, or supplements.",
+                "This is NOT another person telling you to \"just relax.\"",
+                "This is NOT a promise that you will get pregnant."
+              ].map((line, i) => (
+                <li key={i} className="flex items-start gap-3 text-base md:text-lg text-foreground/85 leading-relaxed">
+                  <X className="w-5 h-5 text-secondary shrink-0 mt-1" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </motion.ul>
+            <motion.div variants={fadeInUp} className="pt-8 border-t border-border/60 space-y-4 text-base md:text-lg leading-relaxed text-muted-foreground">
+              <p>
+                <span className="font-heading text-xl text-foreground">What this <span className="italic text-primary">is</span>:</span> A structured, evidence-based emotional transformation journey for women and couples navigating fertility. Using nervous-system regulation, EFT, Ho'oponopono, and relationship healing.
+              </p>
+              <p>
+                Stay with your doctor. What I offer works <span className="text-foreground font-medium">alongside</span> your medical treatment. Because no doctor can heal what the waiting has done to your nervous system, your sense of self, or your relationship.
+              </p>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ===== FOUNDER ===== */}
       <section className="py-16 bg-gradient-to-b from-background to-muted relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
