@@ -16,7 +16,7 @@ export default function RealQuestion() {
           </motion.p>
           <motion.h2 variants={fadeInUp} className="text-4xl md:text-6xl lg:text-7xl font-heading text-foreground leading-[1.1] tracking-tight mb-12 text-balance">
             Everyone is asking{" "}
-            <span className="italic text-muted-foreground/70 line-through decoration-[3px] decoration-muted-foreground/50">
+            <span className="italic text-foreground/35 font-light">
               when
             </span>
             .
