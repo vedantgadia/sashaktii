@@ -32,8 +32,8 @@ export default function WhatToExpect() {
           <motion.p variants={fadeInUp} className="text-xs font-semibold text-primary tracking-[0.3em] uppercase mb-4">
             What to Expect
           </motion.p>
-          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground mb-4 leading-tight">
-            Your First Three <span className="italic text-secondary">Steps.</span>
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground mb-4 leading-tight tracking-tight text-balance">
+            Your First Three <span className="italic text-secondary whitespace-nowrap">Steps.</span>
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
             No mystery, no pressure. Here's exactly how working together begins.

@@ -20,10 +20,10 @@ export default function PrimaryCTA() {
           <motion.p variants={fadeInUp} className="text-base md:text-lg italic mb-8 opacity-90">
             You don't have to be strong here.
           </motion.p>
-          <motion.h2 variants={fadeInUp} className="text-4xl md:text-6xl lg:text-7xl font-heading mb-10 leading-[1.05]">
+          <motion.h2 variants={fadeInUp} className="text-4xl md:text-6xl lg:text-7xl font-heading mb-10 leading-[1.05] tracking-tight text-balance">
             Heal the Woman First.
             <br />
-            <span className="italic opacity-90">The Womb Follows.</span>
+            <span className="italic opacity-95">The Womb Follows.</span>
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-base md:text-lg max-w-xl mx-auto mb-10 leading-relaxed opacity-90">
             Take the first step toward emotional safety.

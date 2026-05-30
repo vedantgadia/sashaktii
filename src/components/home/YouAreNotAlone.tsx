@@ -26,8 +26,9 @@ export default function YouAreNotAlone() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-3xl md:text-5xl font-heading text-foreground mb-12 leading-tight">
-          If any of these feel familiar,<br className="hidden md:inline" /> you're in the right place.
+          className="text-3xl md:text-5xl font-heading text-foreground mb-12 leading-tight tracking-tight text-balance">
+          If any of these feel familiar, you're in the{" "}
+          <span className="italic text-secondary whitespace-nowrap">right place.</span>
         </motion.h2>
 
         <motion.div

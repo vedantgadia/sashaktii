@@ -34,8 +34,9 @@ export default function Founder() {
             variants={fadeInUp}
             className="w-full md:w-1/2 md:bg-card/60 md:backdrop-blur-md p-0 md:p-10 lg:p-12 md:rounded-[2.5rem] md:shadow-xl md:border md:border-card">
             <span className="text-secondary font-semibold tracking-wider uppercase text-sm">Meet Archana</span>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mt-2 mb-6 leading-tight">
-              She's been where <span className="italic text-secondary">you are.</span>
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mt-2 mb-6 leading-tight tracking-tight text-balance">
+              She's been where{" "}
+              <span className="italic text-secondary whitespace-nowrap">you are.</span>
             </h2>
 
             <blockquote className="border-l-4 border-secondary pl-5 py-2 mb-6">

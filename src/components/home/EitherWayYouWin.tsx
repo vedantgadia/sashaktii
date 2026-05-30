@@ -24,8 +24,8 @@ export default function EitherWayYouWin() {
           <motion.p variants={fadeInUp} className="text-xs font-semibold text-primary tracking-[0.3em] uppercase text-center mb-4">
             The Promise
           </motion.p>
-          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground text-center mb-14 leading-tight">
-            Two Paths. <span className="italic text-secondary">One Outcome.</span>
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground text-center mb-14 leading-tight tracking-tight text-balance">
+            Two Paths. <span className="italic text-secondary whitespace-nowrap">One Outcome.</span>
           </motion.h2>
           <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
             <motion.div variants={fadeInUp} className="rounded-[2rem] p-8 md:p-10 bg-gradient-to-br from-secondary/10 to-secondary/5 border border-secondary/20 shadow-sm">

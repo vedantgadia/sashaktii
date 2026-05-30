@@ -14,10 +14,18 @@ export default function RealQuestion() {
           <motion.p variants={fadeInUp} className="text-xs font-semibold text-secondary tracking-[0.3em] uppercase mb-6">
             The Real Question
           </motion.p>
-          <motion.h2 variants={fadeInUp} className="text-4xl md:text-6xl lg:text-7xl font-heading text-foreground leading-[1.1] mb-12">
-            Everyone is asking <span className="italic text-primary">when</span>.
+          <motion.h2 variants={fadeInUp} className="text-4xl md:text-6xl lg:text-7xl font-heading text-foreground leading-[1.1] tracking-tight mb-12 text-balance">
+            Everyone is asking{" "}
+            <span className="italic text-muted-foreground/70 line-through decoration-[3px] decoration-muted-foreground/50">
+              when
+            </span>
+            .
             <br />
-            Nobody is asking <span className="italic text-secondary">how</span>.
+            Nobody is asking{" "}
+            <span className="italic text-secondary font-medium underline decoration-secondary/50 decoration-[6px] underline-offset-[8px]">
+              how
+            </span>
+            .
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-10">
             The day you get a positive test does not erase the trauma of every negative one. The healing is not something you do after. It is something you do <span className="italic text-foreground font-medium">now</span>.

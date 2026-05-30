@@ -20,8 +20,9 @@ export default function FAQSection() {
           <motion.p variants={fadeInUp} className="text-xs font-semibold text-secondary tracking-[0.3em] uppercase mb-4">
             ✦ We've Got Answers
           </motion.p>
-          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground mb-4 leading-tight">
-            Questions We Hear <span className="italic text-secondary">All the Time.</span>
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground mb-4 leading-tight tracking-tight text-balance">
+            Questions We Hear{" "}
+            <span className="italic text-secondary whitespace-nowrap">All the Time.</span>
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-muted-foreground max-w-xl mx-auto text-lg">
             We know this is a big decision. Here's what most women ask before booking.

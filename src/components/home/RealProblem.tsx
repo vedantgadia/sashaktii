@@ -26,8 +26,9 @@ export default function RealProblem() {
       <div className="container mx-auto max-w-5xl">
         <div className="text-center mb-12">
           <p className="text-xs font-semibold text-primary tracking-[0.3em] uppercase mb-4">Beneath the Surface</p>
-          <h2 className="text-3xl md:text-5xl font-heading text-foreground mb-5 leading-tight">
-            Fertility is not just medical. <span className="text-secondary italic">It is emotional.</span>
+          <h2 className="text-3xl md:text-5xl font-heading text-foreground mb-5 leading-tight tracking-tight text-balance">
+            Fertility is not just medical.{" "}
+            <span className="text-secondary italic whitespace-nowrap">It is emotional.</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
             Here's what's actually happening beneath the surface — the part no doctor will name.

@@ -11,8 +11,8 @@ export default function InnerBloomFramework() {
           <motion.span variants={fadeInUp} className="text-secondary font-semibold tracking-[0.3em] uppercase text-xs">
             Our 4-Step Method
           </motion.span>
-          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground mt-3 mb-4 leading-tight">
-            The Inner Bloom <span className="italic text-secondary">Framework</span>
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground mt-3 mb-4 leading-tight tracking-tight text-balance">
+            The Inner Bloom <span className="italic text-secondary whitespace-nowrap">Framework</span>
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
             A structured yet flexible path to finding your center during the fertility journey.

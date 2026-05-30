@@ -42,14 +42,12 @@ export default function Hero() {
             <div className="max-w-xl">
               <motion.h1
                 variants={fadeInUp}
-                className="text-4xl sm:text-5xl lg:text-6xl font-heading text-foreground leading-[1.1] mb-6">
-                You've been trying so hard
-                <br />
-                to get pregnant.
-                <br />
-                Has anyone asked how
-                <br />
-                you're actually <span className="text-secondary italic">living</span>?
+                className="text-4xl sm:text-5xl lg:text-[3.5rem] font-heading text-foreground leading-[1.15] tracking-tight mb-6 text-balance">
+                You've been trying so hard to get pregnant.
+                <span className="block mt-3 text-foreground/90">
+                  Has anyone asked how you're actually{" "}
+                  <span className="italic text-secondary whitespace-nowrap">living</span>?
+                </span>
               </motion.h1>
               <motion.p variants={fadeInUp} className="text-lg md:text-xl text-muted-foreground mb-8 leading-relaxed max-w-md">
                 You are not broken. You are exhausted. And you deserve more than another "just relax."

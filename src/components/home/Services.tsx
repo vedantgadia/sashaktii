@@ -17,8 +17,8 @@ export default function Services() {
           <motion.p variants={fadeInUp} className="text-xs font-semibold text-primary tracking-[0.3em] uppercase mb-4">
             How We Support You
           </motion.p>
-          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground mb-4 leading-tight">
-            Three Ways to <span className="italic text-secondary">Begin</span>
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground mb-4 leading-tight tracking-tight text-balance">
+            Three Ways to <span className="italic text-secondary whitespace-nowrap">Begin</span>
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
             Because healing the heart creates space for new life to begin.

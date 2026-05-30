@@ -18,8 +18,9 @@ export default function TestimonialsSection() {
           <motion.p variants={fadeInUp} className="text-xs font-semibold text-secondary tracking-[0.3em] uppercase mb-4">
             ✦ Real Stories
           </motion.p>
-          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground mb-4 leading-tight">
-            Words from the women who were <span className="italic text-secondary">where you are.</span>
+          <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground mb-4 leading-tight tracking-tight text-balance">
+            Words from the women who were{" "}
+            <span className="italic text-secondary whitespace-nowrap">where you are.</span>
           </motion.h2>
           <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center gap-3 md:gap-6 text-sm text-muted-foreground mt-6">
             <span className="flex items-center gap-1.5"><Sparkles className="w-4 h-4 text-secondary" /> 200+ women coached</span>

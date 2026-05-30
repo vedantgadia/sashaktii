@@ -51,8 +51,8 @@ export default function WhoThisIsFor() {
             </motion.div>
             <motion.h2
               variants={fadeInUp}
-              className="text-4xl md:text-5xl font-heading text-foreground mb-6 leading-[1.1]">
-              Is This <span className="italic text-secondary">You?</span>
+              className="text-4xl md:text-5xl font-heading text-foreground mb-6 leading-[1.1] tracking-tight text-balance">
+              Is This <span className="italic text-secondary whitespace-nowrap">You?</span>
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg leading-relaxed mb-8">
               Honoring every path to motherhood. A safe, nurturing space tailored to the specific emotional challenges of your unique experience.
