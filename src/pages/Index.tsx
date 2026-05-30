@@ -504,17 +504,17 @@ const Index = () => {
               variants={fadeInUp}
               className="w-full md:w-1/2 bg-card/60 backdrop-blur-md p-10 lg:p-12 rounded-[2.5rem] shadow-xl border border-card">
               
-              <span className="text-secondary font-semibold tracking-wider uppercase text-sm">Founder's Story</span>
+              <span className="text-secondary font-semibold tracking-wider uppercase text-sm">Why Archana</span>
               <h2 className="text-4xl lg:text-5xl font-heading text-foreground mt-2 mb-6">Archana Khemka</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed mb-8">
                 <p>
-                  Archana Khemka founded SaShaktii after her own challenging journey through fertility treatments. She
-                  realized that while medical support was abundant, emotional and psychological support was severely
-                  lacking.
+                  I spent 4 years trying to become a mother. One failed cycle. Another. Then another. I know the silence of the bathroom after a negative test. I know what it costs a marriage. I know what a Marwari woman hears at every family gathering.
                 </p>
                 <p>
-                  Her mission is to provide a safe haven for women to process their emotions, rebuild their self-esteem,
-                  and find joy again, regardless of where their journey takes them.
+                  I am also a mother of twins. A former finance professor. An ICF MCC certified mentor, the highest credential in the coaching profession. I did not build SaShaktii from a textbook. I built it from the floor I once sat on, wondering if I would ever feel like myself again.
+                </p>
+                <p>
+                  What I learned: the day you conceive does not heal the trauma of every cycle that failed. And the way you conceive, in stress, in fear, in survival mode, follows you into pregnancy and into how you mother your child. So we heal <span className="italic text-foreground font-medium">now</span>. Not after.
                 </p>
               </div>
               <Button asChild className="bg-foreground hover:bg-foreground/90 text-background px-8 py-3.5 rounded-full">
