@@ -11,7 +11,8 @@ import {
   Brain,
   Quote,
   BriefcaseMedical,
-  Cloud } from
+  Cloud,
+  X } from
 "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
@@ -166,19 +167,18 @@ const Index = () => {
               <div className="max-w-xl">
                 <motion.h1
                   variants={fadeInUp}
-                  className="text-4xl lg:text-6xl font-heading text-foreground leading-[1.1] mb-6">
+                  className="text-4xl lg:text-5xl font-heading text-foreground leading-[1.15] mb-6">
                   
-                  Reclaim Your Self.
+                  You've been trying so hard
                   <br />
-                  Navigate Fertility
+                  to get pregnant.
                   <br />
-                  with Confidence &
+                  Has anyone asked you how
                   <br />
-                  <span className="text-secondary italic">Grace.</span>
+                  you're actually <span className="text-secondary italic">living</span>?
                 </motion.h1>
-                <motion.p variants={fadeInUp} className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">Evidence-based emotional healing and nervous-system support for women, men, and couples. Find emotional balance, body trust, and deepen connection along the path to parenthood.
-
-
+                <motion.p variants={fadeInUp} className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">
+                  You are not broken. You are exhausted. And you deserve more than just another protocol, another app, another "just relax" from someone who has never walked this road.
                 </motion.p>
                 <motion.div variants={fadeInUp} className="flex flex-wrap gap-4">
                   <Button
@@ -192,6 +192,77 @@ const Index = () => {
               </div>
             </motion.div>
           </div>
+        </div>
+      </section>
+
+      {/* ===== THE QUESTION NOBODY IS ASKING YOU ===== */}
+      <section className="relative py-20 md:py-28 bg-muted overflow-hidden px-4">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.05] pointer-events-none">
+          <LotusWatermark className="w-[700px] h-[700px]" />
+        </div>
+        <div className="max-w-4xl mx-auto relative z-10 text-center">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
+            <motion.p variants={fadeInUp} className="text-xs font-semibold text-secondary tracking-[0.3em] uppercase mb-6">
+              The Real Question
+            </motion.p>
+            <motion.h2 variants={fadeInUp} className="text-4xl md:text-5xl lg:text-6xl font-heading text-foreground leading-[1.15] mb-10">
+              Everyone is asking <span className="italic text-primary">when</span>.
+              <br />
+              Nobody is asking <span className="italic text-secondary">how</span>.
+            </motion.h2>
+            <motion.div variants={fadeInUp} className="space-y-5 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto">
+              <p>
+                The day you get a positive test does not erase the trauma of every negative one. Women who conceive in chronic stress carry that nervous-system dysregulation into pregnancy. Into labour. Into how they hold their baby.
+              </p>
+              <p>
+                The healing is not something you do after. It is something you do <span className="italic text-foreground font-medium">now</span>.
+              </p>
+              <p className="text-foreground font-medium">
+                Time is the only thing you cannot get back. You will spend the next 6 months waiting. What you <span className="italic text-secondary">can</span> choose is who you become while you wait.
+              </p>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ===== EITHER WAY YOU WIN ===== */}
+      <section className="py-16 md:py-20 bg-background px-4">
+        <div className="max-w-6xl mx-auto">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+            <motion.p variants={fadeInUp} className="text-xs font-semibold text-primary tracking-[0.3em] uppercase text-center mb-4">
+              The Promise
+            </motion.p>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading text-foreground text-center mb-12">
+              Either Way, <span className="italic text-secondary">You Win Today.</span>
+            </motion.h2>
+            <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+              <motion.div variants={fadeInUp} className="rounded-[2rem] p-8 md:p-10 bg-gradient-to-br from-secondary/10 to-secondary/5 border border-secondary/20 shadow-sm">
+                <p className="text-xs font-semibold text-secondary tracking-[0.25em] uppercase mb-5">
+                  If You Conceive Today
+                </p>
+                <p className="text-xl md:text-2xl font-heading text-foreground leading-snug mb-4">
+                  You enter pregnancy <span className="italic">healed, regulated, ready.</span> Not traumatised.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  Your relationship stays intact. You stay intact. You meet your child as the woman you fought to become, not the woman the waiting made you.
+                </p>
+              </motion.div>
+              <motion.div variants={fadeInUp} className="rounded-[2rem] p-8 md:p-10 bg-gradient-to-br from-primary/10 to-primary/5 border border-primary/20 shadow-sm">
+                <p className="text-xs font-semibold text-primary tracking-[0.25em] uppercase mb-5">
+                  If It Takes More Time
+                </p>
+                <p className="text-xl md:text-2xl font-heading text-foreground leading-snug mb-4">
+                  You live those months <span className="italic">fully</span>. Not in survival mode. Not in a waiting room.
+                </p>
+                <p className="text-muted-foreground leading-relaxed">
+                  Alive. Connected to your partner. Connected to yourself. With tools you will carry for the rest of your life, no matter what comes next.
+                </p>
+              </motion.div>
+            </div>
+            <motion.p variants={fadeInUp} className="text-center mt-10 text-lg md:text-xl font-heading italic text-foreground tracking-wide">
+              Either way, you win today.
+            </motion.p>
+          </motion.div>
         </div>
       </section>
 
@@ -364,6 +435,47 @@ const Index = () => {
         </div>
       </section>
 
+      {/* ===== WHAT THIS IS NOT ===== */}
+      <section className="py-16 md:py-20 bg-card px-4">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={stagger}
+            className="rounded-[2rem] bg-background border-2 border-border/60 shadow-lg p-8 md:p-12">
+            <motion.p variants={fadeInUp} className="text-xs font-semibold text-secondary tracking-[0.3em] uppercase mb-4 text-center">
+              Before You Read Further
+            </motion.p>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading text-foreground text-center mb-10">
+              Let me be clear about what this is <span className="italic text-secondary">not</span>.
+            </motion.h2>
+            <motion.ul variants={fadeInUp} className="space-y-4 mb-10 max-w-2xl mx-auto">
+              {[
+                "This is NOT medical advice.",
+                "This is NOT a fertility treatment.",
+                "This is NOT a list of foods, yoga poses, or supplements.",
+                "This is NOT another person telling you to \"just relax.\"",
+                "This is NOT a promise that you will get pregnant."
+              ].map((line, i) => (
+                <li key={i} className="flex items-start gap-3 text-base md:text-lg text-foreground/85 leading-relaxed">
+                  <X className="w-5 h-5 text-secondary shrink-0 mt-1" />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </motion.ul>
+            <motion.div variants={fadeInUp} className="pt-8 border-t border-border/60 space-y-4 text-base md:text-lg leading-relaxed text-muted-foreground">
+              <p>
+                <span className="font-heading text-xl text-foreground">What this <span className="italic text-primary">is</span>:</span> A structured, evidence-based emotional transformation journey for women and couples navigating fertility. Using nervous-system regulation, EFT, Ho'oponopono, and relationship healing.
+              </p>
+              <p>
+                Stay with your doctor. What I offer works <span className="text-foreground font-medium">alongside</span> your medical treatment. Because no doctor can heal what the waiting has done to your nervous system, your sense of self, or your relationship.
+              </p>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* ===== FOUNDER ===== */}
       <section className="py-16 bg-gradient-to-b from-background to-muted relative overflow-hidden">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.03] pointer-events-none">
@@ -392,17 +504,17 @@ const Index = () => {
               variants={fadeInUp}
               className="w-full md:w-1/2 bg-card/60 backdrop-blur-md p-10 lg:p-12 rounded-[2.5rem] shadow-xl border border-card">
               
-              <span className="text-secondary font-semibold tracking-wider uppercase text-sm">Founder's Story</span>
+              <span className="text-secondary font-semibold tracking-wider uppercase text-sm">Why Archana</span>
               <h2 className="text-4xl lg:text-5xl font-heading text-foreground mt-2 mb-6">Archana Khemka</h2>
               <div className="space-y-4 text-muted-foreground leading-relaxed mb-8">
                 <p>
-                  Archana Khemka founded SaShaktii after her own challenging journey through fertility treatments. She
-                  realized that while medical support was abundant, emotional and psychological support was severely
-                  lacking.
+                  I spent 4 years trying to become a mother. One failed cycle. Another. Then another. I know the silence of the bathroom after a negative test. I know what it costs a marriage. I know what a Marwari woman hears at every family gathering.
                 </p>
                 <p>
-                  Her mission is to provide a safe haven for women to process their emotions, rebuild their self-esteem,
-                  and find joy again, regardless of where their journey takes them.
+                  I am also a mother of twins. A former finance professor. An ICF MCC certified mentor, the highest credential in the coaching profession. I did not build SaShaktii from a textbook. I built it from the floor I once sat on, wondering if I would ever feel like myself again.
+                </p>
+                <p>
+                  What I learned: the day you conceive does not heal the trauma of every cycle that failed. And the way you conceive, in stress, in fear, in survival mode, follows you into pregnancy and into how you mother your child. So we heal <span className="italic text-foreground font-medium">now</span>. Not after.
                 </p>
               </div>
               <Button asChild className="bg-foreground hover:bg-foreground/90 text-background px-8 py-3.5 rounded-full">
