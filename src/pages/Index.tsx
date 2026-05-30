@@ -167,19 +167,18 @@ const Index = () => {
               <div className="max-w-xl">
                 <motion.h1
                   variants={fadeInUp}
-                  className="text-4xl lg:text-6xl font-heading text-foreground leading-[1.1] mb-6">
+                  className="text-4xl lg:text-5xl font-heading text-foreground leading-[1.15] mb-6">
                   
-                  Reclaim Your Self.
+                  You've been trying so hard
                   <br />
-                  Navigate Fertility
+                  to get pregnant.
                   <br />
-                  with Confidence &
+                  Has anyone asked you how
                   <br />
-                  <span className="text-secondary italic">Grace.</span>
+                  you're actually <span className="text-secondary italic">living</span>?
                 </motion.h1>
-                <motion.p variants={fadeInUp} className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">Evidence-based emotional healing and nervous-system support for women, men, and couples. Find emotional balance, body trust, and deepen connection along the path to parenthood.
-
-
+                <motion.p variants={fadeInUp} className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">
+                  You are not broken. You are exhausted. And you deserve more than just another protocol, another app, another "just relax" from someone who has never walked this road.
                 </motion.p>
                 <motion.div variants={fadeInUp} className="flex flex-wrap gap-4">
                   <Button
