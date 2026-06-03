@@ -26,7 +26,12 @@ const NotFound = lazy(() => import("./pages/NotFound"));
 const CompatibilityCheck = lazy(() => import("./pages/CompatibilityCheck"));
 
 const AppLoading = () => (
-  <main className="min-h-screen bg-background text-foreground" aria-busy="true" />
+  <main className="flex min-h-screen items-center justify-center bg-background px-6 text-center text-foreground" aria-busy="true">
+    <section className="space-y-3">
+      <p className="font-serif text-4xl font-semibold text-primary">SaShaktii</p>
+      <p className="text-muted-foreground">Loading your space...</p>
+    </section>
+  </main>
 );
 
 class AppErrorBoundary extends Component<{ children: ReactNode }, { hasError: boolean }> {
