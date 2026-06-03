@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Heart, ShieldCheck, Sparkles, Brain, Hand, Infinity } from "lucide-react";
+import { ArrowRight, ChevronDown, Heart, ShieldCheck, Sparkles, Brain, Hand, Infinity, Award } from "lucide-react";
 import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
@@ -353,6 +353,12 @@ const About = () => {
                     title: "Ho'oponopono Practitioner",
                     desc: "Ancient Hawaiian practice for inner reconciliation and forgiveness.",
                   },
+                  {
+                    icon: Award,
+                    color: "bg-primary/15 text-primary",
+                    title: "ICF MCC Trained",
+                    desc: "Highest level of training for coaches by the International Coaching Federation.",
+                  },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
                     <div className={`w-10 h-10 rounded-full ${item.color} flex items-center justify-center shrink-0 mt-0.5`}>
@@ -381,7 +387,7 @@ const About = () => {
                   style={{ filter: "contrast(1.12) brightness(1.04) saturate(1.15)" }}
                 />
               </div>
-              <p className="text-xs text-muted-foreground mt-3 italic text-center">Licensed Master Practitioner of NLP — Alphastars Academy of Excellence</p>
+              <p className="text-xs text-muted-foreground mt-3 italic text-center">Licensed Master Practitioner of NLP — Richard Bandler</p>
             </motion.div>
           </motion.div>
         </div>
