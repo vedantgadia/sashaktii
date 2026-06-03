@@ -68,7 +68,7 @@ export default function Hero() {
                 </Button>
               </motion.div>
               <motion.p variants={fadeInUp} className="text-xs md:text-sm text-muted-foreground/90 tracking-wide">
-                ICF MCC Certified · Trusted by women in 12+ countries · 100% confidential
+                NLP Master Practitioner · Trusted by women in 12+ countries · 100% confidential
               </motion.p>
             </div>
           </motion.div>

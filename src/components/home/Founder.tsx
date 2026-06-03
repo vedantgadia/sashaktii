@@ -5,7 +5,7 @@ import LotusWatermark from "@/components/LotusWatermark";
 import { fadeInUp, stagger } from "@/lib/animations";
 import archanaCasual from "@/assets/archana-casual.jpg";
 
-const badges = ["ICF MCC Certified", "4+ Year Fertility Journey", "Mother of Twins"];
+const badges = ["NLP Master Practitioner", "4+ Year Fertility Journey", "Mother of Twins"];
 
 export default function Founder() {
   return (

@@ -28,7 +28,7 @@ export default function RealQuestion() {
             .
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-3xl mx-auto mb-10">
-            The day you get a positive test does not erase the trauma of every negative one. The healing is not something you do after. It is something you do <span className="italic text-foreground font-medium">now</span>.
+            The day you get a positive test does not erase the trauma of every negative one. Healing is not something you do after. It is something you do <span className="italic text-foreground font-medium">now</span>.
           </motion.p>
           <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center gap-4 md:gap-8 mb-10">
             {["Body", "Mind", "Relationships"].map((item) => (

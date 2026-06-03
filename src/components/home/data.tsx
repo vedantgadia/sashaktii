@@ -1,4 +1,4 @@
-import { Heart, BriefcaseMedical, Cloud, Brain, Flower2, Users } from "lucide-react";
+import { Heart, BriefcaseMedical, Cloud, Brain, Flower2, Users, Sparkles, Snowflake } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 import frameworkStabilize from "@/assets/framework-stabilize.jpg";
@@ -79,6 +79,20 @@ export const whoCards: WhoCard[] = [
     icon: <Brain className="w-7 h-7 text-primary" fill="currentColor" />,
     title: "Emotionally Exhausted",
     caption: "When the overwhelm takes over and you've stopped feeling like yourself.",
+    bg: "bg-gradient-to-br from-primary/5 to-card",
+    iconBg: "bg-primary/10",
+  },
+  {
+    icon: <Sparkles className="w-7 h-7 text-secondary" fill="currentColor" />,
+    title: "PMOS (formerly PCOS)",
+    caption: "When your body feels unpredictable, the emotional weight — the self-blame, the uncertainty, the waiting — deserves to be healed too.",
+    bg: "bg-gradient-to-br from-secondary/5 to-card",
+    iconBg: "bg-secondary/10",
+  },
+  {
+    icon: <Snowflake className="w-7 h-7 text-primary" fill="currentColor" />,
+    title: "Egg Freezing",
+    caption: "Whether it's a medical need or a personal choice, egg freezing brings up emotions no one prepares you for — and this is a space to process all of them.",
     bg: "bg-gradient-to-br from-primary/5 to-card",
     iconBg: "bg-primary/10",
   },

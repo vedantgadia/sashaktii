@@ -73,12 +73,12 @@ export default function WhoThisIsFor() {
             className="w-full lg:w-2/3">
             <div className="grid sm:grid-cols-2 gap-6 lg:gap-8">
               <div className="flex flex-col gap-6 lg:gap-8">
-                {[whoCards[0], whoCards[2]].map((card, idx) => (
+                {[whoCards[0], whoCards[2], whoCards[4]].map((card, idx) => (
                   <Card key={idx} card={card} />
                 ))}
               </div>
               <div className="flex flex-col gap-6 lg:gap-8 sm:pt-16">
-                {[whoCards[1], whoCards[3]].map((card, idx) => (
+                {[whoCards[1], whoCards[3], whoCards[5]].map((card, idx) => (
                   <Card key={idx} card={card} />
                 ))}
               </div>
