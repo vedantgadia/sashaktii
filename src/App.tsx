@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import About from "./pages/About";
 import FreeResources from "./pages/FreeResources";
+import ProductDetail from "./pages/ProductDetail";
 import Webinar from "./pages/Webinar";
 import EmotionalMappingCall from "./pages/EmotionalMappingCall";
 import Testimonials from "./pages/Testimonials";
@@ -33,6 +34,7 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/free-resources" element={<FreeResources />} />
+          <Route path="/free-resources/:slug" element={<ProductDetail />} />
           <Route path="/webinar" element={<Webinar />} />
           <Route path="/emotional-mapping-call" element={<EmotionalMappingCall />} />
           <Route path="/testimonials" element={<Testimonials />} />

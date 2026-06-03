@@ -1,310 +1,312 @@
+import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, Leaf, Heart, Send } from "lucide-react";
+import { Sparkles, ArrowRight, Heart, Send, Lock } from "lucide-react";
 import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
-import { countryCodes } from "@/lib/countryCodes";
-import { useState } from "react";
 import { toast } from "sonner";
 import heroArches from "@/assets/toolkit-hero-arches.jpg";
-
-const comingSoonItems = [
-{ icon: Leaf, label: "Anxiety Reset Audio" },
-{ icon: Heart, label: "Two-Week Wait Survival Guide" },
-{ icon: Sparkles, label: "Self-Blame Release Worksheet" },
-{ icon: Heart, label: "Partner Support Guide" },
-{ icon: Leaf, label: "Emotional Mapping Quiz" },
-{ icon: Sparkles, label: "TTC Emotional Wellness Workbook" }];
-
+import { products, type Product } from "@/data/products";
 
 const FreeResources = () => {
-  const [form, setForm] = useState({ full_name: "", email: "" });
-  const [phone, setPhone] = useState("");
-  const [countryCode, setCountryCode] = useState("+91");
-  const [submitting, setSubmitting] = useState(false);
+  const [notifyOpen, setNotifyOpen] = useState(false);
+  const [notifyProduct, setNotifyProduct] = useState<Product | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!form.full_name.trim() || !form.email.trim() || !phone.trim()) return;
-    setSubmitting(true);
-
-    const fullPhone = `${countryCode} ${phone.trim()}`;
-
-    const { error } = await supabase.from("toolkit_interests").insert({
-      email: form.email.trim(),
-      full_name: form.full_name.trim(),
-      phone: fullPhone,
-      source: "toolkit_interest"
-    });
-
-    if (error) {
-      setSubmitting(false);
-      if (error.code === "23505") {
-        toast.success("You're already on the list! We'll notify you when it's ready. 💛");
-      } else {
-        toast.error("Something went wrong. Please try again.");
-      }
-      return;
-    }
-
-    await supabase.functions.invoke("send-email", {
-      body: {
-        type: "toolkit",
-        data: {
-          first_name: form.full_name.trim(),
-          email: form.email.trim(),
-          phone: fullPhone
-        }
-      }
-    });
-
-    setSubmitting(false);
-    toast.success("You're on the list! We'll let you know when the toolkit is ready. 💛");
-    setForm({ full_name: "", email: "" });
-    setPhone("");
+  const openNotifyFor = (product: Product) => {
+    setNotifyProduct(product);
+    setNotifyOpen(true);
   };
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero */}
-      <section className="pt-20 md:pt-24 relative overflow-hidden min-h-[85vh] flex items-center justify-center">
-        <img
-          src={heroArches}
-          alt=""
-          className="absolute inset-0 w-full h-full object-cover" />
-        
-        <div className="absolute inset-0 bg-foreground/30" />
+      {/* ===== HERO ===== */}
+      <section className="pt-20 md:pt-24 relative overflow-hidden min-h-[70vh] flex items-center justify-center">
+        <img src={heroArches} alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-foreground/40" />
 
-        <div className="container mx-auto max-w-6xl relative z-10 px-4 py-16 md:py-24">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-            {/* Left: Coming Soon Message */}
+        <div className="container mx-auto max-w-4xl relative z-10 px-4 py-16 md:py-24 text-center">
+          <motion.div initial="hidden" animate="visible" variants={stagger}>
             <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={stagger}
-              className="text-center lg:text-left">
-              
-              <motion.div
-                variants={fadeInUp}
-                className="inline-flex items-center gap-2 bg-card/80 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-border/50">
-                
-                <Sparkles className="h-4 w-4 text-secondary" />
-                <span className="text-xs font-medium text-foreground tracking-wide uppercase">
-                  Something Beautiful is Brewing
-                </span>
-              </motion.div>
-
-              <motion.h1
-                variants={fadeInUp}
-                className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-card leading-[1.1] mb-6">
-                
-                Inner Calm{" "}
-                <span className="text-secondary italic">Fertility</span>
-                <br />
-                Toolkit
-              </motion.h1>
-
-              <motion.p
-                variants={fadeInUp}
-                className="text-base md:text-lg text-card/90 max-w-lg mx-auto lg:mx-0 leading-relaxed mb-8">
-                
-                A gentle, expert-led sanctuary designed to hold you through
-                every step of your fertility journey. We're carefully crafting
-                each resource with love.
-              </motion.p>
-
-              <motion.div
-                variants={fadeInUp}
-                className="flex flex-wrap justify-center lg:justify-start gap-3">
-                
-                {comingSoonItems.slice(0, 3).map((item, i) =>
-                <div
-                  key={i}
-                  className="flex items-center gap-2 bg-background/80 backdrop-blur-sm rounded-full px-4 py-2 border border-border/30 shadow-sm">
-                  
-                    <item.icon className="h-3.5 w-3.5 text-primary" />
-                    <span className="text-xs text-foreground font-medium">
-                      {item.label}
-                    </span>
-                  </div>
-                )}
-              </motion.div>
+              variants={fadeInUp}
+              className="inline-flex items-center gap-2 bg-card/90 backdrop-blur-sm rounded-full px-4 py-2 mb-6 border border-border/50"
+            >
+              <Sparkles className="h-4 w-4 text-secondary" />
+              <span className="text-xs font-semibold text-foreground tracking-widest uppercase">
+                Free Resources
+              </span>
             </motion.div>
 
-            {/* Right: Express Interest Form */}
-            <motion.div
-              initial="hidden"
-              animate="visible"
-              variants={stagger}>
-              
-              <motion.div
-                variants={fadeInUp}
-                className="bg-card/95 backdrop-blur-md rounded-2xl shadow-xl border border-border/50 p-8 md:p-10">
-                
-                <div className="text-center mb-8">
-                  <div className="w-14 h-14 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-4">
-                    <Heart className="h-7 w-7 text-secondary" fill="currentColor" />
-                  </div>
-                  <h2 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-2">
-                    Be the First to Know
-                  </h2>
-                  <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mx-auto">Express your interest and we'll send you the toolkit soon.
+            <motion.h1
+              variants={fadeInUp}
+              className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-card leading-[1.1] tracking-tight mb-6 text-balance"
+            >
+              Gentle tools for the{" "}
+              <span className="italic text-secondary whitespace-nowrap">fertility journey.</span>
+            </motion.h1>
 
-
-                  </p>
-                </div>
-
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div>
-                    <label className="block text-xs font-medium text-foreground mb-1.5 tracking-wide">
-                      Full Name
-                    </label>
-                    <input
-                      type="text"
-                      placeholder="Your full name"
-                      maxLength={200}
-                      value={form.full_name}
-                      onChange={(e) =>
-                      setForm({ ...form, full_name: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
-                      required />
-                    
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-foreground mb-1.5 tracking-wide">
-                      Email Address
-                    </label>
-                    <input
-                      type="email"
-                      placeholder="your@email.com"
-                      maxLength={255}
-                      value={form.email}
-                      onChange={(e) =>
-                      setForm({ ...form, email: e.target.value })
-                      }
-                      className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
-                      required />
-                    
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-medium text-foreground mb-1.5 tracking-wide">
-                      Phone Number
-                    </label>
-                    <div className="flex gap-2">
-                      <select
-                        value={countryCode}
-                        onChange={(e) => setCountryCode(e.target.value)}
-                        className="w-24 px-2 py-3 rounded-xl border border-border bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all">
-                        
-                        {countryCodes.map((c) => (
-                          <option key={`${c.code}-${c.country}`} value={c.code}>{c.code} {c.country}</option>
-                        ))}
-                      </select>
-                      <input
-                        type="tel"
-                        placeholder="Phone number"
-                        maxLength={20}
-                        value={phone}
-                        onChange={(e) => setPhone(e.target.value)}
-                        className="flex-1 px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
-                        required />
-                      
-                    </div>
-                  </div>
-
-                  <Button
-                    type="submit"
-                    size="lg"
-                    className="w-full py-6 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/90 mt-2"
-                    disabled={submitting}>
-                    
-                    <Send className="mr-2 h-4 w-4" />
-                    {submitting ? "Submitting..." : "Express Interest"}
-                  </Button>
-
-                  <p className="text-xs text-muted-foreground text-center pt-1">
-                    No spam, ever. Just a gentle nudge when it's ready.
-                  </p>
-                </form>
-              </motion.div>
-            </motion.div>
-          </div>
+            <motion.p
+              variants={fadeInUp}
+              className="text-base md:text-lg text-card/90 max-w-2xl mx-auto leading-relaxed mb-2"
+            >
+              Free workbooks, guides, and rituals crafted by Archana to hold you through every step
+              — without overwhelm, without pressure.
+            </motion.p>
+          </motion.div>
         </div>
       </section>
 
-      {/* What to Expect */}
-      <section className="py-20 md:py-28 px-4 bg-muted/20 relative overflow-hidden">
+      {/* ===== PRODUCT LISTING ===== */}
+      <section className="py-16 md:py-24 px-4 bg-background relative overflow-hidden">
         <div className="absolute bottom-0 right-0 opacity-[0.04] pointer-events-none transform translate-x-1/4 translate-y-1/4">
           <LotusWatermark className="w-[500px] h-[500px]" />
         </div>
-        <div className="container mx-auto max-w-4xl">
+        <div className="container mx-auto max-w-6xl relative z-10">
           <motion.div
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
             variants={stagger}
-            className="text-center mb-14">
-            
+            className="text-center mb-14"
+          >
             <motion.p
               variants={fadeInUp}
-              className="text-xs font-medium text-secondary tracking-[0.25em] uppercase mb-4 flex items-center justify-center gap-2">
-              
-              <span>✦</span> What to Expect
+              className="text-xs font-semibold text-secondary tracking-[0.3em] uppercase mb-4"
+            >
+              ✦ Choose Your Starting Point
             </motion.p>
             <motion.h2
               variants={fadeInUp}
-              className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">
-              
-              Resources We're Crafting for You
+              className="text-3xl md:text-5xl font-heading text-foreground mb-4 leading-tight tracking-tight text-balance"
+            >
+              Begin with what feels{" "}
+              <span className="italic text-secondary whitespace-nowrap">most needed.</span>
             </motion.h2>
             <motion.p
               variants={fadeInUp}
-              className="text-muted-foreground max-w-lg mx-auto">
-              
-              Each tool is being thoughtfully designed to nourish your nervous
-              system and bring peace to the process.
+              className="text-muted-foreground max-w-xl mx-auto text-lg"
+            >
+              Each guide is free, designed to be used at your own pace.
             </motion.p>
           </motion.div>
 
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-50px" }}
             variants={stagger}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            
-            {comingSoonItems.map((item, i) =>
-            <motion.div
-              key={i}
-              variants={fadeInUp}
-              className="bg-card rounded-2xl border border-border/50 p-6 text-center hover:shadow-md hover:border-secondary/20 transition-all group">
-              
-                <div className="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary/15 transition-colors">
-                  <item.icon className="h-5 w-5 text-secondary" />
-                </div>
-                <h3 className="font-heading font-bold text-foreground text-sm mb-1">
-                  {item.label}
-                </h3>
-                <span className="inline-block text-[10px] font-medium text-secondary bg-secondary/10 rounded-full px-3 py-0.5 mt-2 uppercase tracking-wider">
-                  Coming Soon
-                </span>
-              </motion.div>
-            )}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+          >
+            {products.map((product) => (
+              <ProductCard
+                key={product.slug}
+                product={product}
+                onNotify={() => openNotifyFor(product)}
+              />
+            ))}
           </motion.div>
         </div>
       </section>
 
-      <Footer />
-    </div>);
+      <NotifyMeDialog
+        open={notifyOpen}
+        onOpenChange={setNotifyOpen}
+        product={notifyProduct}
+      />
 
+      <Footer />
+    </div>
+  );
 };
+
+function ProductCard({ product, onNotify }: { product: Product; onNotify: () => void }) {
+  const isAvailable = product.status === "available";
+
+  const card = (
+    <motion.div
+      variants={fadeInUp}
+      className={`group relative bg-card rounded-3xl overflow-hidden border border-border/40 shadow-md transition-all duration-300 h-full flex flex-col ${
+        isAvailable ? "hover:shadow-xl hover:border-secondary/30 hover:-translate-y-1.5" : ""
+      }`}
+    >
+      {/* Image */}
+      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+        <img
+          src={product.thumbnailListing}
+          alt={product.title}
+          className={`w-full h-full object-cover transition-transform duration-500 ${
+            isAvailable ? "group-hover:scale-105" : ""
+          }`}
+        />
+        <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
+          {product.badges.map((b) => {
+            const isFree = b === "Free";
+            const isComingSoon = b === "Coming Soon";
+            return (
+              <span
+                key={b}
+                className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                  isFree
+                    ? "bg-secondary text-secondary-foreground"
+                    : isComingSoon
+                    ? "bg-foreground/70 text-background backdrop-blur-sm"
+                    : "bg-card/90 text-foreground backdrop-blur-sm"
+                }`}
+              >
+                {b}
+              </span>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Body */}
+      <div className="p-7 flex-1 flex flex-col">
+        <h3 className="text-xl md:text-2xl font-heading font-semibold text-foreground mb-2 leading-tight">
+          {product.title}
+        </h3>
+        <p className="text-sm font-heading italic text-secondary mb-4">{product.tagline}</p>
+        <p className="text-muted-foreground leading-relaxed text-sm mb-6 flex-1">
+          {product.oneLiner}
+        </p>
+
+        {isAvailable ? (
+          <div className="inline-flex items-center text-foreground font-semibold text-sm">
+            Explore the toolkit{" "}
+            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.preventDefault();
+              onNotify();
+            }}
+            className="inline-flex items-center gap-2 text-secondary font-semibold text-sm hover:gap-3 transition-all"
+          >
+            <Heart className="w-4 h-4" /> Notify me when ready
+          </button>
+        )}
+      </div>
+    </motion.div>
+  );
+
+  return isAvailable ? (
+    <Link to={`/free-resources/${product.slug}`} className="block h-full">
+      {card}
+    </Link>
+  ) : (
+    <div className="h-full">{card}</div>
+  );
+}
+
+function NotifyMeDialog({
+  open,
+  onOpenChange,
+  product,
+}: {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  product: Product | null;
+}) {
+  const [form, setForm] = useState({ full_name: "", email: "" });
+  const [submitting, setSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!product || !form.full_name.trim() || !form.email.trim()) return;
+    setSubmitting(true);
+
+    const source = `${product.slug}_interest`;
+    const { error } = await supabase.from("toolkit_interests").insert({
+      email: form.email.trim(),
+      full_name: form.full_name.trim(),
+      phone: "",
+      source,
+    });
+
+    setSubmitting(false);
+    if (error) {
+      if (error.code === "23505") {
+        toast.success("You're already on the list! We'll notify you. 💛");
+      } else {
+        toast.error("Something went wrong. Please try again.");
+        return;
+      }
+    } else {
+      toast.success("You're on the list! We'll let you know when it's ready. 💛");
+    }
+    setForm({ full_name: "", email: "" });
+    onOpenChange(false);
+  };
+
+  if (!product) return null;
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-md p-0 overflow-hidden">
+        <div className="bg-gradient-to-b from-secondary/10 to-card p-8">
+          <DialogHeader className="text-center mb-6">
+            <div className="w-12 h-12 rounded-full bg-secondary/15 flex items-center justify-center mx-auto mb-4">
+              <Heart className="h-6 w-6 text-secondary" fill="currentColor" />
+            </div>
+            <DialogTitle className="text-xl font-heading font-bold text-foreground">
+              Be the first to know
+            </DialogTitle>
+            <DialogDescription className="text-sm text-muted-foreground leading-relaxed pt-1">
+              We'll send <span className="font-medium text-foreground">{product.title}</span> the
+              moment it's ready.
+            </DialogDescription>
+          </DialogHeader>
+
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <input
+              type="text"
+              placeholder="Your full name"
+              maxLength={200}
+              value={form.full_name}
+              onChange={(e) => setForm({ ...form, full_name: e.target.value })}
+              className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
+              required
+            />
+            <input
+              type="email"
+              placeholder="your@email.com"
+              maxLength={255}
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-secondary/30 focus:border-secondary/50 transition-all"
+              required
+            />
+            <Button
+              type="submit"
+              size="lg"
+              className="w-full py-5 rounded-xl bg-secondary text-secondary-foreground hover:bg-secondary/90"
+              disabled={submitting}
+            >
+              <Send className="mr-2 h-4 w-4" />
+              {submitting ? "Adding you..." : "Notify Me"}
+            </Button>
+            <p className="text-xs text-muted-foreground text-center flex items-center justify-center gap-1.5">
+              <Lock className="h-3 w-3" /> No spam. Just a gentle nudge.
+            </p>
+          </form>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 export default FreeResources;
