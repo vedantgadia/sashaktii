@@ -1,14 +1,14 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Check, Download, ArrowRight, Heart, ChevronRight, Lock } from "lucide-react";
+import { Check, Download, ArrowRight, Heart, ChevronRight, Lock, Headphones, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import LotusWatermark from "@/components/LotusWatermark";
 import DownloadGateDialog from "@/components/DownloadGateDialog";
 import { fadeInUp, stagger } from "@/lib/animations";
-import { getProduct, type ProductPart } from "@/data/products";
+import { getProduct, type ProductItem, type ProductSection } from "@/data/products";
 
 export default function ProductDetail() {
   const { slug = "" } = useParams<{ slug: string }>();
@@ -23,7 +23,6 @@ export default function ProductDetail() {
     if (alreadyUnlocked) {
       setUnlocked(true);
     } else {
-      // Auto-open modal on landing
       const t = setTimeout(() => setGateOpen(true), 400);
       return () => clearTimeout(t);
     }
@@ -32,15 +31,14 @@ export default function ProductDetail() {
   if (!product) return <Navigate to="/404" replace />;
   if (product.status !== "available") return <Navigate to="/free-resources" replace />;
 
-  const handleDownloadClick = (e: React.MouseEvent, href: string) => {
+  const handleLockedClick = (e: React.MouseEvent) => {
     if (!unlocked) {
       e.preventDefault();
       setGateOpen(true);
-      return;
     }
-    // Browser handles the download natively via the anchor
-    void href;
   };
+
+  const heroThumbs = product.heroThumbnails ?? [];
 
   return (
     <div className="min-h-screen bg-background">
@@ -124,55 +122,49 @@ export default function ProductDetail() {
               </motion.p>
             </div>
 
-            {/* Diptych of part thumbnails */}
-            <motion.div
-              variants={fadeInUp}
-              className="relative h-[420px] md:h-[500px] hidden lg:block"
-            >
-              <div className="absolute top-4 left-0 w-[60%] rotate-[-4deg] shadow-2xl rounded-2xl overflow-hidden border-8 border-card">
-                <img
-                  src={product.parts[0].thumbnail}
-                  alt={product.parts[0].title}
-                  className="w-full h-auto"
-                />
-              </div>
-              <div className="absolute bottom-0 right-0 w-[60%] rotate-[4deg] shadow-2xl rounded-2xl overflow-hidden border-8 border-card">
-                <img
-                  src={product.parts[1].thumbnail}
-                  alt={product.parts[1].title}
-                  className="w-full h-auto"
-                />
-              </div>
-            </motion.div>
+            {/* Hero thumbnails — diptych for 2+, single for 1, nothing for 0 */}
+            {heroThumbs.length >= 2 ? (
+              <motion.div
+                variants={fadeInUp}
+                className="relative h-[420px] md:h-[500px] hidden lg:block"
+              >
+                <div className="absolute top-4 left-0 w-[60%] rotate-[-4deg] shadow-2xl rounded-2xl overflow-hidden border-8 border-card">
+                  <img src={heroThumbs[0]} alt="" className="w-full h-auto" />
+                </div>
+                <div className="absolute bottom-0 right-0 w-[60%] rotate-[4deg] shadow-2xl rounded-2xl overflow-hidden border-8 border-card">
+                  <img src={heroThumbs[1]} alt="" className="w-full h-auto" />
+                </div>
+              </motion.div>
+            ) : heroThumbs.length === 1 ? (
+              <motion.div variants={fadeInUp} className="hidden lg:flex justify-center">
+                <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border-8 border-card">
+                  <img src={heroThumbs[0]} alt="" className="w-full h-auto" />
+                </div>
+              </motion.div>
+            ) : null}
 
             {/* Mobile: single stacked thumbnail */}
-            <motion.div variants={fadeInUp} className="lg:hidden">
-              <div className="rounded-2xl overflow-hidden shadow-xl border-4 border-card max-w-md mx-auto">
-                <img
-                  src={product.parts[0].thumbnail}
-                  alt={product.parts[0].title}
-                  className="w-full h-auto"
-                />
-              </div>
-            </motion.div>
+            {heroThumbs.length > 0 && (
+              <motion.div variants={fadeInUp} className="lg:hidden">
+                <div className="rounded-2xl overflow-hidden shadow-xl border-4 border-card max-w-md mx-auto">
+                  <img src={heroThumbs[0]} alt="" className="w-full h-auto" />
+                </div>
+              </motion.div>
+            )}
           </motion.div>
         </div>
       </section>
 
-      {/* ===== PARTS ===== */}
-      <section className="py-16 md:py-20 bg-muted px-4">
-        <div className="max-w-6xl mx-auto space-y-16 md:space-y-24">
-          {product.parts.map((part, i) => (
-            <PartCard
-              key={part.num}
-              part={part}
-              imageLeft={i % 2 === 0}
-              unlocked={unlocked}
-              onDownloadClick={handleDownloadClick}
-            />
-          ))}
-        </div>
-      </section>
+      {/* ===== SECTIONS ===== */}
+      {product.sections.map((section, idx) => (
+        <SectionRenderer
+          key={section.id}
+          section={section}
+          alternateBg={idx % 2 === 0}
+          unlocked={unlocked}
+          onLockedClick={handleLockedClick}
+        />
+      ))}
 
       {/* ===== HOW TO USE ===== */}
       <section className="py-16 md:py-20 bg-background px-4">
@@ -225,7 +217,7 @@ export default function ProductDetail() {
               {
                 num: "03",
                 title: "Connect",
-                desc: "Try one tool with your partner this week. Small, gentle, no big conversation needed.",
+                desc: "Try one tool this week. Small, gentle, no big shift needed.",
               },
             ].map((step) => (
               <motion.div
@@ -278,22 +270,111 @@ export default function ProductDetail() {
   );
 }
 
-function PartCard({
-  part,
-  imageLeft,
+// ============ SECTION RENDERER ============
+
+function SectionRenderer({
+  section,
+  alternateBg,
   unlocked,
-  onDownloadClick,
+  onLockedClick,
 }: {
-  part: ProductPart;
-  imageLeft: boolean;
+  section: ProductSection;
+  alternateBg: boolean;
   unlocked: boolean;
-  onDownloadClick: (e: React.MouseEvent, href: string) => void;
+  onLockedClick: (e: React.MouseEvent) => void;
 }) {
-  const accent = part.accent;
+  const bgClass = alternateBg ? "bg-muted" : "bg-background";
+  const hasHeader = section.eyebrow || section.heading || section.subheading;
+
+  return (
+    <section className={`py-16 md:py-20 ${bgClass} px-4`}>
+      <div className="max-w-6xl mx-auto">
+        {hasHeader && (
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={stagger}
+            className="text-center mb-14 max-w-3xl mx-auto"
+          >
+            {section.eyebrow && (
+              <motion.p
+                variants={fadeInUp}
+                className="text-xs font-semibold text-secondary tracking-[0.3em] uppercase mb-4"
+              >
+                {section.eyebrow}
+              </motion.p>
+            )}
+            {section.heading && (
+              <motion.h2
+                variants={fadeInUp}
+                className="text-3xl md:text-4xl lg:text-5xl font-heading text-foreground mb-4 leading-tight tracking-tight text-balance"
+              >
+                {section.heading}
+              </motion.h2>
+            )}
+            {section.subheading && (
+              <motion.p
+                variants={fadeInUp}
+                className="text-muted-foreground text-base md:text-lg leading-relaxed"
+              >
+                {section.subheading}
+              </motion.p>
+            )}
+          </motion.div>
+        )}
+
+        {section.layout === "feature" ? (
+          <div className="space-y-16 md:space-y-24">
+            {section.items.map((item, i) => (
+              <FeatureCard
+                key={i}
+                item={item}
+                imageLeft={i % 2 === 0}
+                showBadge={section.items.length > 1 || !!item.badgeLabel}
+                unlocked={unlocked}
+                onLockedClick={onLockedClick}
+              />
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
+            {section.items.map((item, i) => (
+              <GridCard
+                key={i}
+                item={item}
+                unlocked={unlocked}
+                onLockedClick={onLockedClick}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+// ============ FEATURE CARD (large, alternating) ============
+
+function FeatureCard({
+  item,
+  imageLeft,
+  showBadge,
+  unlocked,
+  onLockedClick,
+}: {
+  item: ProductItem;
+  imageLeft: boolean;
+  showBadge: boolean;
+  unlocked: boolean;
+  onLockedClick: (e: React.MouseEvent) => void;
+}) {
+  const accent = item.accent ?? "secondary";
   const accentBg = accent === "secondary" ? "bg-secondary" : "bg-primary";
   const accentText = accent === "secondary" ? "text-secondary" : "text-primary";
   const accentBg10 = accent === "secondary" ? "bg-secondary/10" : "bg-primary/10";
   const accentBorder = accent === "secondary" ? "border-secondary/20" : "border-primary/20";
+  const bulletsHeading = item.bulletsHeading ?? "Inside you'll find";
 
   return (
     <motion.div
@@ -307,75 +388,249 @@ function PartCard({
     >
       {/* Image */}
       <motion.div variants={fadeInUp} className="lg:[direction:ltr]">
-        <div className="rounded-3xl overflow-hidden shadow-2xl border-8 border-card">
-          <img src={part.thumbnail} alt={part.title} className="w-full h-auto" />
-        </div>
+        {item.thumbnail ? (
+          <div className="rounded-3xl overflow-hidden shadow-2xl border-8 border-card">
+            <img src={item.thumbnail} alt={item.title} className="w-full h-auto" />
+          </div>
+        ) : (
+          <div className={`relative rounded-3xl overflow-hidden shadow-2xl ${accentBg} aspect-[4/5] flex items-center justify-center p-10`}>
+            <LotusWatermark className="absolute inset-0 w-full h-full opacity-15 [&_*]:!text-primary-foreground" />
+            <h3 className="relative text-3xl md:text-4xl font-heading text-primary-foreground text-center leading-tight">
+              {item.title}
+            </h3>
+          </div>
+        )}
       </motion.div>
 
       {/* Content */}
       <motion.div variants={fadeInUp} className="lg:[direction:ltr]">
-        <div
-          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full ${accentBg10} border ${accentBorder} mb-5`}
-        >
-          <span
-            className={`text-[11px] font-bold uppercase tracking-[0.25em] ${accentText}`}
+        {showBadge && item.badgeLabel && (
+          <div
+            className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full ${accentBg10} border ${accentBorder} mb-5`}
           >
-            {part.badgeLabel}
-          </span>
-        </div>
+            <span
+              className={`text-[11px] font-bold uppercase tracking-[0.25em] ${accentText}`}
+            >
+              {item.badgeLabel}
+            </span>
+          </div>
+        )}
         <h2 className="text-3xl md:text-4xl font-heading text-foreground leading-tight tracking-tight mb-3 text-balance">
-          {part.title}
+          {item.title}
         </h2>
-        <p
-          className={`text-base md:text-lg font-heading italic ${accentText} leading-snug mb-6 text-balance`}
-        >
-          {part.oneLiner}
-        </p>
-
-        <div className="space-y-4 text-muted-foreground leading-relaxed mb-6">
-          <p>{part.intro}</p>
-          <p className="text-foreground font-medium">{part.body}</p>
-        </div>
-
-        <p className="text-xs font-semibold text-foreground tracking-[0.2em] uppercase mb-3">
-          Inside you'll find
-        </p>
-        <ul className="space-y-2.5 mb-7">
-          {part.bullets.map((b, i) => (
-            <li key={i} className="flex items-start gap-3 text-foreground/85 leading-relaxed">
-              <Check className={`w-5 h-5 ${accentText} shrink-0 mt-0.5`} />
-              <span>{b}</span>
-            </li>
-          ))}
-        </ul>
-
-        {part.closing && (
-          <p className="text-sm md:text-base font-heading italic text-muted-foreground mb-8 leading-relaxed text-balance">
-            {part.closing}
+        {item.oneLiner && (
+          <p
+            className={`text-base md:text-lg font-heading italic ${accentText} leading-snug mb-6 text-balance`}
+          >
+            {item.oneLiner}
           </p>
         )}
 
-        {unlocked ? (
-          <a
-            href={part.file.href}
-            download
-            onClick={(e) => onDownloadClick(e, part.file.href)}
-            className={`inline-flex items-center gap-2.5 ${accentBg} hover:opacity-90 text-secondary-foreground text-base px-7 py-4 rounded-full shadow-lg font-medium transition-opacity`}
-          >
-            <Download className="w-5 h-5" />
-            {part.file.label}
-          </a>
-        ) : (
-          <button
-            type="button"
-            onClick={(e) => onDownloadClick(e, part.file.href)}
-            className={`inline-flex items-center gap-2.5 ${accentBg} hover:opacity-90 text-secondary-foreground text-base px-7 py-4 rounded-full shadow-lg font-medium transition-opacity`}
-          >
-            <Lock className="w-5 h-5" />
-            {part.file.label}
-          </button>
+        <div className="space-y-4 text-muted-foreground leading-relaxed mb-6">
+          {item.intro && <p>{item.intro}</p>}
+          {item.body && <p className="text-foreground font-medium">{item.body}</p>}
+        </div>
+
+        {item.bullets && item.bullets.length > 0 && (
+          <>
+            <p className="text-xs font-semibold text-foreground tracking-[0.2em] uppercase mb-3">
+              {bulletsHeading}
+            </p>
+            <ul className="space-y-2.5 mb-7">
+              {item.bullets.map((b, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 text-foreground/85 leading-relaxed"
+                >
+                  <Check className={`w-5 h-5 ${accentText} shrink-0 mt-0.5`} />
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </>
         )}
+
+        {item.whenToUse && item.whenToUse.length > 0 && (
+          <>
+            <p className="text-xs font-semibold text-foreground tracking-[0.2em] uppercase mb-3">
+              When to use it
+            </p>
+            <ul className="space-y-2.5 mb-7">
+              {item.whenToUse.map((w, i) => (
+                <li
+                  key={i}
+                  className="flex items-start gap-3 text-foreground/85 leading-relaxed"
+                >
+                  <span
+                    className={`w-1.5 h-1.5 rounded-full ${accentBg} shrink-0 mt-2.5`}
+                  />
+                  <span>{w}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+
+        {item.closing && (
+          <p className="text-sm md:text-base font-heading italic text-muted-foreground mb-8 leading-relaxed text-balance">
+            {item.closing}
+          </p>
+        )}
+
+        <DownloadButton
+          item={item}
+          unlocked={unlocked}
+          onLockedClick={onLockedClick}
+          size="large"
+        />
       </motion.div>
     </motion.div>
+  );
+}
+
+// ============ GRID CARD (compact, used for bonus cards and audios) ============
+
+function GridCard({
+  item,
+  unlocked,
+  onLockedClick,
+}: {
+  item: ProductItem;
+  unlocked: boolean;
+  onLockedClick: (e: React.MouseEvent) => void;
+}) {
+  const accent = item.accent ?? "secondary";
+  const accentText = accent === "secondary" ? "text-secondary" : "text-primary";
+  const isAudio = item.duration !== undefined;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-30px" }}
+      transition={{ duration: 0.5 }}
+      className="group bg-card rounded-3xl overflow-hidden border border-border/40 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col"
+    >
+      {item.thumbnail && (
+        <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+          <img
+            src={item.thumbnail}
+            alt={item.title}
+            className="w-full h-full object-cover"
+          />
+          {item.duration && (
+            <span className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-foreground/80 text-background text-[10px] font-semibold tracking-wide backdrop-blur-sm">
+              <Clock className="w-3 h-3" /> {item.duration}
+            </span>
+          )}
+          {!item.available && (
+            <div className="absolute inset-0 bg-foreground/40 flex items-center justify-center backdrop-blur-[2px]">
+              <span className="px-3 py-1.5 rounded-full bg-card/95 text-foreground text-[10px] font-bold uppercase tracking-widest">
+                Coming Soon
+              </span>
+            </div>
+          )}
+        </div>
+      )}
+
+      <div className="p-6 flex-1 flex flex-col">
+        {item.badgeLabel && (
+          <p className={`text-[10px] font-bold uppercase tracking-[0.2em] ${accentText} mb-2`}>
+            {item.badgeLabel}
+          </p>
+        )}
+        <h3 className="text-xl md:text-2xl font-heading font-semibold text-foreground mb-2 leading-tight">
+          {item.title}
+        </h3>
+        {item.oneLiner && (
+          <p className={`text-sm font-heading italic ${accentText} leading-snug mb-3`}>
+            {item.oneLiner}
+          </p>
+        )}
+        {item.body && (
+          <p className="text-sm text-muted-foreground leading-relaxed mb-4">{item.body}</p>
+        )}
+        {item.whenToUseInline && (
+          <div className="rounded-xl bg-muted/60 border border-border/40 p-3 mb-5">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground mb-1">
+              Use when
+            </p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              {item.whenToUseInline}
+            </p>
+          </div>
+        )}
+
+        <div className="mt-auto pt-2">
+          <DownloadButton
+            item={item}
+            unlocked={unlocked}
+            onLockedClick={onLockedClick}
+            size="compact"
+            isAudio={isAudio}
+          />
+        </div>
+      </div>
+    </motion.div>
+  );
+}
+
+// ============ DOWNLOAD BUTTON ============
+
+function DownloadButton({
+  item,
+  unlocked,
+  onLockedClick,
+  size,
+  isAudio = false,
+}: {
+  item: ProductItem;
+  unlocked: boolean;
+  onLockedClick: (e: React.MouseEvent) => void;
+  size: "large" | "compact";
+  isAudio?: boolean;
+}) {
+  const accent = item.accent ?? "secondary";
+  const accentBg = accent === "secondary" ? "bg-secondary" : "bg-primary";
+  const sizeClasses =
+    size === "large"
+      ? "text-base px-7 py-4 rounded-full"
+      : "text-sm px-5 py-3 rounded-full w-full justify-center";
+
+  if (!item.available) {
+    return (
+      <div
+        className={`inline-flex items-center gap-2 bg-muted text-muted-foreground ${sizeClasses} font-medium border border-border/50`}
+      >
+        {isAudio ? <Headphones className="w-4 h-4" /> : <Clock className="w-4 h-4" />}
+        {item.comingSoonNote ?? "Coming Soon"}
+      </div>
+    );
+  }
+
+  if (!item.file) return null;
+
+  if (unlocked) {
+    return (
+      <a
+        href={item.file.href}
+        download
+        className={`inline-flex items-center gap-2.5 ${accentBg} hover:opacity-90 text-secondary-foreground ${sizeClasses} shadow-md font-medium transition-opacity`}
+      >
+        <Download className={size === "large" ? "w-5 h-5" : "w-4 h-4"} />
+        {item.file.label}
+      </a>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={onLockedClick}
+      className={`inline-flex items-center gap-2.5 ${accentBg} hover:opacity-90 text-secondary-foreground ${sizeClasses} shadow-md font-medium transition-opacity`}
+    >
+      <Lock className={size === "large" ? "w-5 h-5" : "w-4 h-4"} />
+      {item.file.label}
+    </button>
   );
 }
