@@ -7,6 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import LotusWatermark from "@/components/LotusWatermark";
 import DownloadGateDialog from "@/components/DownloadGateDialog";
+import BrandedVisual from "@/components/BrandedVisual";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { getProduct, type ProductItem, type ProductSection } from "@/data/products";
 
@@ -38,7 +39,9 @@ export default function ProductDetail() {
     }
   };
 
-  const heroThumbs = product.heroThumbnails ?? [];
+  // Hero now uses a styled BrandedVisual instead of PDF cover exports —
+  // those PDFs already appear on the feature/grid cards below, so duplicating them here
+  // (and on the listing card) was visually noisy.
 
   return (
     <div className="min-h-screen bg-background">
@@ -122,35 +125,13 @@ export default function ProductDetail() {
               </motion.p>
             </div>
 
-            {/* Hero thumbnails — diptych for 2+, single for 1, nothing for 0 */}
-            {heroThumbs.length >= 2 ? (
-              <motion.div
-                variants={fadeInUp}
-                className="relative h-[420px] md:h-[500px] hidden lg:block"
-              >
-                <div className="absolute top-4 left-0 w-[60%] rotate-[-4deg] shadow-2xl rounded-2xl overflow-hidden border-8 border-card">
-                  <img src={heroThumbs[0]} alt="" className="w-full h-auto" />
-                </div>
-                <div className="absolute bottom-0 right-0 w-[60%] rotate-[4deg] shadow-2xl rounded-2xl overflow-hidden border-8 border-card">
-                  <img src={heroThumbs[1]} alt="" className="w-full h-auto" />
-                </div>
-              </motion.div>
-            ) : heroThumbs.length === 1 ? (
-              <motion.div variants={fadeInUp} className="hidden lg:flex justify-center">
-                <div className="w-full max-w-md rounded-2xl overflow-hidden shadow-2xl border-8 border-card">
-                  <img src={heroThumbs[0]} alt="" className="w-full h-auto" />
-                </div>
-              </motion.div>
-            ) : null}
-
-            {/* Mobile: single stacked thumbnail */}
-            {heroThumbs.length > 0 && (
-              <motion.div variants={fadeInUp} className="lg:hidden">
-                <div className="rounded-2xl overflow-hidden shadow-xl border-4 border-card max-w-md mx-auto">
-                  <img src={heroThumbs[0]} alt="" className="w-full h-auto" />
-                </div>
-              </motion.div>
-            )}
+            {/* Hero visual — branded, no PDF page exports */}
+            <motion.div
+              variants={fadeInUp}
+              className="relative w-full max-w-md mx-auto lg:max-w-none aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl border-8 border-card"
+            >
+              <BrandedVisual slug={product.slug} size="hero" className="h-full w-full" />
+            </motion.div>
           </motion.div>
         </div>
       </section>

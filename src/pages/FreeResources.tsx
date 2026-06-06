@@ -18,6 +18,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import heroArches from "@/assets/toolkit-hero-arches.jpg";
 import { products, type Product } from "@/data/products";
+import BrandedVisual from "@/components/BrandedVisual";
 
 const FreeResources = () => {
   const [notifyOpen, setNotifyOpen] = useState(false);
@@ -141,17 +142,15 @@ function ProductCard({ product, onNotify }: { product: Product; onNotify: () => 
         isAvailable ? "hover:shadow-xl hover:border-secondary/30 hover:-translate-y-1.5" : ""
       }`}
     >
-      {/* Image */}
-      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
-        <img
-          src={product.thumbnailListing}
-          alt={product.title}
-          className={`w-full h-full object-cover transition-transform duration-500 ${
-            isAvailable ? "group-hover:scale-105" : ""
-          }`}
-        />
+      {/* Branded visual */}
+      <div
+        className={`relative aspect-[16/10] overflow-hidden transition-transform duration-500 ${
+          isAvailable ? "group-hover:scale-[1.02]" : ""
+        }`}
+      >
+        <BrandedVisual slug={product.slug} size="tile" className="h-full w-full" />
         <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
-          {product.badges.map((b) => {
+          {product.badges.slice(0, 2).map((b) => {
             const isFree = b === "Free";
             const isComingSoon = b === "Coming Soon";
             return (
@@ -159,10 +158,10 @@ function ProductCard({ product, onNotify }: { product: Product; onNotify: () => 
                 key={b}
                 className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
                   isFree
-                    ? "bg-secondary text-secondary-foreground"
+                    ? "bg-secondary text-secondary-foreground shadow-sm"
                     : isComingSoon
-                    ? "bg-foreground/70 text-background backdrop-blur-sm"
-                    : "bg-card/90 text-foreground backdrop-blur-sm"
+                    ? "bg-foreground/80 text-background backdrop-blur-sm"
+                    : "bg-card/90 text-foreground backdrop-blur-sm shadow-sm"
                 }`}
               >
                 {b}

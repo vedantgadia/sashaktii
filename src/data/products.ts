@@ -241,7 +241,7 @@ export const products: Product[] = [
             ],
             closing:
               "You do not need to feel calm to use this kit. You only need to open it.",
-            thumbnail: twwCard1,
+            // No thumbnail → renders the styled primary-green fallback panel
             file: {
               label: "Download the Main Kit",
               href: "/downloads/tww/tww-main-kit.pdf",
