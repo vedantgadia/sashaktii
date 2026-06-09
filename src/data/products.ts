@@ -46,6 +46,13 @@ export type ProductSection = {
   items: ProductItem[];
 };
 
+export type EditorialCoverContent = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  bullets: string[];
+};
+
 export type Product = {
   slug: string;
   status: "available" | "coming_soon";
@@ -57,6 +64,8 @@ export type Product = {
   thumbnailListing: string;
   heroThumbnails?: string[];
   badges: string[];
+  /** Short content used for the designed EditorialCover (hero + listing tile). */
+  cover: EditorialCoverContent;
   sections: ProductSection[];
 };
 
@@ -75,6 +84,16 @@ export const products: Product[] = [
     thumbnailListing: cbcPart1Thumb,
     heroThumbnails: [cbcPart1Thumb, cbcPart2Thumb],
     badges: ["Free", "2 Parts", "PDF Workbooks"],
+    cover: {
+      eyebrow: "Free Two-Part Toolkit",
+      title: "Connection Before Conception",
+      subtitle: "The IVF Couple Reset",
+      bullets: [
+        "Regulation Reset™",
+        "10-Minute Connection Ritual",
+        "Safer Words Guide · 2WW Support",
+      ],
+    },
     sections: [
       {
         id: "parts",
@@ -152,6 +171,16 @@ export const products: Product[] = [
     thumbnailListing: selfBlameThumb,
     heroThumbnails: [selfBlameThumb],
     badges: ["Free", "Worksheet", "14 Pages"],
+    cover: {
+      eyebrow: "Free 14-Page Worksheet",
+      title: "Self-Blame Release",
+      subtitle: "You Are Not the Problem.",
+      bullets: [
+        "Release guilt · soften shame",
+        "Body check-ins · reflection prompts",
+        "A grounding release ritual",
+      ],
+    },
     sections: [
       {
         id: "worksheet",
@@ -213,6 +242,16 @@ export const products: Product[] = [
     thumbnailListing: twwCard1,
     heroThumbnails: [twwCard1, twwCard3],
     badges: ["Free", "12-page Kit", "3 Bonus Cards", "3 Guided Audios"],
+    cover: {
+      eyebrow: "A SaShaktii Emotional Support Kit",
+      title: "The Two-Week Wait",
+      subtitle: "Emotional Survival Kit",
+      bullets: [
+        "12-page main kit",
+        "3 bonus cards · quick-reach tools",
+        "3 guided audios · nervous-system support",
+      ],
+    },
     sections: [
       // ---- Main Kit ----
       {

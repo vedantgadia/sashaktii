@@ -1,255 +1,371 @@
 import LotusWatermark from "@/components/LotusWatermark";
 
-type VariantConfig = {
-  bg: string;
-  blob1: string;
-  blob2: string;
-  blob3?: string;
-  caption: string;
-  captionColor: string;
-  lotusOpacity: string;
-  illustration: React.ReactNode;
-  isDark?: boolean;
-};
-
-/* ============ ILLUSTRATIONS ============ */
+/* ============================================================
+   ILLUSTRATIONS — richer SVGs, designed not just iconic
+   ============================================================ */
 
 const SpiralIllustration = () => (
-  <svg viewBox="0 0 200 200" className="w-2/5 h-auto" fill="none">
+  <svg viewBox="0 0 200 200" className="w-full h-full" fill="none">
+    <defs>
+      <linearGradient id="spiral-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor="hsl(var(--secondary))" stopOpacity="0.85" />
+        <stop offset="100%" stopColor="hsl(var(--secondary))" stopOpacity="0.35" />
+      </linearGradient>
+    </defs>
+    {/* Outer concentric guides */}
+    <circle cx="100" cy="100" r="78" stroke="hsl(var(--secondary))" strokeOpacity="0.1" strokeWidth="1" fill="none" />
+    <circle cx="100" cy="100" r="62" stroke="hsl(var(--secondary))" strokeOpacity="0.1" strokeWidth="1" fill="none" />
+    <circle cx="100" cy="100" r="46" stroke="hsl(var(--secondary))" strokeOpacity="0.1" strokeWidth="1" fill="none" />
+    {/* Spiral path */}
     <path
-      d="M100 100 m-4 0 a4 4 0 1 1 8 0 a4 4 0 1 1 -8 0
-         M100 100 m-14 -2 a14 14 0 1 1 28 2
-         M100 100 m-26 4 a26 26 0 1 1 52 -4
-         M100 100 m-40 -6 a40 40 0 1 1 80 6
-         M100 100 m-56 8 a56 56 0 1 1 112 -8"
-      stroke="currentColor"
-      strokeWidth="2.5"
+      d="M100 100 m0 0
+         a4 4 0 1 1 0.1 -0.1
+         M100 100
+         m-10 -2 a10 10 0 1 1 20 2
+         M100 100
+         m-22 4 a22 22 0 1 1 44 -4
+         M100 100
+         m-36 -6 a36 36 0 1 1 72 6
+         M100 100
+         m-52 8 a52 52 0 1 1 104 -8
+         M100 100
+         m-70 -10 a70 70 0 1 1 140 10"
+      stroke="url(#spiral-grad)"
+      strokeWidth="3"
       strokeLinecap="round"
-      className="text-secondary/80"
+      fill="none"
     />
+    {/* Center dot */}
+    <circle cx="100" cy="100" r="3" fill="hsl(var(--secondary))" />
   </svg>
 );
 
 const PartnerIllustration = () => (
-  <svg viewBox="0 0 200 200" className="w-3/5 h-auto">
-    <circle cx="80" cy="100" r="42" className="fill-secondary/40" />
-    <circle cx="120" cy="100" r="42" className="fill-primary/40" />
-    <circle cx="100" cy="100" r="22" className="fill-foreground/10" />
+  <svg viewBox="0 0 220 200" className="w-full h-full">
+    {/* Outer rings */}
+    <circle cx="80" cy="100" r="62" stroke="hsl(var(--secondary))" strokeOpacity="0.15" strokeWidth="1" fill="none" />
+    <circle cx="140" cy="100" r="62" stroke="hsl(var(--primary))" strokeOpacity="0.15" strokeWidth="1" fill="none" />
+    {/* Filled circles */}
+    <circle cx="80" cy="100" r="48" fill="hsl(var(--secondary))" fillOpacity="0.5" />
+    <circle cx="140" cy="100" r="48" fill="hsl(var(--primary))" fillOpacity="0.5" />
+    {/* Overlap mask */}
+    <ellipse cx="110" cy="100" rx="18" ry="36" fill="hsl(var(--foreground))" fillOpacity="0.12" />
+    {/* Tiny center hearts/dots */}
+    <circle cx="110" cy="100" r="4" fill="hsl(var(--foreground))" fillOpacity="0.6" />
   </svg>
 );
 
 const SunriseIllustration = () => (
-  <svg viewBox="0 0 200 160" className="w-3/5 h-auto" fill="none">
-    {/* sun */}
-    <circle cx="100" cy="90" r="32" className="fill-secondary/60" />
-    {/* rays */}
-    {[0, 30, 60, 90, 120, 150, 180].map((angle) => {
+  <svg viewBox="0 0 220 180" className="w-full h-full" fill="none">
+    {/* Sun */}
+    <circle cx="110" cy="105" r="34" fill="hsl(var(--secondary))" fillOpacity="0.7" />
+    <circle cx="110" cy="105" r="44" stroke="hsl(var(--secondary))" strokeOpacity="0.25" strokeWidth="1.5" fill="none" />
+    {/* Rays */}
+    {[10, 40, 70, 100, 130, 160, 190, 220, 250].map((angle, i) => {
       const rad = (angle * Math.PI) / 180;
-      const x1 = 100 + Math.cos(rad) * 42;
-      const y1 = 90 - Math.sin(rad) * 42;
-      const x2 = 100 + Math.cos(rad) * 56;
-      const y2 = 90 - Math.sin(rad) * 56;
+      const x1 = 110 + Math.cos(rad) * 50;
+      const y1 = 105 + Math.sin(rad) * 50;
+      const x2 = 110 + Math.cos(rad) * 64;
+      const y2 = 105 + Math.sin(rad) * 64;
       return (
         <line
-          key={angle}
+          key={i}
           x1={x1}
           y1={y1}
           x2={x2}
           y2={y2}
-          stroke="currentColor"
+          stroke="hsl(var(--secondary))"
+          strokeOpacity="0.6"
           strokeWidth="2.5"
           strokeLinecap="round"
-          className="text-secondary/70"
         />
       );
     })}
-    {/* horizon */}
-    <line
-      x1="20"
-      y1="130"
-      x2="180"
-      y2="130"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeDasharray="4 6"
-      className="text-foreground/30"
-    />
+    {/* Horizon line */}
+    <line x1="10" y1="148" x2="210" y2="148" stroke="hsl(var(--foreground))" strokeOpacity="0.3" strokeWidth="1.5" strokeDasharray="3 5" />
+    {/* Tiny ground hill */}
+    <path d="M0 160 Q60 145 110 160 T220 160 L220 180 L0 180 Z" fill="hsl(var(--primary))" fillOpacity="0.15" />
   </svg>
 );
 
-const WaveformIllustration = () => (
-  <svg viewBox="0 0 220 100" className="w-3/4 h-auto" fill="none">
-    <path
-      d="M0 50 L25 50 L32 30 L40 70 L48 18 L58 82 L66 35 L74 65 L82 48 L92 52 L104 28 L114 72 L124 40 L132 60 L142 48 L154 52 L166 35 L178 65 L188 50 L220 50"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="text-secondary"
-    />
-    <path
-      d="M0 50 L220 50"
-      stroke="currentColor"
-      strokeWidth="1"
-      strokeDasharray="2 4"
-      className="text-secondary/30"
-    />
-  </svg>
-);
+const WaveformIllustration = () => {
+  // Generate a sine-ish bar visualizer
+  const bars = Array.from({ length: 28 }, (_, i) => {
+    const t = i / 27;
+    // Two superimposed sines for organic feel
+    const h = 18 + Math.abs(Math.sin(t * Math.PI * 2.5)) * 32 + Math.abs(Math.cos(t * Math.PI * 5)) * 16;
+    return { x: 12 + i * 6.5, h };
+  });
+  return (
+    <svg viewBox="0 0 200 100" className="w-full h-full">
+      {bars.map((b, i) => (
+        <rect
+          key={i}
+          x={b.x}
+          y={50 - b.h / 2}
+          width="3.5"
+          height={b.h}
+          rx="2"
+          fill="hsl(var(--secondary))"
+          fillOpacity={0.55 + (i % 3) * 0.12}
+        />
+      ))}
+    </svg>
+  );
+};
 
 const MoonStarsIllustration = () => (
-  <svg viewBox="0 0 200 200" className="w-3/5 h-auto">
-    {/* crescent moon */}
-    <circle cx="105" cy="100" r="44" fill="#FEF9E7" />
-    <circle cx="120" cy="92" r="42" className="fill-primary" />
-    {/* stars */}
-    <circle cx="40" cy="55" r="2" fill="#FEF9E7" opacity="0.9" />
-    <circle cx="160" cy="40" r="1.5" fill="#FEF9E7" opacity="0.7" />
-    <circle cx="172" cy="140" r="2.5" fill="#FEF9E7" opacity="0.9" />
-    <circle cx="30" cy="150" r="1.5" fill="#FEF9E7" opacity="0.6" />
-    <circle cx="55" cy="170" r="1.2" fill="#FEF9E7" opacity="0.5" />
-    <circle cx="155" cy="170" r="1.5" fill="#FEF9E7" opacity="0.7" />
-    <circle cx="180" cy="80" r="1" fill="#FEF9E7" opacity="0.5" />
+  <svg viewBox="0 0 220 200" className="w-full h-full">
+    {/* Glow halo */}
+    <circle cx="115" cy="100" r="58" fill="#FBF7DA" fillOpacity="0.08" />
+    <circle cx="115" cy="100" r="50" fill="#FBF7DA" fillOpacity="0.12" />
+    {/* Crescent moon */}
+    <circle cx="110" cy="100" r="42" fill="#FBF5DC" />
+    <circle cx="125" cy="92" r="40" fill="hsl(var(--primary))" />
+    {/* Stars varied */}
+    <circle cx="40" cy="55" r="2" fill="#FBF7DA" />
+    <circle cx="180" cy="40" r="1.8" fill="#FBF7DA" fillOpacity="0.85" />
+    <circle cx="195" cy="135" r="2.6" fill="#FBF7DA" />
+    <circle cx="25" cy="150" r="1.5" fill="#FBF7DA" fillOpacity="0.7" />
+    <circle cx="60" cy="170" r="1.2" fill="#FBF7DA" fillOpacity="0.6" />
+    <circle cx="170" cy="170" r="1.7" fill="#FBF7DA" fillOpacity="0.85" />
+    <circle cx="200" cy="78" r="1" fill="#FBF7DA" fillOpacity="0.6" />
+    <circle cx="15" cy="100" r="1.5" fill="#FBF7DA" fillOpacity="0.5" />
+    {/* Sparkle stars (cross-shape) */}
+    <g transform="translate(50, 30)" stroke="#FBF7DA" strokeWidth="1" opacity="0.7">
+      <line x1="-4" y1="0" x2="4" y2="0" />
+      <line x1="0" y1="-4" x2="0" y2="4" />
+    </g>
+    <g transform="translate(190, 100)" stroke="#FBF7DA" strokeWidth="1" opacity="0.6">
+      <line x1="-3" y1="0" x2="3" y2="0" />
+      <line x1="0" y1="-3" x2="0" y2="3" />
+    </g>
   </svg>
 );
 
 const ButterflyIllustration = () => (
-  <svg viewBox="0 0 200 200" className="w-3/5 h-auto">
-    {/* body */}
-    <ellipse cx="100" cy="100" rx="3" ry="36" className="fill-foreground/60" />
-    {/* upper wings */}
-    <path
-      d="M97 80 Q60 50 45 90 Q50 105 97 95 Z"
-      className="fill-secondary/60"
-    />
-    <path
-      d="M103 80 Q140 50 155 90 Q150 105 103 95 Z"
-      className="fill-secondary/60"
-    />
-    {/* lower wings */}
-    <path
-      d="M97 105 Q70 130 70 145 Q90 135 100 120 Z"
-      className="fill-secondary/40"
-    />
-    <path
-      d="M103 105 Q130 130 130 145 Q110 135 100 120 Z"
-      className="fill-secondary/40"
-    />
-    {/* antennae */}
-    <path
-      d="M99 70 Q95 55 90 50"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      fill="none"
-      className="text-foreground/60"
-    />
-    <path
-      d="M101 70 Q105 55 110 50"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      fill="none"
-      className="text-foreground/60"
-    />
+  <svg viewBox="0 0 220 200" className="w-full h-full">
+    {/* Body */}
+    <ellipse cx="110" cy="100" rx="2.5" ry="42" fill="hsl(var(--foreground))" fillOpacity="0.65" />
+    {/* Upper wings */}
+    <path d="M107 80 Q60 40 35 80 Q40 110 107 100 Z" fill="hsl(var(--secondary))" fillOpacity="0.65" />
+    <path d="M113 80 Q160 40 185 80 Q180 110 113 100 Z" fill="hsl(var(--secondary))" fillOpacity="0.65" />
+    {/* Lower wings */}
+    <path d="M107 108 Q70 138 65 158 Q90 142 110 125 Z" fill="hsl(var(--secondary))" fillOpacity="0.45" />
+    <path d="M113 108 Q150 138 155 158 Q130 142 110 125 Z" fill="hsl(var(--secondary))" fillOpacity="0.45" />
+    {/* Wing details — small dots */}
+    <circle cx="65" cy="75" r="4" fill="hsl(var(--foreground))" fillOpacity="0.15" />
+    <circle cx="155" cy="75" r="4" fill="hsl(var(--foreground))" fillOpacity="0.15" />
+    <circle cx="50" cy="90" r="2.5" fill="hsl(var(--foreground))" fillOpacity="0.12" />
+    <circle cx="170" cy="90" r="2.5" fill="hsl(var(--foreground))" fillOpacity="0.12" />
+    {/* Antennae */}
+    <path d="M108 70 Q103 55 96 50" stroke="hsl(var(--foreground))" strokeOpacity="0.55" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+    <path d="M112 70 Q117 55 124 50" stroke="hsl(var(--foreground))" strokeOpacity="0.55" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+    <circle cx="96" cy="50" r="2" fill="hsl(var(--foreground))" fillOpacity="0.55" />
+    <circle cx="124" cy="50" r="2" fill="hsl(var(--foreground))" fillOpacity="0.55" />
   </svg>
 );
 
-/* ============ VARIANT THEMES ============ */
+/* ============================================================
+   VARIANT CONFIGS
+   ============================================================ */
+
+type VariantConfig = {
+  bg: string;
+  title: string;
+  subtitle: string;
+  topLabel: string;
+  illustration: React.ReactNode;
+  textColor: string;
+  topLabelColor: string;
+  subtitleColor: string;
+  accentBar: string;
+  isDark?: boolean;
+  brandColor: string;
+};
 
 const variants: Record<string, VariantConfig> = {
   "tww-card-spiral-reset": {
-    bg: "bg-gradient-to-br from-secondary/25 via-card to-secondary/10",
-    blob1: "bg-secondary/30",
-    blob2: "bg-secondary/15",
-    caption: "Pause · Breathe · Reset",
-    captionColor: "text-secondary",
-    lotusOpacity: "opacity-[0.06]",
+    bg: "bg-[#F4EFE6]",
+    title: "Spiral Reset",
+    subtitle: "When the spiral starts — reach for this.",
+    topLabel: "BONUS CARD 1 · QUICK-REACH",
     illustration: <SpiralIllustration />,
+    textColor: "text-foreground",
+    topLabelColor: "text-secondary",
+    subtitleColor: "text-foreground/70",
+    accentBar: "bg-secondary",
+    brandColor: "text-foreground/55",
   },
   "tww-card-partner-support": {
-    bg: "bg-gradient-to-br from-primary/20 via-card to-secondary/15",
-    blob1: "bg-primary/30",
-    blob2: "bg-secondary/25",
-    caption: "You · Together · Your Partner",
-    captionColor: "text-primary",
-    lotusOpacity: "opacity-[0.06]",
+    bg: "bg-[#EFF1EC]",
+    title: "Partner Support",
+    subtitle: "What helps. What doesn't. What to say.",
+    topLabel: "BONUS CARD 2 · FOR YOUR PARTNER",
     illustration: <PartnerIllustration />,
+    textColor: "text-foreground",
+    topLabelColor: "text-primary",
+    subtitleColor: "text-foreground/70",
+    accentBar: "bg-primary",
+    brandColor: "text-foreground/55",
   },
   "tww-card-day-you-find-out": {
-    bg: "bg-gradient-to-br from-secondary/20 via-card to-primary/10",
-    blob1: "bg-secondary/30",
-    blob2: "bg-primary/20",
-    caption: "One day · Not your whole story",
-    captionColor: "text-secondary",
-    lotusOpacity: "opacity-[0.06]",
+    bg: "bg-[#F5EBE6]",
+    title: "The Day You Find Out",
+    subtitle: "Before — read this. After — keep it close.",
+    topLabel: "BONUS CARD 3 · EMOTIONAL ANCHOR",
     illustration: <SunriseIllustration />,
+    textColor: "text-foreground",
+    topLabelColor: "text-secondary",
+    subtitleColor: "text-foreground/70",
+    accentBar: "bg-secondary",
+    brandColor: "text-foreground/55",
   },
   "tww-audio-panic-reset": {
-    bg: "bg-gradient-to-br from-secondary/22 via-card to-secondary/10",
-    blob1: "bg-secondary/35",
-    blob2: "bg-secondary/20",
-    caption: "Press play · 5 minutes",
-    captionColor: "text-secondary",
-    lotusOpacity: "opacity-[0.05]",
+    bg: "bg-gradient-to-br from-[#F4D9DD] via-[#F2E5DC] to-[#EED9C8]",
+    title: "5-Minute Panic Reset",
+    subtitle: "Press play. Five minutes. That is all.",
+    topLabel: "AUDIO 1 · REGULATION",
     illustration: <WaveformIllustration />,
+    textColor: "text-foreground",
+    topLabelColor: "text-secondary",
+    subtitleColor: "text-foreground/70",
+    accentBar: "bg-secondary",
+    brandColor: "text-foreground/55",
   },
   "tww-audio-night-calm": {
-    bg: "bg-gradient-to-br from-primary to-foreground",
-    blob1: "bg-primary/40",
-    blob2: "bg-foreground/30",
-    blob3: "bg-secondary/20",
-    caption: "For the night that feels too long",
-    captionColor: "text-primary-foreground/80",
-    lotusOpacity: "opacity-[0.04]",
+    bg: "bg-gradient-to-br from-[#1F3A33] via-[#234A41] to-[#0F2622]",
+    title: "Night Calm",
+    subtitle: "For when the night feels too long.",
+    topLabel: "AUDIO 2 · SLEEP INDUCTION",
     illustration: <MoonStarsIllustration />,
+    textColor: "text-primary-foreground",
+    topLabelColor: "text-primary-foreground/75",
+    subtitleColor: "text-primary-foreground/80",
+    accentBar: "bg-secondary/60",
     isDark: true,
+    brandColor: "text-primary-foreground/55",
   },
   "tww-audio-hope": {
-    bg: "bg-gradient-to-br from-secondary/18 via-card to-primary/12",
-    blob1: "bg-secondary/30",
-    blob2: "bg-primary/20",
-    caption: "Stay open · That is enough",
-    captionColor: "text-secondary",
-    lotusOpacity: "opacity-[0.06]",
+    bg: "bg-gradient-to-br from-[#F5DDDC] via-[#EFE3D6] to-[#E8DCC9]",
+    title: "Hope Without Pressure",
+    subtitle: "It asks you to stay open. That is enough.",
+    topLabel: "AUDIO 3 · BELIEF",
     illustration: <ButterflyIllustration />,
+    textColor: "text-foreground",
+    topLabelColor: "text-secondary",
+    subtitleColor: "text-foreground/70",
+    accentBar: "bg-secondary",
+    brandColor: "text-foreground/55",
   },
 };
+
+/* ============================================================
+   COMPONENT
+   ============================================================ */
 
 type Props = {
   variant: string;
+  orientation?: "portrait" | "landscape";
   className?: string;
 };
 
-export default function BrandedAssetCard({ variant, className = "" }: Props) {
-  const config = variants[variant];
-  if (!config) return null;
+export default function BrandedAssetCard({
+  variant,
+  orientation = "portrait",
+  className = "",
+}: Props) {
+  const cfg = variants[variant];
+  if (!cfg) return null;
 
+  if (orientation === "landscape") {
+    return (
+      <div className={`relative overflow-hidden rounded-2xl ${cfg.bg} ${className}`}>
+        {/* Left accent */}
+        <div className={`absolute left-0 top-0 bottom-0 w-1.5 ${cfg.accentBar}`} />
+
+        {/* Lotus very faint */}
+        <div className="absolute -bottom-12 -right-12 opacity-[0.05] pointer-events-none">
+          <LotusWatermark
+            className={`w-40 h-40 ${cfg.isDark ? "[&_*]:!text-primary-foreground" : ""}`}
+          />
+        </div>
+
+        <div className="relative grid grid-cols-[40%_60%] h-full">
+          {/* Left: illustration */}
+          <div className="relative flex items-center justify-center p-4">
+            <div className="w-full h-full max-w-[160px] max-h-[160px]">{cfg.illustration}</div>
+          </div>
+
+          {/* Right: text */}
+          <div className="relative pr-5 py-5 flex flex-col justify-between">
+            <div>
+              <p
+                className={`text-[9px] md:text-[10px] font-bold uppercase tracking-[0.18em] ${cfg.topLabelColor} mb-2`}
+              >
+                {cfg.topLabel}
+              </p>
+              <h3
+                className={`font-heading text-lg md:text-xl ${cfg.textColor} leading-tight mb-2`}
+              >
+                {cfg.title}
+              </h3>
+              <p
+                className={`text-[11px] md:text-xs font-heading italic ${cfg.subtitleColor} leading-snug`}
+              >
+                "{cfg.subtitle}"
+              </p>
+            </div>
+            <p
+              className={`text-[9px] italic ${cfg.brandColor} tracking-wide mt-3 font-heading`}
+            >
+              SaShaktii · Heal Within
+            </p>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Portrait
   return (
-    <div className={`relative overflow-hidden ${config.bg} ${className}`}>
-      {/* Decorative blobs */}
-      <div className={`absolute -top-12 -right-12 w-48 h-48 rounded-full ${config.blob1} blur-3xl`} />
-      <div className={`absolute -bottom-16 -left-10 w-56 h-56 rounded-full ${config.blob2} blur-3xl`} />
-      {config.blob3 && (
-        <div className={`absolute top-1/3 right-1/4 w-32 h-32 rounded-full ${config.blob3} blur-2xl`} />
-      )}
+    <div className={`relative overflow-hidden rounded-2xl ${cfg.bg} ${className} flex flex-col`}>
+      {/* Top accent */}
+      <div className={`h-1.5 ${cfg.accentBar}`} />
 
-      {/* Lotus watermark */}
-      <div
-        className={`absolute inset-0 flex items-center justify-center ${config.lotusOpacity} pointer-events-none`}
-      >
-        <LotusWatermark className={`w-[55%] h-auto max-w-[240px] ${config.isDark ? "[&_*]:!text-primary-foreground" : ""}`} />
+      {/* Lotus faint */}
+      <div className="absolute bottom-0 right-0 opacity-[0.05] pointer-events-none translate-x-1/4 translate-y-1/4">
+        <LotusWatermark
+          className={`w-40 h-40 ${cfg.isDark ? "[&_*]:!text-primary-foreground" : ""}`}
+        />
       </div>
 
-      {/* Center illustration */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        {config.illustration}
-      </div>
-
-      {/* Caption pinned to bottom */}
-      <div className="absolute bottom-4 left-0 right-0 px-4 text-center">
+      {/* Top label */}
+      <div className="px-5 pt-5">
         <p
-          className={`text-[10px] md:text-[11px] font-semibold uppercase tracking-[0.22em] ${config.captionColor}`}
+          className={`text-[9px] md:text-[10px] font-bold uppercase tracking-[0.18em] ${cfg.topLabelColor}`}
         >
-          {config.caption}
+          {cfg.topLabel}
+        </p>
+      </div>
+
+      {/* Illustration */}
+      <div className="flex-1 flex items-center justify-center px-4 py-2 min-h-[120px]">
+        <div className="w-full max-w-[180px] aspect-square">{cfg.illustration}</div>
+      </div>
+
+      {/* Title + subtitle pinned to bottom */}
+      <div className="px-5 pb-5">
+        <h3 className={`font-heading text-base md:text-lg ${cfg.textColor} leading-tight mb-1.5`}>
+          {cfg.title}
+        </h3>
+        <p
+          className={`text-[10px] md:text-[11px] font-heading italic ${cfg.subtitleColor} leading-snug mb-3`}
+        >
+          "{cfg.subtitle}"
+        </p>
+        <p className={`text-[9px] italic ${cfg.brandColor} tracking-wide font-heading`}>
+          SaShaktii · Heal Within
         </p>
       </div>
     </div>

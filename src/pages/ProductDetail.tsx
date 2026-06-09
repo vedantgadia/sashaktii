@@ -7,7 +7,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import LotusWatermark from "@/components/LotusWatermark";
 import DownloadGateDialog from "@/components/DownloadGateDialog";
-import BrandedVisual from "@/components/BrandedVisual";
+import EditorialCover from "@/components/EditorialCover";
 import BrandedAssetCard from "@/components/BrandedAssetCard";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { getProduct, type ProductItem, type ProductSection } from "@/data/products";
@@ -40,9 +40,7 @@ export default function ProductDetail() {
     }
   };
 
-  // Hero now uses a styled BrandedVisual instead of PDF cover exports —
-  // those PDFs already appear on the feature/grid cards below, so duplicating them here
-  // (and on the listing card) was visually noisy.
+  // Hero uses the designed EditorialCover (cream bg, serif title, lotus, brand mark).
 
   return (
     <div className="min-h-screen bg-background">
@@ -126,12 +124,16 @@ export default function ProductDetail() {
               </motion.p>
             </div>
 
-            {/* Hero visual — branded, no PDF page exports */}
-            <motion.div
-              variants={fadeInUp}
-              className="relative w-full max-w-md mx-auto lg:max-w-none aspect-[4/5] rounded-[2rem] overflow-hidden shadow-2xl border-8 border-card"
-            >
-              <BrandedVisual slug={product.slug} size="hero" className="h-full w-full" />
+            {/* Hero visual — designed editorial cover */}
+            <motion.div variants={fadeInUp} className="w-full max-w-md mx-auto lg:max-w-none">
+              <EditorialCover
+                variant={product.slug}
+                eyebrow={product.cover.eyebrow}
+                title={product.cover.title}
+                subtitle={product.cover.subtitle}
+                bullets={product.cover.bullets}
+                className="aspect-[3/4]"
+              />
             </motion.div>
           </motion.div>
         </div>
@@ -319,18 +321,27 @@ function SectionRenderer({
               />
             ))}
           </div>
-        ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-            {section.items.map((item, i) => (
-              <GridCard
-                key={i}
-                item={item}
-                unlocked={unlocked}
-                onLockedClick={onLockedClick}
-              />
-            ))}
-          </div>
-        )}
+        ) : (() => {
+            // Audios (items with duration) use landscape thumbnails in 2-col;
+            // bonus cards stay portrait in 3-col.
+            const isAudioSection = section.items.every((it) => !!it.duration);
+            const gridClass = isAudioSection
+              ? "grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7"
+              : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7";
+            return (
+              <div className={gridClass}>
+                {section.items.map((item, i) => (
+                  <GridCard
+                    key={i}
+                    item={item}
+                    orientation={isAudioSection ? "landscape" : "portrait"}
+                    unlocked={unlocked}
+                    onLockedClick={onLockedClick}
+                  />
+                ))}
+              </div>
+            );
+          })()}
       </div>
     </section>
   );
@@ -474,16 +485,19 @@ function FeatureCard({
 
 function GridCard({
   item,
+  orientation = "portrait",
   unlocked,
   onLockedClick,
 }: {
   item: ProductItem;
+  orientation?: "portrait" | "landscape";
   unlocked: boolean;
   onLockedClick: (e: React.MouseEvent) => void;
 }) {
   const accent = item.accent ?? "secondary";
   const accentText = accent === "secondary" ? "text-secondary" : "text-primary";
   const isAudio = item.duration !== undefined;
+  const aspectClass = orientation === "landscape" ? "aspect-[5/3]" : "aspect-[4/5]";
 
   return (
     <motion.div
@@ -494,9 +508,13 @@ function GridCard({
       className="group bg-card rounded-3xl overflow-hidden border border-border/40 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col"
     >
       {(item.assetVariant || item.thumbnail) && (
-        <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+        <div className={`relative ${aspectClass} overflow-hidden bg-muted`}>
           {item.assetVariant ? (
-            <BrandedAssetCard variant={item.assetVariant} className="absolute inset-0" />
+            <BrandedAssetCard
+              variant={item.assetVariant}
+              orientation={orientation}
+              className="absolute inset-0"
+            />
           ) : (
             <img
               src={item.thumbnail}

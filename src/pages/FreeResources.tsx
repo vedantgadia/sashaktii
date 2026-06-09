@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, ArrowRight, Heart, Send, Lock, Headphones, Clock, Download } from "lucide-react";
+import { Sparkles, ArrowRight, Heart, Send, Lock, Headphones, Download } from "lucide-react";
 import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import {
@@ -18,7 +18,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import heroArches from "@/assets/toolkit-hero-arches.jpg";
 import { products, type Product, type ProductItem, getStandaloneAudios } from "@/data/products";
-import BrandedVisual from "@/components/BrandedVisual";
+import EditorialCover from "@/components/EditorialCover";
 import BrandedAssetCard from "@/components/BrandedAssetCard";
 import DownloadGateDialog from "@/components/DownloadGateDialog";
 
@@ -237,47 +237,31 @@ function ProductCard({ product, onNotify }: { product: Product; onNotify: () => 
         isAvailable ? "hover:shadow-xl hover:border-secondary/30 hover:-translate-y-1.5" : ""
       }`}
     >
-      {/* Branded visual */}
+      {/* Editorial cover */}
       <div
-        className={`relative aspect-[16/10] overflow-hidden transition-transform duration-500 ${
+        className={`relative transition-transform duration-500 ${
           isAvailable ? "group-hover:scale-[1.02]" : ""
         }`}
       >
-        <BrandedVisual slug={product.slug} size="tile" className="h-full w-full" />
-        <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
-          {product.badges.slice(0, 2).map((b) => {
-            const isFree = b === "Free";
-            const isComingSoon = b === "Coming Soon";
-            return (
-              <span
-                key={b}
-                className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                  isFree
-                    ? "bg-secondary text-secondary-foreground shadow-sm"
-                    : isComingSoon
-                    ? "bg-foreground/80 text-background backdrop-blur-sm"
-                    : "bg-card/90 text-foreground backdrop-blur-sm shadow-sm"
-                }`}
-              >
-                {b}
-              </span>
-            );
-          })}
-        </div>
+        <EditorialCover
+          variant={product.slug}
+          eyebrow={product.cover.eyebrow}
+          title={product.cover.title}
+          subtitle={product.cover.subtitle}
+          bullets={product.cover.bullets}
+          compact
+          className="aspect-[3/4]"
+        />
       </div>
 
       {/* Body */}
-      <div className="p-7 flex-1 flex flex-col">
-        <h3 className="text-xl md:text-2xl font-heading font-semibold text-foreground mb-2 leading-tight">
-          {product.title}
-        </h3>
-        <p className="text-sm font-heading italic text-secondary mb-4">{product.tagline}</p>
-        <p className="text-muted-foreground leading-relaxed text-sm mb-6 flex-1">
+      <div className="px-6 pt-5 pb-6 flex-1 flex flex-col">
+        <p className="text-muted-foreground leading-relaxed text-sm mb-5 flex-1">
           {product.oneLiner}
         </p>
 
         {isAvailable ? (
-          <div className="inline-flex items-center text-foreground font-semibold text-sm">
+          <div className="inline-flex items-center text-secondary font-semibold text-sm">
             Explore the toolkit{" "}
             <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
           </div>
@@ -415,18 +399,22 @@ function AudioTile({
   parentSlug: string;
 }) {
   if (!item.file) return null;
-  const accent = item.accent ?? "primary";
-  const accentBg = accent === "primary" ? "bg-primary" : "bg-secondary";
+  const accent = item.accent ?? "secondary";
+  const accentBg = accent === "secondary" ? "bg-secondary" : "bg-primary";
 
   return (
     <motion.div
       variants={fadeInUp}
       className="group bg-card rounded-3xl overflow-hidden border border-border/40 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
     >
-      {/* Thumbnail */}
-      <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+      {/* Landscape thumbnail */}
+      <div className="relative aspect-[5/3] overflow-hidden bg-muted">
         {item.assetVariant ? (
-          <BrandedAssetCard variant={item.assetVariant} className="absolute inset-0" />
+          <BrandedAssetCard
+            variant={item.assetVariant}
+            orientation="landscape"
+            className="absolute inset-0"
+          />
         ) : item.thumbnail ? (
           <img
             src={item.thumbnail}
@@ -434,38 +422,19 @@ function AudioTile({
             className="w-full h-full object-cover"
           />
         ) : null}
-        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-          <span className="px-2.5 py-1 rounded-full bg-card/90 text-foreground text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm shadow-sm flex items-center gap-1">
-            <Headphones className="w-3 h-3" /> Audio
-          </span>
-        </div>
-        {item.duration && (
-          <span className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-foreground/80 text-background text-[10px] font-semibold tracking-wide backdrop-blur-sm">
-            <Clock className="w-3 h-3" /> {item.duration}
-          </span>
-        )}
       </div>
 
       {/* Body */}
-      <div className="p-6 flex-1 flex flex-col">
-        {item.badgeLabel && (
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-2">
-            {item.badgeLabel}
-          </p>
-        )}
-        <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-2 leading-tight">
-          {item.title}
-        </h3>
-        {item.oneLiner && (
-          <p className="text-sm font-heading italic text-secondary leading-snug mb-4 line-clamp-3">
-            {item.oneLiner}
-          </p>
-        )}
+      <div className="p-5 md:p-6 flex-1 flex flex-col">
         {item.whenToUseInline && (
-          <p className="text-xs text-muted-foreground leading-relaxed mb-5 line-clamp-2">
-            <span className="font-semibold uppercase tracking-wider text-foreground/70">Use when:</span>{" "}
-            {item.whenToUseInline}
-          </p>
+          <div className="rounded-xl bg-muted/50 border border-border/30 px-3 py-2 mb-4">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/70 mb-1">
+              Use when
+            </p>
+            <p className="text-xs text-muted-foreground leading-relaxed">
+              {item.whenToUseInline}
+            </p>
+          </div>
         )}
 
         <div className="mt-auto">
@@ -489,7 +458,13 @@ function AudioTile({
             </button>
           )}
           <p className="text-[10px] text-muted-foreground text-center mt-2.5">
-            Part of the <Link to={`/free-resources/${parentSlug}`} className="text-secondary hover:underline">Two-Week Wait Kit</Link>
+            Part of the{" "}
+            <Link
+              to={`/free-resources/${parentSlug}`}
+              className="text-secondary hover:underline"
+            >
+              Two-Week Wait Kit
+            </Link>
           </p>
         </div>
       </div>
