@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, ArrowRight, Heart, Send, Lock } from "lucide-react";
+import { Sparkles, ArrowRight, Heart, Send, Lock, Headphones, Clock, Download } from "lucide-react";
 import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,16 +17,45 @@ import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import heroArches from "@/assets/toolkit-hero-arches.jpg";
-import { products, type Product } from "@/data/products";
+import { products, type Product, type ProductItem, getStandaloneAudios } from "@/data/products";
 import BrandedVisual from "@/components/BrandedVisual";
+import BrandedAssetCard from "@/components/BrandedAssetCard";
+import DownloadGateDialog from "@/components/DownloadGateDialog";
 
 const FreeResources = () => {
   const [notifyOpen, setNotifyOpen] = useState(false);
   const [notifyProduct, setNotifyProduct] = useState<Product | null>(null);
+  const [gateOpen, setGateOpen] = useState(false);
+  const [gateContext, setGateContext] = useState<{ slug: string; title: string } | null>(null);
+  const [unlockedSlugs, setUnlockedSlugs] = useState<Set<string>>(new Set());
+
+  const audios = getStandaloneAudios();
+
+  // Hydrate unlocked state from sessionStorage on mount
+  useEffect(() => {
+    const next = new Set<string>();
+    products.forEach((p) => {
+      if (sessionStorage.getItem(`unlocked_${p.slug}`) === "true") next.add(p.slug);
+    });
+    setUnlockedSlugs(next);
+  }, []);
 
   const openNotifyFor = (product: Product) => {
     setNotifyProduct(product);
     setNotifyOpen(true);
+  };
+
+  const openGateFor = (slug: string, title: string) => {
+    setGateContext({ slug, title });
+    setGateOpen(true);
+  };
+
+  const markUnlocked = (slug: string) => {
+    setUnlockedSlugs((prev) => {
+      const next = new Set(prev);
+      next.add(slug);
+      return next;
+    });
   };
 
   return (
@@ -121,11 +150,77 @@ const FreeResources = () => {
         </div>
       </section>
 
+      {/* ===== QUICK AUDIOS ===== */}
+      {audios.length > 0 && (
+        <section className="py-16 md:py-20 px-4 bg-muted relative overflow-hidden">
+          <div className="absolute top-0 left-0 opacity-[0.04] pointer-events-none -translate-x-1/4 -translate-y-1/4">
+            <LotusWatermark className="w-[500px] h-[500px]" />
+          </div>
+          <div className="container mx-auto max-w-6xl relative z-10">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="text-center mb-12"
+            >
+              <motion.p
+                variants={fadeInUp}
+                className="text-xs font-semibold text-primary tracking-[0.3em] uppercase mb-4 flex items-center justify-center gap-2"
+              >
+                <Headphones className="w-4 h-4" /> Guided Audios
+              </motion.p>
+              <motion.h2
+                variants={fadeInUp}
+                className="text-3xl md:text-5xl font-heading text-foreground mb-4 leading-tight tracking-tight text-balance"
+              >
+                Press play when{" "}
+                <span className="italic text-secondary whitespace-nowrap">words are too much.</span>
+              </motion.h2>
+              <motion.p
+                variants={fadeInUp}
+                className="text-muted-foreground max-w-xl mx-auto text-base md:text-lg"
+              >
+                Language-based inductions for the hardest moments — download any of them on their own.
+              </motion.p>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={stagger}
+              className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-7"
+            >
+              {audios.map(({ item, parentSlug, parentTitle }) => (
+                <AudioTile
+                  key={item.title}
+                  item={item}
+                  unlocked={unlockedSlugs.has(parentSlug)}
+                  onLockedClick={() => openGateFor(parentSlug, parentTitle)}
+                  parentSlug={parentSlug}
+                />
+              ))}
+            </motion.div>
+          </div>
+        </section>
+      )}
+
       <NotifyMeDialog
         open={notifyOpen}
         onOpenChange={setNotifyOpen}
         product={notifyProduct}
       />
+
+      {gateContext && (
+        <DownloadGateDialog
+          open={gateOpen}
+          onOpenChange={setGateOpen}
+          productSlug={gateContext.slug}
+          productTitle={gateContext.title}
+          onUnlock={() => markUnlocked(gateContext.slug)}
+        />
+      )}
 
       <Footer />
     </div>
@@ -305,6 +400,100 @@ function NotifyMeDialog({
         </div>
       </DialogContent>
     </Dialog>
+  );
+}
+
+function AudioTile({
+  item,
+  unlocked,
+  onLockedClick,
+  parentSlug,
+}: {
+  item: ProductItem;
+  unlocked: boolean;
+  onLockedClick: () => void;
+  parentSlug: string;
+}) {
+  if (!item.file) return null;
+  const accent = item.accent ?? "primary";
+  const accentBg = accent === "primary" ? "bg-primary" : "bg-secondary";
+
+  return (
+    <motion.div
+      variants={fadeInUp}
+      className="group bg-card rounded-3xl overflow-hidden border border-border/40 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
+    >
+      {/* Thumbnail */}
+      <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+        {item.assetVariant ? (
+          <BrandedAssetCard variant={item.assetVariant} className="absolute inset-0" />
+        ) : item.thumbnail ? (
+          <img
+            src={item.thumbnail}
+            alt={item.title}
+            className="w-full h-full object-cover"
+          />
+        ) : null}
+        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+          <span className="px-2.5 py-1 rounded-full bg-card/90 text-foreground text-[10px] font-bold uppercase tracking-wider backdrop-blur-sm shadow-sm flex items-center gap-1">
+            <Headphones className="w-3 h-3" /> Audio
+          </span>
+        </div>
+        {item.duration && (
+          <span className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-foreground/80 text-background text-[10px] font-semibold tracking-wide backdrop-blur-sm">
+            <Clock className="w-3 h-3" /> {item.duration}
+          </span>
+        )}
+      </div>
+
+      {/* Body */}
+      <div className="p-6 flex-1 flex flex-col">
+        {item.badgeLabel && (
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-primary mb-2">
+            {item.badgeLabel}
+          </p>
+        )}
+        <h3 className="text-lg md:text-xl font-heading font-semibold text-foreground mb-2 leading-tight">
+          {item.title}
+        </h3>
+        {item.oneLiner && (
+          <p className="text-sm font-heading italic text-secondary leading-snug mb-4 line-clamp-3">
+            {item.oneLiner}
+          </p>
+        )}
+        {item.whenToUseInline && (
+          <p className="text-xs text-muted-foreground leading-relaxed mb-5 line-clamp-2">
+            <span className="font-semibold uppercase tracking-wider text-foreground/70">Use when:</span>{" "}
+            {item.whenToUseInline}
+          </p>
+        )}
+
+        <div className="mt-auto">
+          {unlocked ? (
+            <a
+              href={item.file.href}
+              download
+              className={`inline-flex w-full items-center justify-center gap-2 ${accentBg} hover:opacity-90 text-secondary-foreground text-sm px-5 py-3 rounded-full shadow-md font-medium transition-opacity`}
+            >
+              <Download className="w-4 h-4" />
+              Download Audio
+            </a>
+          ) : (
+            <button
+              type="button"
+              onClick={onLockedClick}
+              className={`inline-flex w-full items-center justify-center gap-2 ${accentBg} hover:opacity-90 text-secondary-foreground text-sm px-5 py-3 rounded-full shadow-md font-medium transition-opacity`}
+            >
+              <Lock className="w-4 h-4" />
+              Download Audio
+            </button>
+          )}
+          <p className="text-[10px] text-muted-foreground text-center mt-2.5">
+            Part of the <Link to={`/free-resources/${parentSlug}`} className="text-secondary hover:underline">Two-Week Wait Kit</Link>
+          </p>
+        </div>
+      </div>
+    </motion.div>
   );
 }
 

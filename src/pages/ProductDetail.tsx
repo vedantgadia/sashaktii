@@ -8,6 +8,7 @@ import Footer from "@/components/layout/Footer";
 import LotusWatermark from "@/components/LotusWatermark";
 import DownloadGateDialog from "@/components/DownloadGateDialog";
 import BrandedVisual from "@/components/BrandedVisual";
+import BrandedAssetCard from "@/components/BrandedAssetCard";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { getProduct, type ProductItem, type ProductSection } from "@/data/products";
 
@@ -492,13 +493,17 @@ function GridCard({
       transition={{ duration: 0.5 }}
       className="group bg-card rounded-3xl overflow-hidden border border-border/40 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col"
     >
-      {item.thumbnail && (
+      {(item.assetVariant || item.thumbnail) && (
         <div className="relative aspect-[4/5] overflow-hidden bg-muted">
-          <img
-            src={item.thumbnail}
-            alt={item.title}
-            className="w-full h-full object-cover"
-          />
+          {item.assetVariant ? (
+            <BrandedAssetCard variant={item.assetVariant} className="absolute inset-0" />
+          ) : (
+            <img
+              src={item.thumbnail}
+              alt={item.title}
+              className="w-full h-full object-cover"
+            />
+          )}
           {item.duration && (
             <span className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-foreground/80 text-background text-[10px] font-semibold tracking-wide backdrop-blur-sm">
               <Clock className="w-3 h-3" /> {item.duration}

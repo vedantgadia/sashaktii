@@ -28,6 +28,8 @@ export type ProductItem = {
   whenToUseInline?: string;
   closing?: string;
   thumbnail?: string;
+  /** When set, renders a themed BrandedAssetCard instead of a thumbnail image. */
+  assetVariant?: string;
   file?: ProductFile;
   accent?: "secondary" | "primary";
   available?: boolean;
@@ -269,7 +271,7 @@ export const products: Product[] = [
             body: "Five steps that speak to the nervous system before the thinking mind can spiral further. Designed for the exact moment when everything is rising at once and you need something that cuts through the noise fast.",
             whenToUseInline:
               "Mid symptom-checking, in a panic, or caught in a what-if loop. Three minutes.",
-            thumbnail: twwCard1,
+            assetVariant: "tww-card-spiral-reset",
             file: {
               label: "Download Card 1",
               href: "/downloads/tww/tww-card1-spiral-reset.pdf",
@@ -286,7 +288,7 @@ export const products: Product[] = [
             body: "Closes the gap between a partner who loves you and a partner who knows what to do. Honest, specific, kind. Written for the person who wants to show up but does not know how.",
             whenToUseInline:
               "When you feel alone in the wait even though your partner is right there.",
-            thumbnail: twwCard2,
+            assetVariant: "tww-card-partner-support",
             file: {
               label: "Download Card 2",
               href: "/downloads/tww/tww-card2-partner-support.pdf",
@@ -302,7 +304,7 @@ export const products: Product[] = [
             body: "Helps you arrive at the biggest single day of the journey with an emotional plan — not for the result, but for yourself. Who you tell first. How you protect your space. How to remember that this day is one day — not your whole story.",
             whenToUseInline:
               "24 to 48 hours before the day you find out. Read it tonight. Keep it close tomorrow.",
-            thumbnail: twwCard3,
+            assetVariant: "tww-card-day-you-find-out",
             file: {
               label: "Download Card 3",
               href: "/downloads/tww/tww-card3-day-you-find-out.pdf",
@@ -331,11 +333,15 @@ export const products: Product[] = [
             body: "Meets you exactly where you are — mid-spiral, mid symptom-check, mid what-if — and walks your nervous system back to steadiness without asking you to perform calm you do not have.",
             whenToUseInline:
               "Panic rises suddenly. Press play before the spiral peaks — not after.",
-            thumbnail: twwAudio1,
+            assetVariant: "tww-audio-panic-reset",
             duration: "≈ 5 min",
-            accent: "primary",
-            available: false,
-            comingSoonNote: "Audio recording coming soon",
+            file: {
+              label: "Download Audio 1",
+              href: "/downloads/tww/tww-audio1-panic-reset.m4a",
+              type: "audio",
+            },
+            accent: "secondary",
+            available: true,
           },
           {
             badgeLabel: "AUDIO 2 · SLEEP INDUCTION",
@@ -344,11 +350,15 @@ export const products: Product[] = [
             body: "A genuine sleep induction built on leaf-and-floating imagery — language that speaks to the part of the system that already knows how to drift. There is nothing to try.",
             whenToUseInline:
               "You cannot fall asleep. You wake at 2am. Press play lying down, phone face-down after.",
-            thumbnail: twwAudio2,
+            assetVariant: "tww-audio-night-calm",
             duration: "≈ 12 min",
-            accent: "secondary",
-            available: false,
-            comingSoonNote: "Audio recording coming soon",
+            file: {
+              label: "Download Audio 2",
+              href: "/downloads/tww/tww-audio2-night-calm.m4a",
+              type: "audio",
+            },
+            accent: "primary",
+            available: true,
           },
           {
             badgeLabel: "AUDIO 3 · BELIEF INSTALLATION",
@@ -358,11 +368,15 @@ export const products: Product[] = [
             body: "Does not ask her to believe things will go a certain way. Creates space for fear and hope to coexist — without one cancelling the other.",
             whenToUseInline:
               "Hope feels too dangerous to hold. When positivity feels false and you do not want to perform it.",
-            thumbnail: twwAudio3,
+            assetVariant: "tww-audio-hope",
             duration: "≈ 15 min",
-            accent: "primary",
-            available: false,
-            comingSoonNote: "Audio recording coming soon",
+            file: {
+              label: "Download Audio 3",
+              href: "/downloads/tww/tww-audio3-hope-without-pressure.m4a",
+              type: "audio",
+            },
+            accent: "secondary",
+            available: true,
           },
         ],
       },
@@ -371,3 +385,22 @@ export const products: Product[] = [
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+
+/**
+ * Standalone audio tiles shown on the listing page so users can grab a single
+ * audio without entering the parent product page. Sourced from TWW so there's
+ * a single source of truth — edit there and these update automatically.
+ */
+export const getStandaloneAudios = () => {
+  const tww = getProduct("two-week-wait");
+  if (!tww) return [];
+  const audioSection = tww.sections.find((s) => s.id === "audios");
+  if (!audioSection) return [];
+  return audioSection.items
+    .filter((it) => it.available && it.file)
+    .map((it) => ({
+      item: it,
+      parentSlug: tww.slug,
+      parentTitle: tww.title,
+    }));
+};
