@@ -91,7 +91,7 @@ export const products: Product[] = [
       bullets: [
         "Regulation Reset™",
         "10-Minute Connection Ritual",
-        "Safer Words Guide · 2WW Support",
+        "Safer Words & 2WW Support",
       ],
     },
     sections: [
@@ -176,8 +176,8 @@ export const products: Product[] = [
       title: "Self-Blame Release",
       subtitle: "You Are Not the Problem.",
       bullets: [
-        "Release guilt · soften shame",
-        "Body check-ins · reflection prompts",
+        "Release guilt & shame",
+        "Body check-ins & prompts",
         "A grounding release ritual",
       ],
     },
@@ -243,13 +243,13 @@ export const products: Product[] = [
     heroThumbnails: [twwCard1, twwCard3],
     badges: ["Free", "12-page Kit", "3 Bonus Cards", "3 Guided Audios"],
     cover: {
-      eyebrow: "A SaShaktii Emotional Support Kit",
+      eyebrow: "Emotional Support Kit",
       title: "The Two-Week Wait",
       subtitle: "Emotional Survival Kit",
       bullets: [
-        "12-page main kit",
-        "3 bonus cards · quick-reach tools",
-        "3 guided audios · nervous-system support",
+        "12-Page Main Kit",
+        "3 Bonus Cards",
+        "3 Guided Audios",
       ],
     },
     sections: [

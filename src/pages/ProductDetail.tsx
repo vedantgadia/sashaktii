@@ -125,7 +125,7 @@ export default function ProductDetail() {
             </div>
 
             {/* Hero visual — designed editorial cover */}
-            <motion.div variants={fadeInUp} className="w-full max-w-md mx-auto lg:max-w-none">
+            <motion.div variants={fadeInUp} className="w-full max-w-sm mx-auto lg:max-w-md lg:ml-auto">
               <EditorialCover
                 variant={product.slug}
                 eyebrow={product.cover.eyebrow}
@@ -322,14 +322,11 @@ function SectionRenderer({
             ))}
           </div>
         ) : (() => {
-            // Audios (items with duration) use landscape thumbnails in 2-col;
-            // bonus cards stay portrait in 3-col.
+            // Both bonus cards and audios sit in a uniform 3-col grid.
+            // Audios use landscape thumbnails; bonus cards use compact square thumbnails.
             const isAudioSection = section.items.every((it) => !!it.duration);
-            const gridClass = isAudioSection
-              ? "grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-7"
-              : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7";
             return (
-              <div className={gridClass}>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
                 {section.items.map((item, i) => (
                   <GridCard
                     key={i}
@@ -497,7 +494,7 @@ function GridCard({
   const accent = item.accent ?? "secondary";
   const accentText = accent === "secondary" ? "text-secondary" : "text-primary";
   const isAudio = item.duration !== undefined;
-  const aspectClass = orientation === "landscape" ? "aspect-[5/3]" : "aspect-[4/5]";
+  const aspectClass = orientation === "landscape" ? "aspect-[5/3]" : "aspect-square";
 
   return (
     <motion.div

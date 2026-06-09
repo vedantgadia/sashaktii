@@ -41,17 +41,67 @@ const SpiralIllustration = () => (
 );
 
 const PartnerIllustration = () => (
-  <svg viewBox="0 0 220 200" className="w-full h-full">
-    {/* Outer rings */}
-    <circle cx="80" cy="100" r="62" stroke="hsl(var(--secondary))" strokeOpacity="0.15" strokeWidth="1" fill="none" />
-    <circle cx="140" cy="100" r="62" stroke="hsl(var(--primary))" strokeOpacity="0.15" strokeWidth="1" fill="none" />
-    {/* Filled circles */}
-    <circle cx="80" cy="100" r="48" fill="hsl(var(--secondary))" fillOpacity="0.5" />
-    <circle cx="140" cy="100" r="48" fill="hsl(var(--primary))" fillOpacity="0.5" />
-    {/* Overlap mask */}
-    <ellipse cx="110" cy="100" rx="18" ry="36" fill="hsl(var(--foreground))" fillOpacity="0.12" />
-    {/* Tiny center hearts/dots */}
-    <circle cx="110" cy="100" r="4" fill="hsl(var(--foreground))" fillOpacity="0.6" />
+  <svg viewBox="0 0 220 180" className="w-full h-full">
+    {/* Single nurturing stem */}
+    <path
+      d="M110 170 L110 90"
+      stroke="hsl(var(--foreground))"
+      strokeOpacity="0.5"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+    />
+    {/* Stem curving to left leaf */}
+    <path
+      d="M110 110 Q90 100 75 88"
+      stroke="hsl(var(--foreground))"
+      strokeOpacity="0.5"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      fill="none"
+    />
+    {/* Stem curving to right leaf */}
+    <path
+      d="M110 110 Q130 100 145 88"
+      stroke="hsl(var(--foreground))"
+      strokeOpacity="0.5"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      fill="none"
+    />
+    {/* Left leaf (pink) */}
+    <path
+      d="M75 88 Q50 60 30 65 Q40 90 75 88 Z"
+      fill="hsl(var(--secondary))"
+      fillOpacity="0.65"
+    />
+    {/* Left leaf vein */}
+    <path
+      d="M75 88 Q55 78 40 70"
+      stroke="hsl(var(--foreground))"
+      strokeOpacity="0.25"
+      strokeWidth="0.8"
+      fill="none"
+    />
+    {/* Right leaf (green) */}
+    <path
+      d="M145 88 Q170 60 190 65 Q180 90 145 88 Z"
+      fill="hsl(var(--primary))"
+      fillOpacity="0.65"
+    />
+    {/* Right leaf vein */}
+    <path
+      d="M145 88 Q165 78 180 70"
+      stroke="hsl(var(--foreground))"
+      strokeOpacity="0.25"
+      strokeWidth="0.8"
+      fill="none"
+    />
+    {/* Top bud */}
+    <ellipse cx="110" cy="80" rx="6" ry="10" fill="hsl(var(--foreground))" fillOpacity="0.55" />
+    <ellipse cx="110" cy="78" rx="4" ry="7" fill="hsl(var(--secondary))" fillOpacity="0.7" />
+    {/* Small ground accents */}
+    <circle cx="100" cy="170" r="1.5" fill="hsl(var(--foreground))" fillOpacity="0.3" />
+    <circle cx="120" cy="170" r="1.5" fill="hsl(var(--foreground))" fillOpacity="0.3" />
   </svg>
 );
 
@@ -327,45 +377,44 @@ export default function BrandedAssetCard({
     );
   }
 
-  // Portrait
+  // Portrait — tightened for square aspect (compact bonus cards)
   return (
     <div className={`relative overflow-hidden rounded-2xl ${cfg.bg} ${className} flex flex-col`}>
       {/* Top accent */}
-      <div className={`h-1.5 ${cfg.accentBar}`} />
+      <div className={`h-1 ${cfg.accentBar}`} />
 
       {/* Lotus faint */}
       <div className="absolute bottom-0 right-0 opacity-[0.05] pointer-events-none translate-x-1/4 translate-y-1/4">
         <LotusWatermark
-          className={`w-40 h-40 ${cfg.isDark ? "[&_*]:!text-primary-foreground" : ""}`}
+          className={`w-32 h-32 ${cfg.isDark ? "[&_*]:!text-primary-foreground" : ""}`}
         />
       </div>
 
       {/* Top label */}
-      <div className="px-5 pt-5">
+      <div className="px-4 pt-3.5">
         <p
-          className={`text-[9px] md:text-[10px] font-bold uppercase tracking-[0.18em] ${cfg.topLabelColor}`}
+          className={`text-[9px] font-bold uppercase tracking-[0.15em] ${cfg.topLabelColor} truncate`}
         >
           {cfg.topLabel}
         </p>
       </div>
 
       {/* Illustration */}
-      <div className="flex-1 flex items-center justify-center px-4 py-2 min-h-[120px]">
-        <div className="w-full max-w-[180px] aspect-square">{cfg.illustration}</div>
+      <div className="flex-1 flex items-center justify-center px-2 py-1 min-h-[80px]">
+        <div className="w-full max-w-[140px] aspect-square">{cfg.illustration}</div>
       </div>
 
       {/* Title + subtitle pinned to bottom */}
-      <div className="px-5 pb-5">
-        <h3 className={`font-heading text-base md:text-lg ${cfg.textColor} leading-tight mb-1.5`}>
+      <div className="px-4 pb-4">
+        <h3
+          className={`font-heading text-sm md:text-base ${cfg.textColor} leading-tight mb-1`}
+        >
           {cfg.title}
         </h3>
         <p
-          className={`text-[10px] md:text-[11px] font-heading italic ${cfg.subtitleColor} leading-snug mb-3`}
+          className={`text-[10px] font-heading italic ${cfg.subtitleColor} leading-snug line-clamp-2`}
         >
           "{cfg.subtitle}"
-        </p>
-        <p className={`text-[9px] italic ${cfg.brandColor} tracking-wide font-heading`}>
-          SaShaktii · Heal Within
         </p>
       </div>
     </div>
