@@ -408,19 +408,21 @@ function AudioTile({
       className="group bg-card rounded-3xl overflow-hidden border border-border/40 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
     >
       {/* Landscape thumbnail */}
-      <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+      <div className="relative">
         {item.assetVariant ? (
           <BrandedAssetCard
             variant={item.assetVariant}
             orientation="landscape"
-            className="absolute inset-0"
+            className="aspect-[16/9] w-full"
           />
         ) : item.thumbnail ? (
-          <img
-            src={item.thumbnail}
-            alt={item.title}
-            className="w-full h-full object-cover"
-          />
+          <div className="aspect-[16/9] overflow-hidden">
+            <img
+              src={item.thumbnail}
+              alt={item.title}
+              className="w-full h-full object-cover"
+            />
+          </div>
         ) : null}
         {item.duration && (
           <span className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-foreground/80 text-background text-[10px] font-semibold tracking-wide backdrop-blur-sm">
