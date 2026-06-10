@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Sparkles, ArrowRight, Heart, Send, Lock, Headphones, Download } from "lucide-react";
+import { Sparkles, ArrowRight, Heart, Send, Lock, Headphones, Download, Clock } from "lucide-react";
 import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import {
@@ -408,7 +408,7 @@ function AudioTile({
       className="group bg-card rounded-3xl overflow-hidden border border-border/40 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col"
     >
       {/* Landscape thumbnail */}
-      <div className="relative aspect-[5/3] overflow-hidden bg-muted">
+      <div className="relative aspect-[16/9] overflow-hidden bg-muted">
         {item.assetVariant ? (
           <BrandedAssetCard
             variant={item.assetVariant}
@@ -422,19 +422,27 @@ function AudioTile({
             className="w-full h-full object-cover"
           />
         ) : null}
+        {item.duration && (
+          <span className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-foreground/80 text-background text-[10px] font-semibold tracking-wide backdrop-blur-sm">
+            <Clock className="w-3 h-3" /> {item.duration}
+          </span>
+        )}
       </div>
 
       {/* Body */}
       <div className="p-5 md:p-6 flex-1 flex flex-col">
-        {item.whenToUseInline && (
-          <div className="rounded-xl bg-muted/50 border border-border/30 px-3 py-2 mb-4">
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-foreground/70 mb-1">
-              Use when
-            </p>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              {item.whenToUseInline}
-            </p>
-          </div>
+        {item.badgeLabel && (
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-secondary mb-2">
+            {item.badgeLabel}
+          </p>
+        )}
+        <h3 className="text-lg font-heading font-semibold text-foreground mb-2 leading-tight">
+          {item.title}
+        </h3>
+        {item.oneLiner && (
+          <p className="text-sm font-heading italic text-secondary leading-snug mb-4 line-clamp-2">
+            "{item.oneLiner}"
+          </p>
         )}
 
         <div className="mt-auto">

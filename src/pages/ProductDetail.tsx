@@ -494,7 +494,7 @@ function GridCard({
   const accent = item.accent ?? "secondary";
   const accentText = accent === "secondary" ? "text-secondary" : "text-primary";
   const isAudio = item.duration !== undefined;
-  const aspectClass = orientation === "landscape" ? "aspect-[5/3]" : "aspect-square";
+  const aspectClass = orientation === "landscape" ? "aspect-[16/9]" : "aspect-square";
 
   return (
     <motion.div
