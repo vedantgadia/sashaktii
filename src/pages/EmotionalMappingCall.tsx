@@ -95,7 +95,7 @@ const EmotionalMappingCall = () => {
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground text-center mb-10">What Happens on the Call</motion.h2>
             <motion.div variants={fadeInUp} className="space-y-4 max-w-2xl mx-auto">
               {[
-                "We listen — deeply and without judgment",
+                "We listen, deeply and without judgment",
                 "We map your emotional landscape together",
                 "You gain clarity on what kind of support you actually need",
                 "You leave feeling seen, validated, and less alone",

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { countryCodes } from "@/lib/countryCodes";
+import { saveLead } from "@/lib/analytics";
 
 type Props = {
   open: boolean;
@@ -39,22 +40,24 @@ export default function DownloadGateDialog({
 
     const fullPhone = `${countryCode} ${phone.trim()}`;
     const source = `${productSlug}_download`;
+    const email = form.email.trim();
+    const fullName = form.full_name.trim();
 
-    const { error } = await supabase.from("toolkit_interests").insert({
-      email: form.email.trim(),
-      full_name: form.full_name.trim(),
-      phone: fullPhone,
-      source,
-    });
+    const { error } = await supabase
+      .from("toolkit_interests")
+      .insert({ email, full_name: fullName, phone: fullPhone, source });
 
-    // For downloads, duplicate email is fine — they've downloaded before, let them through
+    // For downloads, duplicate email is fine, they've downloaded before, let them through
     if (error && error.code !== "23505") {
       setSubmitting(false);
       toast.error("Something went wrong. Please try again.");
       return;
     }
 
-    // Best-effort confirmation email — don't block download if it fails
+    // Remember who this is, so every subsequent download is attributed to them (by email)
+    saveLead({ email, name: fullName });
+
+    // Best-effort confirmation email, don't block download if it fails
     supabase.functions
       .invoke("send-email", {
         body: {
@@ -90,7 +93,7 @@ export default function DownloadGateDialog({
               A few details, then your guide is yours.
             </DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto pt-2">
-              We use this to send your workbook and the occasional gentle note — never spam.
+              We use this to send your workbook and the occasional gentle note, never spam.
             </DialogDescription>
           </DialogHeader>
 

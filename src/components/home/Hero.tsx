@@ -29,7 +29,7 @@ export default function Hero() {
             <div className="relative w-4/5 max-w-md rounded-2xl overflow-hidden shadow-2xl">
               <img
                 src={archanaHero}
-                alt="Archana Khemka — Emotional Creation Mentor"
+                alt="Archana Khemka, Emotional Creation Mentor"
                 className="w-full h-auto object-cover aspect-[4/5]" />
             </div>
           </motion.div>

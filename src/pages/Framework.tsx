@@ -60,7 +60,7 @@ const Framework = () => {
               <span className="text-primary italic">Framework</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              A structured, compassionate pathway that guides you from emotional overwhelm to inner steadiness — so you can navigate fertility with safety, not survival.
+              A structured, compassionate pathway that guides you from emotional overwhelm to inner steadiness, so you can navigate fertility with safety, not survival.
             </motion.p>
           </motion.div>
         </div>

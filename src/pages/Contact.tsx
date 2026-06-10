@@ -92,12 +92,12 @@ const Contact = () => {
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Your Message *</label>
-                <textarea rows={5} placeholder="Share what's on your heart — we'll respond with care." maxLength={5000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
+                <textarea rows={5} placeholder="Share what's on your heart, we'll respond with care." maxLength={5000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
               </div>
               <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
                 {submitting ? "Sending..." : "Send Message"}
               </Button>
-              <p className="text-xs text-muted-foreground text-center">We usually respond within 24–48 hours.</p>
+              <p className="text-xs text-muted-foreground text-center">We usually respond within 24-48 hours.</p>
             </motion.form>
           </motion.div>
 
@@ -110,7 +110,7 @@ const Contact = () => {
             <motion.div variants={fadeInUp} className="p-6 rounded-xl bg-card border border-border/50">
               <MessageCircle className="h-5 w-5 text-secondary mb-3" />
               <h3 className="font-heading font-semibold text-foreground mb-1">Support</h3>
-              <p className="text-base text-muted-foreground">All our services are offered online — available worldwide.</p>
+              <p className="text-base text-muted-foreground">All our services are offered online, available worldwide.</p>
             </motion.div>
           </motion.div>
         </div>

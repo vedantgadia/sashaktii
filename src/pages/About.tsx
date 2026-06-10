@@ -39,7 +39,7 @@ const About = () => {
 
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="grid md:grid-cols-2 gap-10 lg:gap-16 items-center">
-            {/* Left – Copy */}
+            {/* Left - Copy */}
             <motion.div initial="hidden" animate="visible" variants={stagger} className="max-w-lg">
               <motion.p
                 variants={fadeInUp}
@@ -79,7 +79,7 @@ const About = () => {
               </motion.div>
             </motion.div>
 
-            {/* Right – Image + Signature */}
+            {/* Right - Image + Signature */}
             <motion.div
               initial={{ opacity: 0, y: 40 }}
               animate={{ opacity: 1, y: 0 }}
@@ -138,7 +138,7 @@ const About = () => {
 
           {/* Two-column: narrative left, decorative images right */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
-            {/* Left column – narrative */}
+            {/* Left column - narrative */}
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -166,7 +166,7 @@ const About = () => {
                 <div className="w-full md:w-1/2">
                   <img
                     src={storyLotusAbstract}
-                    alt="Lotus blooming — symbol of renewal and wholeness"
+                    alt="Lotus blooming, symbol of renewal and wholeness"
                     className="rounded-2xl shadow-sm border border-accent/20 w-full"
                   />
                 </div>
@@ -201,7 +201,7 @@ const About = () => {
               </motion.p>
             </motion.div>
 
-            {/* Right column – decorative images (sticky) */}
+            {/* Right column - decorative images (sticky) */}
             <div className="lg:col-span-5 hidden lg:block">
               <div className="sticky top-28 space-y-6">
                 <motion.div
@@ -228,7 +228,7 @@ const About = () => {
                   <div className="rounded-2xl overflow-hidden shadow-sm border border-accent/20">
                     <img
                       src={storyHealingPath}
-                      alt="Tree of life with nesting birds — symbolizing fertility and growth"
+                      alt="Tree of life with nesting birds, symbolizing fertility and growth"
                       className="w-full aspect-square object-cover"
                     />
                   </div>
@@ -323,7 +323,7 @@ const About = () => {
             variants={stagger}
             className="grid md:grid-cols-2 gap-12 lg:gap-20 items-center"
           >
-            {/* Left – Content */}
+            {/* Left - Content */}
             <motion.div variants={fadeInUp}>
               <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground italic mb-4">
                 Guided by Science & Spirit
@@ -377,7 +377,7 @@ const About = () => {
               </div>
             </motion.div>
 
-            {/* Right – Image */}
+            {/* Right - Image */}
             <motion.div variants={fadeInUp} className="relative">
               <div className="rounded-2xl overflow-hidden shadow-[var(--shadow-elevated)] border-2 border-accent/25 bg-card p-3 flex items-center justify-center">
                 <img
@@ -387,13 +387,13 @@ const About = () => {
                   style={{ filter: "contrast(1.12) brightness(1.04) saturate(1.15)" }}
                 />
               </div>
-              <p className="text-xs text-muted-foreground mt-3 italic text-center">Licensed Master Practitioner of NLP — Richard Bandler</p>
+              <p className="text-xs text-muted-foreground mt-3 italic text-center">Licensed Master Practitioner of NLP, Richard Bandler</p>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* ═══════════════ CTA — WHAT I WANT YOU TO KNOW ═══════════════ */}
+      {/* ═══════════════ CTA, WHAT I WANT YOU TO KNOW ═══════════════ */}
       <section className="relative py-24 lg:py-36 px-4 overflow-hidden">
         {/* Soft radial glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full bg-secondary/[0.04] blur-[100px] pointer-events-none" />

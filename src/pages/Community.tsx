@@ -32,7 +32,7 @@ const Community = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero — split layout */}
+      {/* Hero, split layout */}
       <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4 relative overflow-hidden">
         <div className="absolute bottom-0 right-0 opacity-[0.04] pointer-events-none transform translate-x-1/3 translate-y-1/4">
           <LotusWatermark className="w-[450px] h-[450px]" />
@@ -95,7 +95,7 @@ const Community = () => {
         </div>
       </section>
 
-      {/* Community Values — dark background */}
+      {/* Community Values, dark background */}
       <section className="py-16 md:py-24 px-4 bg-foreground">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-14">

@@ -15,7 +15,7 @@ const steps = [
   {
     num: "03",
     title: "Weekly Sessions",
-    desc: "Steady, structured support — at your pace — until you feel like yourself again.",
+    desc: "Steady, structured support, at your pace, until you feel like yourself again.",
   },
 ];
 

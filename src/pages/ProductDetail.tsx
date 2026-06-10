@@ -7,9 +7,10 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import LotusWatermark from "@/components/LotusWatermark";
 import DownloadGateDialog from "@/components/DownloadGateDialog";
-import EditorialCover from "@/components/EditorialCover";
+import ProductScene from "@/components/ProductScene";
 import BrandedAssetCard from "@/components/BrandedAssetCard";
 import { fadeInUp, stagger } from "@/lib/animations";
+import { trackDownload } from "@/lib/analytics";
 import { getProduct, type ProductItem, type ProductSection } from "@/data/products";
 
 export default function ProductDetail() {
@@ -40,7 +41,7 @@ export default function ProductDetail() {
     }
   };
 
-  // Hero uses the designed EditorialCover (cream bg, serif title, lotus, brand mark).
+  // Hero uses a warm illustrated ProductScene (human-centered, brand palette).
 
   return (
     <div className="min-h-screen bg-background">
@@ -124,15 +125,11 @@ export default function ProductDetail() {
               </motion.p>
             </div>
 
-            {/* Hero visual — designed editorial cover */}
+            {/* Hero visual, warm illustrated scene */}
             <motion.div variants={fadeInUp} className="w-full max-w-sm mx-auto lg:max-w-md lg:ml-auto">
-              <EditorialCover
-                variant={product.slug}
-                eyebrow={product.cover.eyebrow}
-                title={product.cover.title}
-                subtitle={product.cover.subtitle}
-                bullets={product.cover.bullets}
-                className="aspect-[3/4]"
+              <ProductScene
+                variant={product.scene}
+                className="aspect-[4/5] rounded-[2rem] shadow-xl border-8 border-card"
               />
             </motion.div>
           </motion.div>
@@ -144,6 +141,8 @@ export default function ProductDetail() {
         <SectionRenderer
           key={section.id}
           section={section}
+          productSlug={product.slug}
+          productTitle={product.title}
           alternateBg={idx % 2 === 0}
           unlocked={unlocked}
           onLockedClick={handleLockedClick}
@@ -235,7 +234,7 @@ export default function ProductDetail() {
             <span className="italic opacity-95">we're here.</span>
           </h2>
           <p className="text-base md:text-lg max-w-xl mx-auto mb-8 leading-relaxed opacity-90">
-            If these guides open something up — let's talk. A free, no-pressure call.
+            If these guides open something up, let's talk. A free, no-pressure call.
           </p>
           <Button
             asChild
@@ -258,11 +257,15 @@ export default function ProductDetail() {
 
 function SectionRenderer({
   section,
+  productSlug,
+  productTitle,
   alternateBg,
   unlocked,
   onLockedClick,
 }: {
   section: ProductSection;
+  productSlug: string;
+  productTitle: string;
   alternateBg: boolean;
   unlocked: boolean;
   onLockedClick: (e: React.MouseEvent) => void;
@@ -314,6 +317,8 @@ function SectionRenderer({
               <FeatureCard
                 key={i}
                 item={item}
+                productSlug={productSlug}
+                productTitle={productTitle}
                 imageLeft={i % 2 === 0}
                 showBadge={section.items.length > 1 || !!item.badgeLabel}
                 unlocked={unlocked}
@@ -331,6 +336,8 @@ function SectionRenderer({
                   <GridCard
                     key={i}
                     item={item}
+                    productSlug={productSlug}
+                    productTitle={productTitle}
                     orientation={isAudioSection ? "landscape" : "portrait"}
                     unlocked={unlocked}
                     onLockedClick={onLockedClick}
@@ -348,12 +355,16 @@ function SectionRenderer({
 
 function FeatureCard({
   item,
+  productSlug,
+  productTitle,
   imageLeft,
   showBadge,
   unlocked,
   onLockedClick,
 }: {
   item: ProductItem;
+  productSlug: string;
+  productTitle: string;
   imageLeft: boolean;
   showBadge: boolean;
   unlocked: boolean;
@@ -376,9 +387,14 @@ function FeatureCard({
         imageLeft ? "" : "lg:[direction:rtl]"
       }`}
     >
-      {/* Image */}
+      {/* Image, warm illustrated scene */}
       <motion.div variants={fadeInUp} className="lg:[direction:ltr]">
-        {item.thumbnail ? (
+        {item.sceneVariant ? (
+          <ProductScene
+            variant={item.sceneVariant}
+            className="aspect-[4/5] rounded-3xl shadow-2xl border-8 border-card"
+          />
+        ) : item.thumbnail ? (
           <div className="rounded-3xl overflow-hidden shadow-2xl border-8 border-card">
             <img src={item.thumbnail} alt={item.title} className="w-full h-auto" />
           </div>
@@ -469,6 +485,8 @@ function FeatureCard({
 
         <DownloadButton
           item={item}
+          productSlug={productSlug}
+          productTitle={productTitle}
           unlocked={unlocked}
           onLockedClick={onLockedClick}
           size="large"
@@ -482,11 +500,15 @@ function FeatureCard({
 
 function GridCard({
   item,
+  productSlug,
+  productTitle,
   orientation = "portrait",
   unlocked,
   onLockedClick,
 }: {
   item: ProductItem;
+  productSlug: string;
+  productTitle: string;
   orientation?: "portrait" | "landscape";
   unlocked: boolean;
   onLockedClick: (e: React.MouseEvent) => void;
@@ -565,6 +587,8 @@ function GridCard({
         <div className="mt-auto pt-2">
           <DownloadButton
             item={item}
+            productSlug={productSlug}
+            productTitle={productTitle}
             unlocked={unlocked}
             onLockedClick={onLockedClick}
             size="compact"
@@ -580,12 +604,16 @@ function GridCard({
 
 function DownloadButton({
   item,
+  productSlug,
+  productTitle,
   unlocked,
   onLockedClick,
   size,
   isAudio = false,
 }: {
   item: ProductItem;
+  productSlug: string;
+  productTitle: string;
   unlocked: boolean;
   onLockedClick: (e: React.MouseEvent) => void;
   size: "large" | "compact";
@@ -616,6 +644,16 @@ function DownloadButton({
       <a
         href={item.file.href}
         download
+        onClick={() =>
+          trackDownload({
+            productSlug,
+            productTitle,
+            resourceLabel: item.file!.label,
+            resourceType: item.file!.type,
+            fileHref: item.file!.href,
+            source: "product_detail",
+          })
+        }
         className={`inline-flex items-center gap-2.5 ${accentBg} hover:opacity-90 text-secondary-foreground ${sizeClasses} shadow-md font-medium transition-opacity`}
       >
         <Download className={size === "large" ? "w-5 h-5" : "w-4 h-4"} />

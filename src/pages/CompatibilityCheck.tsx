@@ -23,18 +23,18 @@ const JOURNEY_OPTIONS = [
 
 const DURATION_OPTIONS = [
   "Less than 6 months",
-  "6 months – 1 year",
-  "1–2 years",
-  "2–4 years",
+  "6 months - 1 year",
+  "1-2 years",
+  "2-4 years",
   "More than 4 years",
   "I'm preparing before we begin",
 ];
 
 const AGE_OPTIONS = [
   "Under 28",
-  "28–32",
-  "33–36",
-  "37–40",
+  "28-32",
+  "33-36",
+  "37-40",
   "Above 40",
 ];
 
@@ -524,7 +524,7 @@ const CompatibilityCheck = () => {
                 {step === 5 && (
                   <div>
                     <h2 className="text-lg font-heading font-semibold text-foreground mb-1">
-                      On a scale of 1–10, how emotionally heavy does life feel right now?
+                      On a scale of 1-10, how emotionally heavy does life feel right now?
                     </h2>
                     <p className="text-sm text-muted-foreground mb-8">Slide to select</p>
                     <div className="px-2">

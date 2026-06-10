@@ -18,9 +18,10 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import heroArches from "@/assets/toolkit-hero-arches.jpg";
 import { products, type Product, type ProductItem, getStandaloneAudios } from "@/data/products";
-import EditorialCover from "@/components/EditorialCover";
+import ProductScene from "@/components/ProductScene";
 import BrandedAssetCard from "@/components/BrandedAssetCard";
 import DownloadGateDialog from "@/components/DownloadGateDialog";
+import { trackDownload } from "@/lib/analytics";
 
 const FreeResources = () => {
   const [notifyOpen, setNotifyOpen] = useState(false);
@@ -92,7 +93,7 @@ const FreeResources = () => {
               className="text-base md:text-lg text-card/90 max-w-2xl mx-auto leading-relaxed mb-2"
             >
               Free workbooks, guides, and rituals crafted by Archana to hold you through every step
-              — without overwhelm, without pressure.
+, without overwhelm, without pressure.
             </motion.p>
           </motion.div>
         </div>
@@ -181,7 +182,7 @@ const FreeResources = () => {
                 variants={fadeInUp}
                 className="text-muted-foreground max-w-xl mx-auto text-base md:text-lg"
               >
-                Language-based inductions for the hardest moments — download any of them on their own.
+                Language-based inductions for the hardest moments, download any of them on their own.
               </motion.p>
             </motion.div>
 
@@ -237,25 +238,42 @@ function ProductCard({ product, onNotify }: { product: Product; onNotify: () => 
         isAvailable ? "hover:shadow-xl hover:border-secondary/30 hover:-translate-y-1.5" : ""
       }`}
     >
-      {/* Editorial cover */}
-      <div
-        className={`relative transition-transform duration-500 ${
-          isAvailable ? "group-hover:scale-[1.02]" : ""
-        }`}
-      >
-        <EditorialCover
-          variant={product.slug}
-          eyebrow={product.cover.eyebrow}
-          title={product.cover.title}
-          subtitle={product.cover.subtitle}
-          bullets={product.cover.bullets}
-          compact
-          className="aspect-[3/4]"
+      {/* Warm illustrated scene */}
+      <div className="relative overflow-hidden">
+        <ProductScene
+          variant={product.scene}
+          className={`aspect-[4/3] transition-transform duration-500 ${
+            isAvailable ? "group-hover:scale-105" : ""
+          }`}
         />
+        <div className="absolute top-4 left-4 flex flex-wrap gap-1.5">
+          {product.badges.slice(0, 2).map((b) => {
+            const isFree = b === "Free";
+            const isComingSoon = b === "Coming Soon";
+            return (
+              <span
+                key={b}
+                className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                  isFree
+                    ? "bg-secondary text-secondary-foreground shadow-sm"
+                    : isComingSoon
+                    ? "bg-foreground/80 text-background backdrop-blur-sm"
+                    : "bg-card/90 text-foreground backdrop-blur-sm shadow-sm"
+                }`}
+              >
+                {b}
+              </span>
+            );
+          })}
+        </div>
       </div>
 
       {/* Body */}
       <div className="px-6 pt-5 pb-6 flex-1 flex flex-col">
+        <h3 className="text-xl md:text-2xl font-heading font-semibold text-foreground mb-1.5 leading-tight">
+          {product.title}
+        </h3>
+        <p className="text-sm font-heading italic text-secondary mb-3">{product.cover.subtitle}</p>
         <p className="text-muted-foreground leading-relaxed text-sm mb-5 flex-1">
           {product.oneLiner}
         </p>
@@ -450,6 +468,16 @@ function AudioTile({
             <a
               href={item.file.href}
               download
+              onClick={() =>
+                trackDownload({
+                  productSlug: parentSlug,
+                  productTitle: "The Two-Week Wait Emotional Survival Kit",
+                  resourceLabel: item.file!.label,
+                  resourceType: item.file!.type,
+                  fileHref: item.file!.href,
+                  source: "resource_listing",
+                })
+              }
               className={`inline-flex w-full items-center justify-center gap-2 ${accentBg} hover:opacity-90 text-secondary-foreground text-sm px-5 py-3 rounded-full shadow-md font-medium transition-opacity`}
             >
               <Download className="w-4 h-4" />

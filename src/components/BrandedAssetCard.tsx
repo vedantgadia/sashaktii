@@ -2,7 +2,7 @@ import LotusWatermark from "@/components/LotusWatermark";
 import { Play } from "lucide-react";
 
 /* ============================================================
-   ILLUSTRATIONS — bold, centered, fill the frame. No text.
+   ILLUSTRATIONS, bold, centered, fill the frame. No text.
    viewBox 240x240, motif fills ~80%.
    ============================================================ */
 
@@ -154,7 +154,7 @@ const ButterflyIllustration = () => (
 );
 
 /* ============================================================
-   VARIANT CONFIGS — background + illustration only
+   VARIANT CONFIGS, background + illustration only
    ============================================================ */
 
 type Cfg = {
@@ -227,7 +227,7 @@ export default function BrandedAssetCard({
   const illoSize = orientation === "landscape" ? "w-[58%] max-w-[150px]" : "w-[72%] max-w-[180px]";
 
   return (
-    // NOTE: no `relative` here — the call site passes `absolute inset-0` so this
+    // NOTE: no `relative` here, the call site passes `absolute inset-0` so this
     // fills its aspect wrapper. (Having both `relative` and `absolute` lets Tailwind's
     // `relative` win, collapsing the card to zero height.)
     <div className={`overflow-hidden ${cfg.bg} ${className}`}>

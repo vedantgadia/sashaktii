@@ -30,6 +30,8 @@ export type ProductItem = {
   thumbnail?: string;
   /** When set, renders a themed BrandedAssetCard instead of a thumbnail image. */
   assetVariant?: string;
+  /** When set, renders a warm illustrated ProductScene as the feature image. */
+  sceneVariant?: string;
   file?: ProductFile;
   accent?: "secondary" | "primary";
   available?: boolean;
@@ -66,6 +68,8 @@ export type Product = {
   badges: string[];
   /** Short content used for the designed EditorialCover (hero + listing tile). */
   cover: EditorialCoverContent;
+  /** Warm illustrated scene variant for hero + listing tile. */
+  scene: string;
   sections: ProductSection[];
 };
 
@@ -78,9 +82,9 @@ export const products: Product[] = [
     shortTitle: "Connection Before Conception",
     tagline: "A Free Two-Part Toolkit for Couples Navigating Fertility Treatment",
     oneLiner:
-      "A two-part workbook for couples in IVF — to reset the nervous system, rebuild safety, and stay connected through every cycle.",
+      "A two-part workbook for couples in IVF, to reset the nervous system, rebuild safety, and stay connected through every cycle.",
     heroBlurb:
-      "IVF puts your relationship under a kind of pressure nobody prepares you for. You love each other deeply — and still somehow end up feeling alone in the same room. This free two-part toolkit gives you the first tools to change that.",
+      "IVF puts your relationship under a kind of pressure nobody prepares you for. You love each other deeply, and still somehow end up feeling alone in the same room. This free two-part toolkit gives you the first tools to change that.",
     thumbnailListing: cbcPart1Thumb,
     heroThumbnails: [cbcPart1Thumb, cbcPart2Thumb],
     badges: ["Free", "2 Parts", "PDF Workbooks"],
@@ -94,6 +98,7 @@ export const products: Product[] = [
         "Safer Words & 2WW Support",
       ],
     },
+    scene: "cbc-couple",
     sections: [
       {
         id: "parts",
@@ -105,18 +110,18 @@ export const products: Product[] = [
             title: "The IVF Couple Reset Starter",
             tagline: "Connection Before Conception",
             oneLiner:
-              "Quick, practical tools to feel calmer and more connected during fertility treatment — starting today.",
+              "Quick, practical tools to feel calmer and more connected during fertility treatment, starting today.",
             intro:
-              "IVF puts your relationship under a kind of pressure nobody prepares you for. You love each other deeply — and still somehow end up feeling alone in the same room.",
+              "IVF puts your relationship under a kind of pressure nobody prepares you for. You love each other deeply, and still somehow end up feeling alone in the same room.",
             body: "This free 8-page guide gives you the first tools to change that.",
             bullets: [
               "A 60-second body reset for the moments emotions spike",
               "A simple 10-minute ritual to stay connected during treatment",
               "A language guide for the conversations that usually go sideways",
-              "A gentle, honest guide through the two-week wait — including one agreement that makes those fourteen days easier for both of you",
+              "A gentle, honest guide through the two-week wait, including one agreement that makes those fourteen days easier for both of you",
             ],
             closing: "No deep emotional work required. No overwhelm. Just a gentler way to begin.",
-            thumbnail: cbcPart1Thumb,
+            sceneVariant: "cbc-couple",
             file: {
               label: "Download Part 1 Workbook",
               href: "/downloads/cbc/cbc-part1-ivf-couple-reset-starter.pdf",
@@ -131,19 +136,19 @@ export const products: Product[] = [
             title: "The Deeper IVF Connection Guide",
             tagline: "Connection Before Conception",
             oneLiner:
-              "Understand the patterns, the silences, and what your partner is really carrying — so you can find your way back to each other.",
-            intro: "If Part 1 helped you breathe — Part 2 is where the real understanding begins.",
+              "Understand the patterns, the silences, and what your partner is really carrying, so you can find your way back to each other.",
+            intro: "If Part 1 helped you breathe, Part 2 is where the real understanding begins.",
             body: "This free 10-page guide goes beneath the surface of stress and into the emotional patterns that most IVF couples fall into without realising it.",
             bullets: [
-              "Which of the four common couple patterns feels most familiar — and what to do about it",
+              "Which of the four common couple patterns feels most familiar, and what to do about it",
               "What each partner may be silently carrying that they don't know how to say",
               "How to move through conflict before it becomes damage",
               "Practical boundary scripts for handling family pressure",
-              "A reflection space for both of you to use — individually or together",
+              "A reflection space for both of you to use, individually or together",
             ],
             closing:
               "Part 2 is for the couple who is ready to stop managing the journey and start truly understanding each other through it.",
-            thumbnail: cbcPart2Thumb,
+            sceneVariant: "cbc-deeper",
             file: {
               label: "Download Part 2 Workbook",
               href: "/downloads/cbc/cbc-part2-deeper-ivf-connection-guide.pdf",
@@ -165,9 +170,9 @@ export const products: Product[] = [
     shortTitle: "Self-Blame Release",
     tagline: "You Are Not the Problem.",
     oneLiner:
-      "A gentle self-healing tool for women navigating fertility — to release guilt, soften shame, and return to self-compassion.",
+      "A gentle self-healing tool for women navigating fertility, to release guilt, soften shame, and return to self-compassion.",
     heroBlurb:
-      "Some of the hardest words a woman carries through fertility are the ones she whispers to herself. \"It's my fault. My body failed. I should have done more.\" This worksheet is here to soften those words — gently, in your own time.",
+      "Some of the hardest words a woman carries through fertility are the ones she whispers to herself. \"It's my fault. My body failed. I should have done more.\" This worksheet is here to soften those words, gently, in your own time.",
     thumbnailListing: selfBlameThumb,
     heroThumbnails: [selfBlameThumb],
     badges: ["Free", "Worksheet", "14 Pages"],
@@ -181,6 +186,7 @@ export const products: Product[] = [
         "A grounding release ritual",
       ],
     },
+    scene: "self-blame",
     sections: [
       {
         id: "worksheet",
@@ -194,7 +200,7 @@ export const products: Product[] = [
             oneLiner:
               "A gentle tool to release guilt, soften shame & return to yourself.",
             intro:
-              "Rooted in nervous system safety, this 14-page guided worksheet takes a woman through six healing parts — from naming what she is blaming herself for, to understanding where that belief came from, what it is costing her, and how to gently release it.",
+              "Rooted in nervous system safety, this 14-page guided worksheet takes a woman through six healing parts, from naming what she is blaming herself for, to understanding where that belief came from, what it is costing her, and how to gently release it.",
             body: "It includes reflection prompts, body check-ins, checklists, a release ritual, an optional partner page, and a bonus deeper-reflection section.",
             bulletsHeading: "How it helps",
             bullets: [
@@ -214,7 +220,7 @@ export const products: Product[] = [
             ],
             closing:
               "Part of the STABILIZE Phase of the SaShaktii Inner Bloom Framework.",
-            thumbnail: selfBlameThumb,
+            sceneVariant: "self-blame",
             file: {
               label: "Download the Worksheet",
               href: "/downloads/self-blame/sashaktii-self-blame-release-worksheet.pdf",
@@ -236,9 +242,9 @@ export const products: Product[] = [
     shortTitle: "Two-Week Wait Kit",
     tagline: "A SaShaktii Emotional Support Kit",
     oneLiner:
-      "Everything you need to survive the wait — emotionally, relationally, and day by day.",
+      "Everything you need to survive the wait, emotionally, relationally, and day by day.",
     heroBlurb:
-      "The two-week wait is one of the most emotionally exposed phases of the fertility journey. Your body is doing something enormous. Your mind is scanning for signs. Your relationship is under quiet pressure. This kit gives you emotional support, structure, and nervous system tools that most people never receive during this phase — written from lived experience, designed for the hardest moments.",
+      "The two-week wait is one of the most emotionally exposed phases of the fertility journey. Your body is doing something enormous. Your mind is scanning for signs. Your relationship is under quiet pressure. This kit gives you emotional support, structure, and nervous system tools that most people never receive during this phase, written from lived experience, designed for the hardest moments.",
     thumbnailListing: twwCard1,
     heroThumbnails: [twwCard1, twwCard3],
     badges: ["Free", "12-page Kit", "3 Bonus Cards", "3 Guided Audios"],
@@ -252,6 +258,7 @@ export const products: Product[] = [
         "3 Guided Audios",
       ],
     },
+    scene: "tww-wait",
     sections: [
       // ---- Main Kit ----
       {
@@ -266,15 +273,15 @@ export const products: Product[] = [
             title: "The Two-Week Wait Emotional Survival Kit",
             tagline: "12 pages · 3 bonus cards · 3 guided audios",
             oneLiner:
-              "Everything you need to survive the wait — emotionally, relationally, and day by day.",
+              "Everything you need to survive the wait, emotionally, relationally, and day by day.",
             intro:
               "The two-week wait is one of the most emotionally exposed phases of the fertility journey. Your body is doing something enormous. Your mind is scanning for signs. Your relationship is under quiet pressure. And the world around you has no language for what you are carrying.",
             body: "This kit gives you emotional support, structure, and nervous system tools that most people never receive during this phase. Written from lived experience. Designed for the hardest moments.",
             bulletsHeading: "How it helps",
             bullets: [
-              "When panic rises — a five-step Regulation Reset gives your nervous system something to hold onto before the spiral takes over",
-              "Day by day — a morning-midday-evening structure that gives each day an emotional shape without requiring you to be okay",
-              "For your relationship — language for both of you. What you need. What your partner can actually do. Words for the moments that feel wordless",
+              "When panic rises, a five-step Regulation Reset gives your nervous system something to hold onto before the spiral takes over",
+              "Day by day, a morning-midday-evening structure that gives each day an emotional shape without requiring you to be okay",
+              "For your relationship, language for both of you. What you need. What your partner can actually do. Words for the moments that feel wordless",
             ],
             whenToUse: [
               "Right after your planting day",
@@ -282,7 +289,7 @@ export const products: Product[] = [
             ],
             closing:
               "You do not need to feel calm to use this kit. You only need to open it.",
-            // No thumbnail → renders the styled primary-green fallback panel
+            sceneVariant: "tww-wait",
             file: {
               label: "Download the Main Kit",
               href: "/downloads/tww/tww-main-kit.pdf",
@@ -300,13 +307,13 @@ export const products: Product[] = [
         eyebrow: "3 Bonus Cards",
         heading: "Quick-reach tools for the hardest moments",
         subheading:
-          "Use individually or as part of the complete kit. Keep them on your phone — reach for them when the wait gets loud.",
+          "Use individually or as part of the complete kit. Keep them on your phone, reach for them when the wait gets loud.",
         layout: "grid",
         items: [
           {
             badgeLabel: "CARD 1 · QUICK-REACH",
             title: "Spiral Reset",
-            oneLiner: "When the spiral starts, reach for this — not Google.",
+            oneLiner: "When the spiral starts, reach for this, not Google.",
             body: "Five steps that speak to the nervous system before the thinking mind can spiral further. Designed for the exact moment when everything is rising at once and you need something that cuts through the noise fast.",
             whenToUseInline:
               "Mid symptom-checking, in a panic, or caught in a what-if loop. Three minutes.",
@@ -339,8 +346,8 @@ export const products: Product[] = [
           {
             badgeLabel: "CARD 3 · EMOTIONAL ANCHOR",
             title: "The Day You Find Out",
-            oneLiner: "Before the day you find out — read this.",
-            body: "Helps you arrive at the biggest single day of the journey with an emotional plan — not for the result, but for yourself. Who you tell first. How you protect your space. How to remember that this day is one day — not your whole story.",
+            oneLiner: "Before the day you find out, read this.",
+            body: "Helps you arrive at the biggest single day of the journey with an emotional plan, not for the result, but for yourself. Who you tell first. How you protect your space. How to remember that this day is one day, not your whole story.",
             whenToUseInline:
               "24 to 48 hours before the day you find out. Read it tonight. Keep it close tomorrow.",
             assetVariant: "tww-card-day-you-find-out",
@@ -361,17 +368,17 @@ export const products: Product[] = [
         eyebrow: "3 Guided Audios",
         heading: "Nervous system support for the hardest moments",
         subheading:
-          "Language-based inductions — not meditation tracks. They pace your current state first, then create the conditions for regulation, rest, and inner steadiness.",
+          "Language-based inductions, not meditation tracks. They pace your current state first, then create the conditions for regulation, rest, and inner steadiness.",
         layout: "grid",
         items: [
           {
             badgeLabel: "AUDIO 1 · REGULATION INDUCTION",
             title: "5-Minute Panic Reset",
             oneLiner:
-              "When panic rises and you cannot think straight — press play. Five minutes. That is all.",
-            body: "Meets you exactly where you are — mid-spiral, mid symptom-check, mid what-if — and walks your nervous system back to steadiness without asking you to perform calm you do not have.",
+              "When panic rises and you cannot think straight, press play. Five minutes. That is all.",
+            body: "Meets you exactly where you are, mid-spiral, mid symptom-check, mid what-if, and walks your nervous system back to steadiness without asking you to perform calm you do not have.",
             whenToUseInline:
-              "Panic rises suddenly. Press play before the spiral peaks — not after.",
+              "Panic rises suddenly. Press play before the spiral peaks, not after.",
             assetVariant: "tww-audio-panic-reset",
             duration: "≈ 5 min",
             file: {
@@ -385,8 +392,8 @@ export const products: Product[] = [
           {
             badgeLabel: "AUDIO 2 · SLEEP INDUCTION",
             title: "Night Calm During the Wait",
-            oneLiner: "When sleep will not come and the night feels too long — let this carry you.",
-            body: "A genuine sleep induction built on leaf-and-floating imagery — language that speaks to the part of the system that already knows how to drift. There is nothing to try.",
+            oneLiner: "When sleep will not come and the night feels too long, let this carry you.",
+            body: "A genuine sleep induction built on leaf-and-floating imagery, language that speaks to the part of the system that already knows how to drift. There is nothing to try.",
             whenToUseInline:
               "You cannot fall asleep. You wake at 2am. Press play lying down, phone face-down after.",
             assetVariant: "tww-audio-night-calm",
@@ -404,7 +411,7 @@ export const products: Product[] = [
             title: "Hope Without Pressure",
             oneLiner:
               "This one does not ask you to feel hopeful. It asks you to stay open. That is enough.",
-            body: "Does not ask her to believe things will go a certain way. Creates space for fear and hope to coexist — without one cancelling the other.",
+            body: "Does not ask her to believe things will go a certain way. Creates space for fear and hope to coexist, without one cancelling the other.",
             whenToUseInline:
               "Hope feels too dangerous to hold. When positivity feels false and you do not want to perform it.",
             assetVariant: "tww-audio-hope",
@@ -428,7 +435,7 @@ export const getProduct = (slug: string) => products.find((p) => p.slug === slug
 /**
  * Standalone audio tiles shown on the listing page so users can grab a single
  * audio without entering the parent product page. Sourced from TWW so there's
- * a single source of truth — edit there and these update automatically.
+ * a single source of truth, edit there and these update automatically.
  */
 export const getStandaloneAudios = () => {
   const tww = getProduct("two-week-wait");

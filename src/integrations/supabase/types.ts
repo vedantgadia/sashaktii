@@ -271,6 +271,57 @@ export type Database = {
         }
         Relationships: []
       }
+      download_events: {
+        Row: {
+          created_at: string
+          file_href: string | null
+          id: string
+          lead_email: string | null
+          lead_id: string | null
+          lead_name: string | null
+          product_slug: string
+          product_title: string | null
+          referrer: string | null
+          resource_id: string
+          resource_label: string | null
+          resource_type: string | null
+          source: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          created_at?: string
+          file_href?: string | null
+          id?: string
+          lead_email?: string | null
+          lead_id?: string | null
+          lead_name?: string | null
+          product_slug: string
+          product_title?: string | null
+          referrer?: string | null
+          resource_id: string
+          resource_label?: string | null
+          resource_type?: string | null
+          source?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          created_at?: string
+          file_href?: string | null
+          id?: string
+          lead_email?: string | null
+          lead_id?: string | null
+          lead_name?: string | null
+          product_slug?: string
+          product_title?: string | null
+          referrer?: string | null
+          resource_id?: string
+          resource_label?: string | null
+          resource_type?: string | null
+          source?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       toolkit_interests: {
         Row: {
           created_at: string

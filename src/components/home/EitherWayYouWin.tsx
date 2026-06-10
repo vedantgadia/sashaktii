@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { fadeInUp, stagger } from "@/lib/animations";
 
 const conceiveLines = [
-  "Not traumatised — but transformed.",
+  "Not traumatised, but transformed.",
   "Your relationship stays intact.",
   "You meet your child as the woman you fought to become.",
 ];

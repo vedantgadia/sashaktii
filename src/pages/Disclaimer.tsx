@@ -14,11 +14,11 @@ const Disclaimer = () => (
           <h2 className="font-heading text-xl font-semibold text-foreground mt-8">No Guarantees</h2>
           <p>We do <strong>not</strong> guarantee pregnancy outcomes or any specific results from our programs, coaching, or resources. Our work focuses on emotional well-being, nervous system regulation, self-worth, and relationship support during the fertility journey.</p>
           <h2 className="font-heading text-xl font-semibold text-foreground mt-8">Mental Health</h2>
-          <p>If you are experiencing severe mental health challenges, including clinical depression, anxiety disorders, or suicidal ideation, please seek support from a licensed mental health professional. Our coaching services are supportive and educational — not therapeutic or clinical.</p>
+          <p>If you are experiencing severe mental health challenges, including clinical depression, anxiety disorders, or suicidal ideation, please seek support from a licensed mental health professional. Our coaching services are supportive and educational, not therapeutic or clinical.</p>
           <h2 className="font-heading text-xl font-semibold text-foreground mt-8">Personal Responsibility</h2>
           <p>By engaging with our services, you acknowledge that you are choosing to participate in emotional healing and personal development work. Results vary and depend on individual circumstances and engagement.</p>
           <h2 className="font-heading text-xl font-semibold text-foreground mt-8">Consult Your Doctor</h2>
-          <p>Always consult your medical team for decisions about fertility treatment, medication, or health concerns. SaShaktii is designed to complement — not replace — your medical care.</p>
+          <p>Always consult your medical team for decisions about fertility treatment, medication, or health concerns. SaShaktii is designed to complement, not replace, your medical care.</p>
         </div>
       </div>
     </section>
