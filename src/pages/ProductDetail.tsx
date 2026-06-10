@@ -505,21 +505,19 @@ function GridCard({
       className="group bg-card rounded-3xl overflow-hidden border border-border/40 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col"
     >
       {(item.assetVariant || item.thumbnail) && (
-        <div className="relative">
+        <div className={`relative ${aspectClass} overflow-hidden`}>
           {item.assetVariant ? (
             <BrandedAssetCard
               variant={item.assetVariant}
               orientation={orientation}
-              className={`${aspectClass} w-full`}
+              className="absolute inset-0"
             />
           ) : (
-            <div className={`${aspectClass} overflow-hidden`}>
-              <img
-                src={item.thumbnail}
-                alt={item.title}
-                className="w-full h-full object-cover"
-              />
-            </div>
+            <img
+              src={item.thumbnail}
+              alt={item.title}
+              className="w-full h-full object-cover"
+            />
           )}
           {item.duration && (
             <span className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-foreground/80 text-background text-[10px] font-semibold tracking-wide backdrop-blur-sm">

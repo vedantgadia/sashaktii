@@ -227,7 +227,10 @@ export default function BrandedAssetCard({
   const illoSize = orientation === "landscape" ? "w-[58%] max-w-[150px]" : "w-[72%] max-w-[180px]";
 
   return (
-    <div className={`relative overflow-hidden ${cfg.bg} ${className}`}>
+    // NOTE: no `relative` here — the call site passes `absolute inset-0` so this
+    // fills its aspect wrapper. (Having both `relative` and `absolute` lets Tailwind's
+    // `relative` win, collapsing the card to zero height.)
+    <div className={`overflow-hidden ${cfg.bg} ${className}`}>
       {/* Soft decorative blobs */}
       <div className={`absolute -top-10 -right-8 w-32 h-32 rounded-full ${cfg.decor1} blur-2xl`} />
       <div className={`absolute -bottom-12 -left-8 w-36 h-36 rounded-full ${cfg.decor2} blur-2xl`} />
