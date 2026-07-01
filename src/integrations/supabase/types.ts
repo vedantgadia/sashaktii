@@ -208,6 +208,57 @@ export type Database = {
         }
         Relationships: []
       }
+      download_events: {
+        Row: {
+          created_at: string
+          file_href: string | null
+          id: string
+          lead_email: string | null
+          lead_id: string | null
+          lead_name: string | null
+          product_slug: string
+          product_title: string | null
+          referrer: string | null
+          resource_id: string
+          resource_label: string | null
+          resource_type: string | null
+          source: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          created_at?: string
+          file_href?: string | null
+          id?: string
+          lead_email?: string | null
+          lead_id?: string | null
+          lead_name?: string | null
+          product_slug: string
+          product_title?: string | null
+          referrer?: string | null
+          resource_id: string
+          resource_label?: string | null
+          resource_type?: string | null
+          source?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          created_at?: string
+          file_href?: string | null
+          id?: string
+          lead_email?: string | null
+          lead_id?: string | null
+          lead_name?: string | null
+          product_slug?: string
+          product_title?: string | null
+          referrer?: string | null
+          resource_id?: string
+          resource_label?: string | null
+          resource_type?: string | null
+          source?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       faqs: {
         Row: {
           answer: string
@@ -232,6 +283,54 @@ export type Database = {
           is_published?: boolean
           question?: string
           sort_order?: number
+        }
+        Relationships: []
+      }
+      purchases: {
+        Row: {
+          amount: number
+          buyer_email: string
+          buyer_name: string | null
+          buyer_phone: string | null
+          created_at: string
+          currency: string
+          id: string
+          paid_at: string | null
+          product_slug: string
+          product_title: string | null
+          razorpay_order_id: string
+          razorpay_payment_id: string | null
+          status: string
+        }
+        Insert: {
+          amount: number
+          buyer_email: string
+          buyer_name?: string | null
+          buyer_phone?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          paid_at?: string | null
+          product_slug: string
+          product_title?: string | null
+          razorpay_order_id: string
+          razorpay_payment_id?: string | null
+          status?: string
+        }
+        Update: {
+          amount?: number
+          buyer_email?: string
+          buyer_name?: string | null
+          buyer_phone?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          paid_at?: string | null
+          product_slug?: string
+          product_title?: string | null
+          razorpay_order_id?: string
+          razorpay_payment_id?: string | null
+          status?: string
         }
         Relationships: []
       }
@@ -324,7 +423,20 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      download_stats: {
+        Row: {
+          first_downloaded_at: string | null
+          last_downloaded_at: string | null
+          product_slug: string | null
+          product_title: string | null
+          resource_id: string | null
+          resource_label: string | null
+          resource_type: string | null
+          total_downloads: number | null
+          unique_people: number | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       [_ in never]: never
