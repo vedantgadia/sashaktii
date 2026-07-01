@@ -41,7 +41,7 @@ type TrackArgs = {
   resourceLabel?: string;
   resourceType?: string;
   fileHref: string;
-  source: "product_detail" | "resource_listing";
+  source: "product_detail" | "resource_listing" | "paid_product";
 };
 
 /**
