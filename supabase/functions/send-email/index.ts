@@ -226,6 +226,56 @@ Deno.serve(async (req) => {
           <p>With love,<br/>Team SaShaktii</p>
         `,
       });
+    } else if (type === 'product_download') {
+      const { first_name, email, phone, product } = data;
+
+      if (!email || !product) {
+        return new Response(JSON.stringify({ error: 'Missing required fields' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      if (typeof email !== 'string' || !isValidEmail(email) ||
+          typeof product !== 'string' || product.length > 200 ||
+          (first_name && (typeof first_name !== 'string' || first_name.length > 200)) ||
+          (phone && (typeof phone !== 'string' || phone.length > 30))) {
+        return new Response(JSON.stringify({ error: 'Invalid input' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const safeName = first_name ? escapeHtml(String(first_name).trim()) : '';
+      const safeEmail = escapeHtml(email.trim());
+      const safePhone = phone ? escapeHtml(String(phone).trim()) : 'N/A';
+      const safeProduct = escapeHtml(product.trim());
+
+      emails.push({
+        from: fromEmail,
+        to: [adminEmail],
+        subject: `New Download: ${safeProduct} — ${safeName || safeEmail}`,
+        html: `
+          <h2>New Toolkit Download</h2>
+          <p><strong>Product:</strong> ${safeProduct}</p>
+          <p><strong>Name:</strong> ${safeName || 'N/A'}</p>
+          <p><strong>Email:</strong> ${safeEmail}</p>
+          <p><strong>Phone:</strong> ${safePhone}</p>
+        `,
+      });
+
+      emails.push({
+        from: fromEmail,
+        to: [email.trim()],
+        subject: `Your download is ready: ${safeProduct} 💛`,
+        html: `
+          <p>Hi${safeName ? ` ${safeName}` : ''},</p>
+          <p>Thank you for downloading <strong>${safeProduct}</strong>. We hope it brings you a moment of calm and clarity. 💛</p>
+          <p>If you'd like to speak with Archana directly, you can book a gentle Emotional Mapping Call here:<br/>
+          <a href="https://calendly.com/sashaktii/30min">Book a Meeting</a></p>
+          <p>With love,<br/>Team SaShaktii</p>
+        `,
+      });
     } else if (type === 'compatibility') {
       const {
         name, email, phone,
