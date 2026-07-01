@@ -10,7 +10,10 @@ import twwAudio3 from "@/assets/tww/audio3-hope-without-pressure.png";
 
 export type ProductFile = {
   label: string;
-  href: string;
+  /** Free items: public path under /downloads. Paid items omit this (signed at runtime). */
+  href?: string;
+  /** Paid items: path inside the private `paid-products` bucket (authoritative copy lives server-side). */
+  storagePath?: string;
   type: "pdf" | "audio" | "image";
 };
 
@@ -55,15 +58,25 @@ export type EditorialCoverContent = {
   bullets: string[];
 };
 
+export type ProductPrice = {
+  mrpInr: number;
+  saleInr: number;
+  offerLabel: string;
+};
+
 export type Product = {
   slug: string;
   status: "available" | "coming_soon";
+  /** Free products use the email gate; paid products use Razorpay. Defaults to "free". */
+  access?: "free" | "paid";
+  /** Display-only pricing for paid products (authoritative amount lives in the edge function). */
+  price?: ProductPrice;
   title: string;
   shortTitle: string;
   tagline: string;
   oneLiner: string;
   heroBlurb: string;
-  thumbnailListing: string;
+  thumbnailListing?: string;
   heroThumbnails?: string[];
   badges: string[];
   /** Short content used for the designed EditorialCover (hero + listing tile). */
@@ -428,9 +441,184 @@ export const products: Product[] = [
       },
     ],
   },
+
+  // ============ PAID: AFTER THE CRASH ============
+  {
+    slug: "after-the-crash",
+    status: "available",
+    access: "paid",
+    price: { mrpInr: 999, saleInr: 499, offerLabel: "Early Bird · 50% Off" },
+    title: "After the Crash",
+    shortTitle: "After the Crash",
+    tagline: "7-Day Emotional Recovery Program",
+    oneLiner: "The 7-day emotional recovery workbook for the days nobody prepares you for.",
+    heroBlurb:
+      "You got the result. It was not the one you needed. And now everyone around you has moved on, while something inside you has not. This is a seven-day workbook built for the raw, difficult days that follow a failed cycle, when you are still functioning on the outside and quietly falling apart on the inside.",
+    badges: ["Premium", "7-Day Program", "PDF Workbook"],
+    cover: {
+      eyebrow: "7-Day Emotional Recovery",
+      title: "After the Crash",
+      subtitle: "For the woman who needs to find solid ground again.",
+      bullets: ["A daily practice for the worst 7 days", "The language for what you feel", "Your path back to yourself"],
+    },
+    scene: "crash-ground",
+    sections: [
+      {
+        id: "program",
+        layout: "feature",
+        items: [
+          {
+            badgeLabel: "7-DAY PROGRAM",
+            title: "After the Crash",
+            tagline: "7-Day Emotional Recovery Program",
+            oneLiner: "For the woman who needs to find solid ground again.",
+            intro:
+              "This is not a motivational guide. It is not about staying positive or trying again quickly. Each day is one practice: a script written to meet you exactly where you are, a journal prompt with space to write, and a small physical ritual that takes under two minutes. The whole thing takes twenty minutes a day.",
+            body:
+              "By Day 7, you will have named your grief, reconnected with your body, released some of what you have been carrying, and remembered who you are beyond this journey. It does not promise a different result. It promises a different way of going through this.",
+            bulletsHeading: "What is inside",
+            bullets: [
+              "Seven 2-page daily spreads with guided practice, journal space and ritual",
+              "NLP-forward scripts written to meet you exactly where you are",
+              "EFT tapping sequences woven into each day naturally",
+              "Ho'oponopono practice on Days 1, 3 and 7",
+              "Downloadable PDF, yours to keep and return to",
+            ],
+            closing: "With more steadiness, more self-compassion, and a genuine path back to yourself before the next chapter begins.",
+            sceneVariant: "crash-ground",
+            file: {
+              label: "Download the Program (PDF)",
+              storagePath: "after-the-crash/after-the-crash.pdf",
+              type: "pdf",
+            },
+            accent: "secondary",
+            available: true,
+          },
+        ],
+      },
+    ],
+  },
+
+  // ============ PAID: BEFORE WE BEGIN AGAIN ============
+  {
+    slug: "before-we-begin-again",
+    status: "available",
+    access: "paid",
+    price: { mrpInr: 999, saleInr: 499, offerLabel: "Early Bird · 50% Off" },
+    title: "Before We Begin Again",
+    shortTitle: "Before We Begin Again",
+    tagline: "5-Day Emotional Preparation Program",
+    oneLiner: "The 5-day emotional preparation workbook for the space between one cycle and the next.",
+    heroBlurb:
+      "Most women move from one cycle to the next carrying everything the last one left behind. The residue of grief. The learned hesitation before hoping. Your medical team prepares your body for what comes next. Nobody prepares the emotional part. This five-day workbook is for that gap between cycles.",
+    badges: ["Premium", "5-Day Program", "PDF Workbook"],
+    cover: {
+      eyebrow: "5-Day Emotional Preparation",
+      title: "Before We Begin Again",
+      subtitle: "For the woman who is ready to prepare, not just proceed.",
+      bullets: ["Clear what the last cycle left behind", "Rebuild your relationship with your body", "Go into the next chapter genuinely ready"],
+    },
+    scene: "begin-again",
+    sections: [
+      {
+        id: "program",
+        layout: "feature",
+        items: [
+          {
+            badgeLabel: "5-DAY PROGRAM",
+            title: "Before We Begin Again",
+            tagline: "5-Day Emotional Preparation Program",
+            oneLiner: "For the woman who is ready to prepare, not just proceed.",
+            intro:
+              "The quiet window before the next protocol begins is your chance to clear what needs clearing and genuinely prepare what comes next. Not with more supplements or more research. With the emotional groundwork that makes every other preparation more effective.",
+            body:
+              "Each day builds on the one before. Day 1 clears the residue of the last cycle. Day 2 rebuilds your relationship with your body. Day 3 names the fears directly. Day 4 teaches you to hope fully without your sense of self riding on the result. Day 5 is a full written declaration of readiness, in your own words.",
+            bulletsHeading: "What is inside",
+            bullets: [
+              "Five 2-page daily spreads with guided practice, journal space and ritual",
+              "Day 3 Fear Inventory to name and disarm what has been running silently",
+              "Hope Without Attachment practice on Day 4",
+              "A written Declaration of Readiness on Day 5 to carry into your next cycle",
+              "Downloadable PDF, pairs naturally with After the Crash",
+            ],
+            closing: "Five days. Twenty minutes each. One genuine shift in how you enter your next chapter.",
+            sceneVariant: "begin-again",
+            file: {
+              label: "Download the Program (PDF)",
+              storagePath: "before-we-begin-again/before-we-begin-again.pdf",
+              type: "pdf",
+            },
+            accent: "primary",
+            available: true,
+          },
+        ],
+      },
+    ],
+  },
+
+  // ============ PAID: TOGETHER THROUGH THIS ============
+  {
+    slug: "together-through-this",
+    status: "available",
+    access: "paid",
+    price: { mrpInr: 999, saleInr: 499, offerLabel: "Early Bird · 50% Off" },
+    title: "Together Through This",
+    shortTitle: "Together Through This",
+    tagline: "9 Practices for Couples",
+    oneLiner: "9 practices for the couple who love each other and are still somehow drifting apart.",
+    heroBlurb:
+      "At some point on this journey, you stopped going through it together and started going through it in parallel. Both present. Both suffering. Both increasingly alone. He is not distant because he does not care. He is distant because he is terrified and has no language for it. This three-week workbook is the first emotional support designed for both of you, together.",
+    badges: ["Premium", "3-Week Program", "For Couples"],
+    cover: {
+      eyebrow: "9 Practices for Couples",
+      title: "Together Through This",
+      subtitle: "For the couple going through it side by side, but not yet together.",
+      bullets: ["A shared language for the hardest moments", "A five-minute daily ritual for connection", "3 weeks · 3 practices per week · 20 min each"],
+    },
+    scene: "together-couple",
+    sections: [
+      {
+        id: "program",
+        layout: "feature",
+        items: [
+          {
+            badgeLabel: "9 PRACTICES FOR COUPLES",
+            title: "Together Through This",
+            tagline: "9 Practices for Couples",
+            oneLiner: "For the couple going through it side by side, but not yet together.",
+            intro:
+              "Nine practices across three weeks, done side by side, in the same room, in under twenty minutes each. Week One helps each of you regulate individually. Week Two brings you back to each other. Week Three builds a shared daily ritual that becomes your anchor for everything the journey still asks of you.",
+            body:
+              "You will build a private emotional language that only the two of you know. You will practise a five-minute morning ritual that keeps connection alive even on the hardest days. You will leave with an Anchor Statement, a sentence you write together, sign, and return to when things get hard.",
+            bulletsHeading: "What is inside",
+            bullets: [
+              "Three week-header pages and nine 2-page practice spreads",
+              "Week One: regulate individually. Week Two: reconnect. Week Three: build your ritual",
+              "Couples EFT tapping sequences done simultaneously",
+              "A shared emotional language you build together in Practice 7",
+              "Signed Anchor Statement page and a tear-out Five-Minute Ritual Card",
+              "Downloadable PDF for both partners to use together",
+            ],
+            closing: "Built from four years of lived experience inside a marriage navigating exactly what yours is navigating now.",
+            sceneVariant: "together-couple",
+            file: {
+              label: "Download the Program (PDF)",
+              storagePath: "together-through-this/together-through-this.pdf",
+              type: "pdf",
+            },
+            accent: "primary",
+            available: true,
+          },
+        ],
+      },
+    ],
+  },
 ];
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+
+export const freeProducts = () => products.filter((p) => (p.access ?? "free") === "free");
+export const paidProducts = () => products.filter((p) => p.access === "paid");
 
 /**
  * Standalone audio tiles shown on the listing page so users can grab a single

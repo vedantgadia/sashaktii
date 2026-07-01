@@ -222,7 +222,7 @@ Deno.serve(async (req) => {
           <p>We're carefully crafting each resource with love, and you'll be among the first to know when it's ready.</p>
           <p>In the meantime, if you'd like to connect with Archana Khemka for a personal conversation, you can book a convenient time here:<br/>
           <a href="https://calendly.com/sashaktii/30min">Book a Meeting</a></p>
-          <p>Remember — you are not alone on this journey.</p>
+          <p>Remember, you are not alone on this journey.</p>
           <p>With love,<br/>Team SaShaktii</p>
         `,
       });
@@ -271,7 +271,7 @@ Deno.serve(async (req) => {
         { q: 'Q2. How long have you been on this journey?', a: journey_duration },
         { q: 'Q3. How old are you?', a: age_range },
         { q: 'Q4. What has your medical journey looked like so far?', a: medicalList },
-        { q: 'Q5. How emotionally heavy does life feel right now? (1–10)', a: `${emotional_load}/10` },
+        { q: 'Q5. How emotionally heavy does life feel right now? (1 to 10)', a: `${emotional_load}/10` },
         { q: 'Q6. What feels hardest at this moment?', a: withOther(primary_pain, primary_pain_other) },
         { q: 'Q7. How emotionally supported do you feel right now?', a: support_level },
         { q: "Q8. Which statement feels closest to how you're coping?", a: withOther(coping_style, coping_style_other) },

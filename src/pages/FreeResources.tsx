@@ -17,7 +17,7 @@ import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import heroArches from "@/assets/toolkit-hero-arches.jpg";
-import { products, type Product, type ProductItem, getStandaloneAudios } from "@/data/products";
+import { type Product, type ProductItem, getStandaloneAudios, freeProducts, paidProducts } from "@/data/products";
 import ProductScene from "@/components/ProductScene";
 import BrandedAssetCard from "@/components/BrandedAssetCard";
 import DownloadGateDialog from "@/components/DownloadGateDialog";
@@ -32,10 +32,10 @@ const FreeResources = () => {
 
   const audios = getStandaloneAudios();
 
-  // Hydrate unlocked state from sessionStorage on mount
+  // Hydrate unlocked state from sessionStorage on mount (free products only)
   useEffect(() => {
     const next = new Set<string>();
-    products.forEach((p) => {
+    freeProducts().forEach((p) => {
       if (sessionStorage.getItem(`unlocked_${p.slug}`) === "true") next.add(p.slug);
     });
     setUnlockedSlugs(next);
@@ -140,7 +140,7 @@ const FreeResources = () => {
             variants={stagger}
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
           >
-            {products.map((product) => (
+            {freeProducts().map((product) => (
               <ProductCard
                 key={product.slug}
                 product={product}
@@ -150,6 +150,56 @@ const FreeResources = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* ===== PREMIUM PROGRAMS ===== */}
+      {paidProducts().length > 0 && (
+        <section className="relative py-16 md:py-24 px-4 bg-primary text-primary-foreground overflow-hidden">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-[0.08] pointer-events-none">
+            <LotusWatermark className="w-[600px] h-[600px] [&_*]:!text-primary-foreground" />
+          </div>
+          <div className="container mx-auto max-w-6xl relative z-10">
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={stagger}
+              className="text-center mb-14"
+            >
+              <motion.p
+                variants={fadeInUp}
+                className="text-xs font-semibold tracking-[0.3em] uppercase mb-4 opacity-80"
+              >
+                ✦ Premium Programs
+              </motion.p>
+              <motion.h2
+                variants={fadeInUp}
+                className="text-3xl md:text-5xl font-heading mb-4 leading-tight tracking-tight text-balance"
+              >
+                Go deeper, at your own{" "}
+                <span className="italic opacity-90 whitespace-nowrap">pace.</span>
+              </motion.h2>
+              <motion.p variants={fadeInUp} className="max-w-xl mx-auto text-base md:text-lg opacity-85">
+                Guided workbooks for the hardest chapters, each a complete program you keep for life.
+              </motion.p>
+              <motion.p variants={fadeInUp} className="mt-4 inline-block px-4 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-bold uppercase tracking-wider">
+                Early Bird · 50% Off for a limited time
+              </motion.p>
+            </motion.div>
+
+            <motion.div
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={stagger}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"
+            >
+              {paidProducts().map((product) => (
+                <PremiumCard key={product.slug} product={product} />
+              ))}
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* ===== QUICK AUDIOS ===== */}
       {audios.length > 0 && (
@@ -305,6 +355,59 @@ function ProductCard({ product, onNotify }: { product: Product; onNotify: () => 
     </Link>
   ) : (
     <div className="h-full">{card}</div>
+  );
+}
+
+function PremiumCard({ product }: { product: Product }) {
+  const price = product.price;
+  return (
+    <Link to={`/free-resources/${product.slug}`} className="block h-full">
+      <motion.div
+        variants={fadeInUp}
+        className="group relative bg-card rounded-3xl overflow-hidden border border-border/40 shadow-lg h-full flex flex-col hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300"
+      >
+        <div className="relative overflow-hidden">
+          <ProductScene
+            variant={product.scene}
+            className="aspect-[4/3] transition-transform duration-500 group-hover:scale-105"
+          />
+          <div className="absolute top-4 left-4">
+            <span className="px-3 py-1 rounded-full bg-foreground text-background text-[10px] font-bold uppercase tracking-wider shadow-sm">
+              Premium
+            </span>
+          </div>
+          {price && (
+            <div className="absolute top-4 right-4">
+              <span className="px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-[10px] font-bold uppercase tracking-wider shadow-sm">
+                {price.offerLabel}
+              </span>
+            </div>
+          )}
+        </div>
+
+        <div className="px-6 pt-5 pb-6 flex-1 flex flex-col">
+          <h3 className="text-xl md:text-2xl font-heading font-semibold text-foreground mb-1.5 leading-tight">
+            {product.title}
+          </h3>
+          <p className="text-sm font-heading italic text-secondary mb-3">{product.tagline}</p>
+          <p className="text-muted-foreground leading-relaxed text-sm mb-5 flex-1">
+            {product.oneLiner}
+          </p>
+
+          {price && (
+            <div className="flex items-center gap-2.5 mb-4">
+              <span className="text-muted-foreground line-through text-sm">₹{price.mrpInr}</span>
+              <span className="text-2xl font-heading font-bold text-foreground">₹{price.saleInr}</span>
+            </div>
+          )}
+
+          <div className="inline-flex items-center text-secondary font-semibold text-sm">
+            Explore the program{" "}
+            <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+          </div>
+        </div>
+      </motion.div>
+    </Link>
   );
 }
 

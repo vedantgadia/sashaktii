@@ -7,21 +7,38 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import LotusWatermark from "@/components/LotusWatermark";
 import DownloadGateDialog from "@/components/DownloadGateDialog";
+import PaymentGateDialog, { type PurchasedFile } from "@/components/PaymentGateDialog";
 import ProductScene from "@/components/ProductScene";
 import BrandedAssetCard from "@/components/BrandedAssetCard";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { trackDownload } from "@/lib/analytics";
-import { getProduct, type ProductItem, type ProductSection } from "@/data/products";
+import { getProduct, type ProductItem, type ProductSection, type ProductPrice } from "@/data/products";
 
 export default function ProductDetail() {
   const { slug = "" } = useParams<{ slug: string }>();
   const product = getProduct(slug);
+  const isPaid = product?.access === "paid";
 
   const [unlocked, setUnlocked] = useState(false);
   const [gateOpen, setGateOpen] = useState(false);
+  const [purchasedFiles, setPurchasedFiles] = useState<PurchasedFile[]>([]);
 
   useEffect(() => {
     if (!product || product.status !== "available") return;
+    if (product.access === "paid") {
+      // Paid: restore prior purchase from this session; never auto-open checkout.
+      const stored = sessionStorage.getItem(`purchased_${product.slug}`);
+      if (stored) {
+        try {
+          setPurchasedFiles(JSON.parse(stored) as PurchasedFile[]);
+          setUnlocked(true);
+        } catch {
+          /* ignore malformed */
+        }
+      }
+      return;
+    }
+    // Free: auto-open the email gate unless already unlocked this session.
     const alreadyUnlocked = sessionStorage.getItem(`unlocked_${product.slug}`) === "true";
     if (alreadyUnlocked) {
       setUnlocked(true);
@@ -47,13 +64,27 @@ export default function ProductDetail() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <DownloadGateDialog
-        open={gateOpen}
-        onOpenChange={setGateOpen}
-        productSlug={product.slug}
-        productTitle={product.title}
-        onUnlock={() => setUnlocked(true)}
-      />
+      {isPaid && product.price ? (
+        <PaymentGateDialog
+          open={gateOpen}
+          onOpenChange={setGateOpen}
+          productSlug={product.slug}
+          productTitle={product.title}
+          price={product.price}
+          onUnlock={(files) => {
+            setPurchasedFiles(files);
+            setUnlocked(true);
+          }}
+        />
+      ) : (
+        <DownloadGateDialog
+          open={gateOpen}
+          onOpenChange={setGateOpen}
+          productSlug={product.slug}
+          productTitle={product.title}
+          onUnlock={() => setUnlocked(true)}
+        />
+      )}
 
       {/* Breadcrumb */}
       <div className="pt-24 md:pt-28 pb-2 px-4">
@@ -117,6 +148,31 @@ export default function ProductDetail() {
                   </span>
                 ))}
               </motion.div>
+
+              {isPaid && product.price && (
+                <motion.div variants={fadeInUp} className="mb-8">
+                  <div className="flex flex-wrap items-center gap-3 mb-3">
+                    <span className="text-muted-foreground line-through text-xl">₹{product.price.mrpInr}</span>
+                    <span className="text-4xl font-heading font-bold text-foreground">₹{product.price.saleInr}</span>
+                    <span className="px-3 py-1 rounded-full bg-secondary text-secondary-foreground text-[11px] font-bold uppercase tracking-wider">
+                      {product.price.offerLabel}
+                    </span>
+                  </div>
+                  {!unlocked && (
+                    <Button
+                      onClick={() => setGateOpen(true)}
+                      size="lg"
+                      className="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-8 py-6 rounded-full shadow-lg"
+                    >
+                      Buy Now & Download <ArrowRight className="ml-2 h-5 w-5" />
+                    </Button>
+                  )}
+                  <p className="text-xs text-muted-foreground mt-3">
+                    Instant download · Lifetime access · Secure Razorpay payment
+                  </p>
+                </motion.div>
+              )}
+
               <motion.p
                 variants={fadeInUp}
                 className="text-sm font-heading italic text-foreground/70"
@@ -146,6 +202,10 @@ export default function ProductDetail() {
           alternateBg={idx % 2 === 0}
           unlocked={unlocked}
           onLockedClick={handleLockedClick}
+          isPaid={isPaid}
+          price={product.price}
+          purchasedFiles={purchasedFiles}
+          onBuy={() => setGateOpen(true)}
         />
       ))}
 
@@ -255,6 +315,13 @@ export default function ProductDetail() {
 
 // ============ SECTION RENDERER ============
 
+type PaidCtx = {
+  isPaid: boolean;
+  price?: ProductPrice;
+  purchasedFiles: PurchasedFile[];
+  onBuy: () => void;
+};
+
 function SectionRenderer({
   section,
   productSlug,
@@ -262,6 +329,10 @@ function SectionRenderer({
   alternateBg,
   unlocked,
   onLockedClick,
+  isPaid,
+  price,
+  purchasedFiles,
+  onBuy,
 }: {
   section: ProductSection;
   productSlug: string;
@@ -269,9 +340,10 @@ function SectionRenderer({
   alternateBg: boolean;
   unlocked: boolean;
   onLockedClick: (e: React.MouseEvent) => void;
-}) {
+} & PaidCtx) {
   const bgClass = alternateBg ? "bg-muted" : "bg-background";
   const hasHeader = section.eyebrow || section.heading || section.subheading;
+  const paid: PaidCtx = { isPaid, price, purchasedFiles, onBuy };
 
   return (
     <section className={`py-16 md:py-20 ${bgClass} px-4`}>
@@ -323,6 +395,7 @@ function SectionRenderer({
                 showBadge={section.items.length > 1 || !!item.badgeLabel}
                 unlocked={unlocked}
                 onLockedClick={onLockedClick}
+                paid={paid}
               />
             ))}
           </div>
@@ -341,6 +414,7 @@ function SectionRenderer({
                     orientation={isAudioSection ? "landscape" : "portrait"}
                     unlocked={unlocked}
                     onLockedClick={onLockedClick}
+                    paid={paid}
                   />
                 ))}
               </div>
@@ -361,6 +435,7 @@ function FeatureCard({
   showBadge,
   unlocked,
   onLockedClick,
+  paid,
 }: {
   item: ProductItem;
   productSlug: string;
@@ -369,6 +444,7 @@ function FeatureCard({
   showBadge: boolean;
   unlocked: boolean;
   onLockedClick: (e: React.MouseEvent) => void;
+  paid: PaidCtx;
 }) {
   const accent = item.accent ?? "secondary";
   const accentBg = accent === "secondary" ? "bg-secondary" : "bg-primary";
@@ -490,6 +566,7 @@ function FeatureCard({
           unlocked={unlocked}
           onLockedClick={onLockedClick}
           size="large"
+          paid={paid}
         />
       </motion.div>
     </motion.div>
@@ -505,6 +582,7 @@ function GridCard({
   orientation = "portrait",
   unlocked,
   onLockedClick,
+  paid,
 }: {
   item: ProductItem;
   productSlug: string;
@@ -512,6 +590,7 @@ function GridCard({
   orientation?: "portrait" | "landscape";
   unlocked: boolean;
   onLockedClick: (e: React.MouseEvent) => void;
+  paid: PaidCtx;
 }) {
   const accent = item.accent ?? "secondary";
   const accentText = accent === "secondary" ? "text-secondary" : "text-primary";
@@ -593,6 +672,7 @@ function GridCard({
             onLockedClick={onLockedClick}
             size="compact"
             isAudio={isAudio}
+            paid={paid}
           />
         </div>
       </div>
@@ -610,6 +690,7 @@ function DownloadButton({
   onLockedClick,
   size,
   isAudio = false,
+  paid,
 }: {
   item: ProductItem;
   productSlug: string;
@@ -618,6 +699,7 @@ function DownloadButton({
   onLockedClick: (e: React.MouseEvent) => void;
   size: "large" | "compact";
   isAudio?: boolean;
+  paid: PaidCtx;
 }) {
   const accent = item.accent ?? "secondary";
   const accentBg = accent === "secondary" ? "bg-secondary" : "bg-primary";
@@ -639,6 +721,47 @@ function DownloadButton({
 
   if (!item.file) return null;
 
+  // ---- Paid product download ----
+  if (paid.isPaid) {
+    if (paid.purchasedFiles.length > 0) {
+      return (
+        <div className="flex flex-col gap-3">
+          {paid.purchasedFiles.map((f) => (
+            <a
+              key={f.url}
+              href={f.url}
+              download
+              onClick={() =>
+                trackDownload({
+                  productSlug,
+                  productTitle,
+                  resourceLabel: f.label,
+                  resourceType: item.file!.type,
+                  fileHref: item.file!.storagePath ?? f.url,
+                  source: "paid_product",
+                })
+              }
+              className={`inline-flex items-center gap-2.5 ${accentBg} hover:opacity-90 text-secondary-foreground ${sizeClasses} shadow-md font-medium transition-opacity`}
+            >
+              <Download className={size === "large" ? "w-5 h-5" : "w-4 h-4"} />
+              {f.label}
+            </a>
+          ))}
+        </div>
+      );
+    }
+    return (
+      <button
+        type="button"
+        onClick={paid.onBuy}
+        className={`inline-flex items-center gap-2.5 ${accentBg} hover:opacity-90 text-secondary-foreground ${sizeClasses} shadow-md font-medium transition-opacity`}
+      >
+        <Lock className={size === "large" ? "w-5 h-5" : "w-4 h-4"} />
+        {paid.price ? `Buy Now · ₹${paid.price.saleInr}` : "Buy Now"}
+      </button>
+    );
+  }
+
   if (unlocked) {
     return (
       <a
@@ -650,7 +773,7 @@ function DownloadButton({
             productTitle,
             resourceLabel: item.file!.label,
             resourceType: item.file!.type,
-            fileHref: item.file!.href,
+            fileHref: item.file!.href ?? "",
             source: "product_detail",
           })
         }

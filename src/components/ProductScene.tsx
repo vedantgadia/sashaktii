@@ -191,6 +191,87 @@ const TwwWaitScene = () => (
   </svg>
 );
 
+// After the Crash: a woman steadying herself, finding solid ground again.
+const CrashGroundScene = () => (
+  <svg viewBox="0 0 360 380" className="w-full h-full" preserveAspectRatio="xMidYMid meet">
+    <circle cx="180" cy="200" r="130" fill="hsl(var(--secondary))" opacity="0.06" />
+    {/* woman, head bowed slightly (tilt) */}
+    <g transform="translate(0 30)">
+      <Woman cx={180} color="hsl(var(--secondary) / 0.5)" hairColor="hsl(var(--foreground) / 0.34)" tilt={6} />
+      <Heart x={180} y={250} s={0.85} color="hsl(var(--secondary))" opacity={0.8} />
+      <Heart x={180} y={250} s={0.48} color="#FBEAD2" opacity={0.9} />
+    </g>
+    {/* solid ground line */}
+    <line x1="46" y1="330" x2="314" y2="330" stroke="hsl(var(--foreground))" strokeOpacity="0.28" strokeWidth="2.5" strokeLinecap="round" />
+    {/* small sprout rising from the ground */}
+    <g stroke="hsl(var(--primary) / 0.6)" strokeWidth="2.5" strokeLinecap="round" fill="none">
+      <path d="M180 330 L180 300" />
+    </g>
+    <Petal x={172} y={300} rotate={-55} scale={0.7} color="hsl(var(--primary) / 0.6)" />
+    <Petal x={188} y={300} rotate={55} scale={0.7} color="hsl(var(--secondary) / 0.55)" />
+    {/* two small grounding stones */}
+    <circle cx="120" cy="336" r="5" fill="hsl(var(--foreground) / 0.2)" />
+    <circle cx="240" cy="336" r="6" fill="hsl(var(--foreground) / 0.18)" />
+    <Sparkle x={98} y={120} s={0.8} color="hsl(var(--secondary))" />
+    <Sparkle x={266} y={132} s={0.7} color="hsl(var(--primary))" />
+  </svg>
+);
+
+// Before We Begin Again: a woman facing the dawn, ready to step forward.
+const BeginAgainScene = () => {
+  const rays = [200, 220, 240, 260, 280, 300, 320, 340].map((a, i) => {
+    const rad = (a * Math.PI) / 180;
+    return (
+      <line
+        key={i}
+        x1={180 + Math.cos(rad) * 66}
+        y1={150 + Math.sin(rad) * 66}
+        x2={180 + Math.cos(rad) * 88}
+        y2={150 + Math.sin(rad) * 88}
+        stroke="hsl(var(--secondary) / 0.4)"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+      />
+    );
+  });
+  return (
+    <svg viewBox="0 0 360 380" className="w-full h-full" preserveAspectRatio="xMidYMid meet">
+      {/* rising sun of a new cycle */}
+      {rays}
+      <circle cx="180" cy="150" r="52" fill="hsl(var(--secondary) / 0.5)" />
+      <circle cx="180" cy="150" r="52" fill="none" stroke="hsl(var(--secondary) / 0.3)" strokeWidth="2" />
+      {/* woman before the light */}
+      <g transform="translate(0 42)">
+        <Woman cx={180} color="hsl(var(--primary) / 0.55)" hairColor="hsl(var(--foreground) / 0.34)" />
+      </g>
+      {/* threshold ground */}
+      <path d="M0 322 Q90 306 180 320 T360 322 L360 380 L0 380 Z" fill="hsl(var(--primary))" fillOpacity="0.14" />
+      <Sparkle x={96} y={92} s={0.8} color="hsl(var(--secondary))" />
+      <Sparkle x={262} y={104} s={0.7} color="hsl(var(--secondary))" />
+    </svg>
+  );
+};
+
+// Together Through This: two figures side by side, a shared anchor between them.
+const TogetherCoupleScene = () => (
+  <svg viewBox="0 0 360 380" className="w-full h-full" preserveAspectRatio="xMidYMid meet">
+    <circle cx="180" cy="200" r="140" fill="hsl(var(--primary))" opacity="0.05" />
+    {/* two figures side by side */}
+    <g transform="translate(0 26)">
+      <Woman cx={132} color="hsl(var(--secondary) / 0.5)" hairColor="hsl(var(--foreground) / 0.32)" />
+      <Woman cx={228} color="hsl(var(--primary) / 0.5)" hairColor="hsl(var(--foreground) / 0.32)" />
+      {/* connecting arc between them (their bond) */}
+      <path d="M150 250 Q180 232 210 250" stroke="hsl(var(--foreground) / 0.3)" strokeWidth="2" fill="none" strokeLinecap="round" />
+      {/* shared anchor heart with a small flame glow */}
+      <Heart x={180} y={262} s={1.05} color="hsl(var(--secondary))" opacity={0.85} />
+      <Heart x={180} y={262} s={0.58} color="#FBEAD2" opacity={0.95} />
+      <circle cx="180" cy="250" r="14" fill="hsl(var(--secondary) / 0.15)" />
+    </g>
+    <Sparkle x={92} y={112} s={0.85} color="hsl(var(--secondary))" />
+    <Sparkle x={272} y={120} s={0.85} color="hsl(var(--primary))" />
+  </svg>
+);
+
 /* ============================================================
    CONFIG + WRAPPER
    ============================================================ */
@@ -226,6 +307,24 @@ const scenes: Record<string, SceneCfg> = {
     blob1: "bg-secondary/14",
     blob2: "bg-primary/12",
     scene: <TwwWaitScene />,
+  },
+  "crash-ground": {
+    bg: "bg-gradient-to-br from-[#F5E3E2] via-[#EFE6DC] to-[#E7EBDF]",
+    blob1: "bg-secondary/16",
+    blob2: "bg-primary/12",
+    scene: <CrashGroundScene />,
+  },
+  "begin-again": {
+    bg: "bg-gradient-to-br from-[#F7EADD] via-[#F1EBDE] to-[#E8EEE0]",
+    blob1: "bg-secondary/14",
+    blob2: "bg-primary/14",
+    scene: <BeginAgainScene />,
+  },
+  "together-couple": {
+    bg: "bg-gradient-to-br from-[#F3E6EA] via-[#EEEADE] to-[#E6EFE8]",
+    blob1: "bg-secondary/15",
+    blob2: "bg-primary/13",
+    scene: <TogetherCoupleScene />,
   },
 };
 

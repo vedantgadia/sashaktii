@@ -66,7 +66,11 @@ export const trackDownload = (args: TrackArgs) => {
   };
 
   // Don't await: the browser handles the file download in parallel.
-  void supabase
+  // Cast: download_events is app-managed and may not be in the generated types
+  // (Lovable regenerates types.ts from the live DB schema).
+  void (supabase as unknown as {
+    from: (t: string) => { insert: (v: unknown) => Promise<{ error: { message: string } | null }> };
+  })
     .from("download_events")
     .insert(payload)
     .then(({ error }) => {
