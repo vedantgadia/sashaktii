@@ -76,7 +76,7 @@ const FreeResources = () => {
             >
               <Sparkles className="h-4 w-4 text-secondary" />
               <span className="text-xs font-semibold text-foreground tracking-widest uppercase">
-                Free Resources
+                Resources & Programs
               </span>
             </motion.div>
 
@@ -92,8 +92,7 @@ const FreeResources = () => {
               variants={fadeInUp}
               className="text-base md:text-lg text-card/90 max-w-2xl mx-auto leading-relaxed mb-2"
             >
-              Free workbooks, guides, and rituals crafted by Archana to hold you through every step
-, without overwhelm, without pressure.
+              Free tools and guided programs crafted by Archana to hold you through every step, without overwhelm, without pressure.
             </motion.p>
           </motion.div>
         </div>
@@ -350,7 +349,7 @@ function ProductCard({ product, onNotify }: { product: Product; onNotify: () => 
   );
 
   return isAvailable ? (
-    <Link to={`/free-resources/${product.slug}`} className="block h-full">
+    <Link to={`/resources/${product.slug}`} className="block h-full">
       {card}
     </Link>
   ) : (
@@ -361,7 +360,7 @@ function ProductCard({ product, onNotify }: { product: Product; onNotify: () => 
 function PremiumCard({ product }: { product: Product }) {
   const price = product.price;
   return (
-    <Link to={`/free-resources/${product.slug}`} className="block h-full">
+    <Link to={`/resources/${product.slug}`} className="block h-full">
       <motion.div
         variants={fadeInUp}
         className="group relative bg-card rounded-3xl overflow-hidden border border-border/40 shadow-lg h-full flex flex-col hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300"
@@ -599,7 +598,7 @@ function AudioTile({
           <p className="text-[10px] text-muted-foreground text-center mt-2.5">
             Part of the{" "}
             <Link
-              to={`/free-resources/${parentSlug}`}
+              to={`/resources/${parentSlug}`}
               className="text-secondary hover:underline"
             >
               Two-Week Wait Kit

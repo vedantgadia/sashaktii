@@ -122,7 +122,7 @@ export const services: Service[] = [
     icon: Flower2,
     title: "Free Toolkit",
     desc: "Download our comprehensive guide to navigating the emotional weight of fertility.",
-    path: "/free-resources",
+    path: "/resources",
     badge: "Free",
     badgeBg: "bg-primary text-primary-foreground",
     note: "Instant download",

@@ -35,7 +35,7 @@ export default function PrimaryCTA() {
                 <Heart className="ml-2.5 h-5 w-5" fill="currentColor" />
               </Link>
             </Button>
-            <Link to="/free-resources" className="text-sm md:text-base text-primary-foreground/85 underline underline-offset-4 hover:text-primary-foreground transition-colors">
+            <Link to="/resources" className="text-sm md:text-base text-primary-foreground/85 underline underline-offset-4 hover:text-primary-foreground transition-colors">
               Or get the free toolkit →
             </Link>
           </motion.div>

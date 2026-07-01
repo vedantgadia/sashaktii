@@ -3,10 +3,16 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Component, lazy, Suspense, type ErrorInfo, type ReactNode } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useParams } from "react-router-dom";
 import ScrollToTop from "./components/ScrollToTop";
 
 const queryClient = new QueryClient();
+
+// Preserve any old /free-resources/:slug links by redirecting to /resources/:slug.
+const LegacyResourceRedirect = () => {
+  const { slug } = useParams();
+  return <Navigate to={slug ? `/resources/${slug}` : "/resources"} replace />;
+};
 
 const Index = lazy(() => import("./pages/Index"));
 const About = lazy(() => import("./pages/About"));
@@ -80,8 +86,11 @@ const App = () => (
             <Routes>
               <Route path="/" element={<Index />} />
               <Route path="/about" element={<About />} />
-              <Route path="/free-resources" element={<FreeResources />} />
-              <Route path="/free-resources/:slug" element={<ProductDetail />} />
+              <Route path="/resources" element={<FreeResources />} />
+              <Route path="/resources/:slug" element={<ProductDetail />} />
+              {/* Legacy redirects, keep old shared links working */}
+              <Route path="/free-resources" element={<Navigate to="/resources" replace />} />
+              <Route path="/free-resources/:slug" element={<LegacyResourceRedirect />} />
               <Route path="/webinar" element={<Webinar />} />
               <Route path="/emotional-mapping-call" element={<EmotionalMappingCall />} />
               <Route path="/testimonials" element={<Testimonials />} />

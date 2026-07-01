@@ -49,7 +49,7 @@ export default function ProductDetail() {
   }, [product]);
 
   if (!product) return <Navigate to="/404" replace />;
-  if (product.status !== "available") return <Navigate to="/free-resources" replace />;
+  if (product.status !== "available") return <Navigate to="/resources" replace />;
 
   const handleLockedClick = (e: React.MouseEvent) => {
     if (!unlocked) {
@@ -89,8 +89,8 @@ export default function ProductDetail() {
       {/* Breadcrumb */}
       <div className="pt-24 md:pt-28 pb-2 px-4">
         <div className="max-w-6xl mx-auto flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Link to="/free-resources" className="hover:text-foreground transition-colors">
-            Free Resources
+          <Link to="/resources" className="hover:text-foreground transition-colors">
+            Resources
           </Link>
           <ChevronRight className="w-4 h-4" />
           <span className="text-foreground">{product.shortTitle}</span>
@@ -117,7 +117,7 @@ export default function ProductDetail() {
               >
                 <Heart className="w-4 h-4 text-secondary" fill="currentColor" />
                 <span className="text-xs font-semibold uppercase tracking-widest text-secondary">
-                  Free Resource
+                  {isPaid ? "Premium Program" : "Free Resource"}
                 </span>
               </motion.div>
               <motion.h1

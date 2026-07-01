@@ -65,7 +65,20 @@ export default function PaymentGateDialog({
         body: { productSlug, name, email, phone: fullPhone },
       });
       if (error || !order?.orderId) {
-        toast.error("Could not start checkout. Please try again.");
+        // Surface the real server reason to the console for debugging.
+        // (Supabase hides the function's error body inside error.context.)
+        let detail = error?.message ?? "no order returned";
+        try {
+          const ctx = (error as unknown as { context?: Response })?.context;
+          if (ctx && typeof ctx.json === "function") {
+            const body = await ctx.json();
+            if (body?.error) detail = body.error;
+          }
+        } catch {
+          /* ignore */
+        }
+        console.error("razorpay-create-order failed:", detail);
+        toast.error("Payment could not start yet. Please try again in a moment.");
         setSubmitting(false);
         return;
       }

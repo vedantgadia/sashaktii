@@ -64,7 +64,7 @@ export default function Hero() {
                   size="lg"
                   variant="outline"
                   className="border-foreground/20 text-foreground hover:bg-foreground/5 px-8 py-6 rounded-full">
-                  <Link to="/free-resources">Get the Free Toolkit</Link>
+                  <Link to="/resources">Get the Free Toolkit</Link>
                 </Button>
               </motion.div>
               <motion.p variants={fadeInUp} className="text-xs md:text-sm text-muted-foreground/90 tracking-wide">
