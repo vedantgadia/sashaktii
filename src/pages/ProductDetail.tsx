@@ -730,7 +730,8 @@ function DownloadButton({
             <a
               key={f.url}
               href={f.url}
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() =>
                 trackDownload({
                   productSlug,

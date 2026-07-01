@@ -17,9 +17,12 @@ export async function signProductFiles(
 ): Promise<SignedFile[]> {
   const out: SignedFile[] = [];
   for (const f of files) {
+    // download:true adds Content-Disposition: attachment so the browser saves
+    // the PDF instead of rendering it inline.
+    const filename = f.path.split("/").pop() || "sashaktii.pdf";
     const { data, error } = await client.storage
       .from(STORAGE_BUCKET)
-      .createSignedUrl(f.path, expiresInSeconds);
+      .createSignedUrl(f.path, expiresInSeconds, { download: filename });
     if (error || !data) throw new Error(`Signing failed for ${f.path}: ${error?.message}`);
     out.push({ label: f.label, url: data.signedUrl });
   }
