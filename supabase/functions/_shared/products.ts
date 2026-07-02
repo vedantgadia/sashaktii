@@ -10,6 +10,8 @@ export type PaidProduct = {
   title: string;
   amount: number; // paise
   files: PaidFile[];
+  /** A paid call booking (no downloadable file; unlocks Calendly instead). */
+  isCall?: boolean;
 };
 
 export const PAID_PRODUCTS: Record<string, PaidProduct> = {
@@ -42,6 +44,12 @@ export const PAID_PRODUCTS: Record<string, PaidProduct> = {
         path: "together-through-this/together-through-this.pdf",
       },
     ],
+  },
+  "discovery-call": {
+    title: "Emotional Mapping Call with Archana",
+    amount: 99900, // Rs 999 refundable commitment deposit
+    files: [],
+    isCall: true,
   },
 };
 

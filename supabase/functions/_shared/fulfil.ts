@@ -104,6 +104,63 @@ export async function sendPurchaseEmail(params: {
   );
 }
 
+/**
+ * Send the call-booking confirmation email (buyer + admin) via Resend.
+ * Best-effort: callers must not fail the payment flow if this throws.
+ */
+export async function sendCallConfirmationEmail(params: {
+  name: string;
+  email: string;
+  bookingUrl: string;
+}): Promise<void> {
+  const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
+  if (!RESEND_API_KEY) {
+    console.error("RESEND_API_KEY not configured; skipping call email");
+    return;
+  }
+  const fromEmail = "noreply@updates.sashaktii.com";
+  const adminEmail = "hello@sashaktii.com";
+  const safeName = escapeHtml(params.name || "");
+
+  const buyerHtml = `
+    <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;color:#374151;">
+      <p style="font-size:16px;line-height:1.7;">Hi ${safeName || "there"},</p>
+      <p style="font-size:16px;line-height:1.7;">Your slot for the Emotional Mapping Call with Archana is reserved. 💛</p>
+      <p style="font-size:16px;line-height:1.7;">Your Rs 999 is a commitment deposit, fully adjustable against any program you choose, and refunded if Archana is ever unable to make the call.</p>
+      <p style="font-size:16px;line-height:1.7;">If you have not yet picked your time, choose one here:</p>
+      <div style="text-align:center;margin:24px 0;">
+        <a href="${params.bookingUrl}" style="display:inline-block;background-color:#4A6741;color:#ffffff;padding:14px 32px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600;">Choose My Time</a>
+      </div>
+      <p style="font-size:16px;line-height:1.7;">You do not have to have everything figured out. Just show up as you are.</p>
+      <p style="font-size:16px;line-height:1.7;">With warmth,<br/>Team SaShaktii</p>
+    </div>`;
+
+  const emails = [
+    {
+      from: fromEmail,
+      to: [params.email],
+      subject: `Your call with Archana is reserved 💛`,
+      html: buyerHtml,
+    },
+    {
+      from: fromEmail,
+      to: [adminEmail],
+      subject: `New paid call booking: ${safeName || params.email}`,
+      html: `<h2>New paid call booking</h2><p><strong>Name:</strong> ${safeName || "N/A"}</p><p><strong>Email:</strong> ${escapeHtml(params.email)}</p><p>Rs 999 commitment deposit received. Confirm the slot in Calendly.</p>`,
+    },
+  ];
+
+  await Promise.all(
+    emails.map((e) =>
+      fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Authorization: `Bearer ${RESEND_API_KEY}` },
+        body: JSON.stringify(e),
+      })
+    ),
+  );
+}
+
 function escapeHtml(str: string): string {
   return str
     .replace(/&/g, "&amp;")

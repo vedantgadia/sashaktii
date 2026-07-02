@@ -169,7 +169,7 @@ Deno.serve(async (req) => {
             <p style="font-size: 16px; line-height: 1.7;">We have received your message and will get back to you within 24 to 48 hours.</p>
             <p style="font-size: 16px; line-height: 1.7;">If you would like to speak with Archana directly, you can book a time that works for you below.</p>
             <div style="text-align: center; margin: 28px 0;">
-              <a href="https://calendly.com/sashaktii/30min" style="display: inline-block; background-color: #4A6741; color: #ffffff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 600;">Book a Conversation</a>
+              <a href="https://sashaktii.lovable.app/emotional-mapping-call" style="display: inline-block; background-color: #4A6741; color: #ffffff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 600;">Book a Conversation</a>
             </div>
             <p style="font-size: 16px; line-height: 1.7;">Remember, you do not have to navigate this alone. We are here when you are ready.</p>
             <p style="font-size: 16px; line-height: 1.7;">With warmth,<br/>Team SaShaktii</p>
@@ -221,7 +221,7 @@ Deno.serve(async (req) => {
           <p>Thank you so much for expressing your interest in the <strong>Inner Calm Fertility Toolkit</strong>. It means the world to us that you're here. 💛</p>
           <p>We're carefully crafting each resource with love, and you'll be among the first to know when it's ready.</p>
           <p>In the meantime, if you'd like to connect with Archana Khemka for a personal conversation, you can book a convenient time here:<br/>
-          <a href="https://calendly.com/sashaktii/30min">Book a Meeting</a></p>
+          <a href="https://sashaktii.lovable.app/emotional-mapping-call">Book a Meeting</a></p>
           <p>Remember, you are not alone on this journey.</p>
           <p>With love,<br/>Team SaShaktii</p>
         `,
@@ -272,7 +272,7 @@ Deno.serve(async (req) => {
           <p>Hi${safeName ? ` ${safeName}` : ''},</p>
           <p>Thank you for downloading <strong>${safeProduct}</strong>. We hope it brings you a moment of calm and clarity. 💛</p>
           <p>If you'd like to speak with Archana directly, you can book a gentle Emotional Mapping Call here:<br/>
-          <a href="https://calendly.com/sashaktii/30min">Book a Meeting</a></p>
+          <a href="https://sashaktii.lovable.app/emotional-mapping-call">Book a Meeting</a></p>
           <p>With love,<br/>Team SaShaktii</p>
         `,
       });
@@ -369,7 +369,7 @@ Deno.serve(async (req) => {
           <p>Thank you so much for taking the time to complete the Inner Bloom Compatibility Check. It takes courage to reflect honestly on where you are, and we truly honour that. 🤍</p>
           <p>Your responses have gone directly and only to Archana. She will read them with care before your call so you never have to start from the beginning.</p>
           <p>If this feels aligned, you can book your gentle Emotional Mapping Call here:<br/>
-          <a href="https://calendly.com/sashaktii/30min">Book My Emotional Mapping Call →</a></p>
+          <a href="https://sashaktii.lovable.app/emotional-mapping-call">Book My Emotional Mapping Call →</a></p>
           <p>Remember, you don't have to do this alone.</p>
           <p>With love,<br/>Team SaShaktii</p>
         `,

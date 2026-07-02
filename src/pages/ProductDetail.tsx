@@ -294,7 +294,7 @@ export default function ProductDetail() {
             <span className="italic opacity-95">we're here.</span>
           </h2>
           <p className="text-base md:text-lg max-w-xl mx-auto mb-8 leading-relaxed opacity-90">
-            If these guides open something up, let's talk. A free, no-pressure call.
+            If these guides open something up, let's talk. A gentle, no-pressure call.
           </p>
           <Button
             asChild
@@ -302,7 +302,7 @@ export default function ProductDetail() {
             className="bg-secondary hover:bg-secondary/90 text-secondary-foreground text-lg px-10 py-7 rounded-full shadow-2xl"
           >
             <Link to="/emotional-mapping-call">
-              Book a Free Call <ArrowRight className="ml-2 h-5 w-5" />
+              Book a Call <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>
         </div>

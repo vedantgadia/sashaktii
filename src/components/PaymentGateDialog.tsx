@@ -23,6 +23,8 @@ type Props = {
   productTitle: string;
   price: ProductPrice;
   onUnlock: (files: PurchasedFile[]) => void;
+  /** "download" (default) gates a file; "call" gates a Calendly booking. */
+  mode?: "download" | "call";
 };
 
 // Razorpay checkout is loaded on demand (no global script tag).
@@ -44,12 +46,34 @@ export default function PaymentGateDialog({
   productTitle,
   price,
   onUnlock,
+  mode = "download",
 }: Props) {
   const [form, setForm] = useState({ full_name: "", email: "" });
   const [phone, setPhone] = useState("");
   const [countryCode, setCountryCode] = useState("+91");
   const [submitting, setSubmitting] = useState(false);
   const [resending, setResending] = useState(false);
+
+  const isCall = mode === "call";
+  const hasDiscount = price.mrpInr > price.saleInr;
+  const copy = isCall
+    ? {
+        heading: "Reserve your call with Archana",
+        description:
+          "A commitment deposit that secures your slot. Fully adjustable against any program, and refunded if Archana can't make it.",
+        cta: `Pay ₹${price.saleInr} & Choose a Time`,
+        submitting: "Opening secure checkout...",
+        reassurance: "Secure payment via Razorpay · Fully refundable commitment deposit",
+        success: "Payment received. Pick your time below. 💛",
+      }
+    : {
+        heading: "Complete your purchase",
+        description: `${productTitle}. Instant download, lifetime access.`,
+        cta: `Pay ₹${price.saleInr} & Download`,
+        submitting: "Opening secure checkout...",
+        reassurance: "Secure payment via Razorpay · UPI, cards, netbanking",
+        success: "Payment successful. Your downloads are ready. 💛",
+      };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -92,48 +116,57 @@ export default function PaymentGateDialog({
 
       saveLead({ email, name });
 
-      const rzp = new (window as unknown as { Razorpay: new (o: unknown) => { open: () => void; on: (e: string, cb: () => void) => void } }).Razorpay({
-        key: order.keyId,
-        amount: order.amount,
-        currency: order.currency,
-        name: "SaShaktii",
-        description: productTitle,
-        order_id: order.orderId,
-        prefill: { name, email, contact: fullPhone },
-        theme: { color: "#C44779" },
-        handler: async (resp: {
-          razorpay_payment_id: string;
-          razorpay_order_id: string;
-          razorpay_signature: string;
-        }) => {
-          const { data: verified, error: vErr } = await supabase.functions.invoke(
-            "razorpay-verify-payment",
-            {
-              body: {
-                orderId: resp.razorpay_order_id,
-                paymentId: resp.razorpay_payment_id,
-                signature: resp.razorpay_signature,
+      const openCheckout = () => {
+        const rzp = new (window as unknown as { Razorpay: new (o: unknown) => { open: () => void; on: (e: string, cb: () => void) => void } }).Razorpay({
+          key: order.keyId,
+          amount: order.amount,
+          currency: order.currency,
+          name: "SaShaktii",
+          description: productTitle,
+          order_id: order.orderId,
+          prefill: { name, email, contact: fullPhone },
+          theme: { color: "#C44779" },
+          handler: async (resp: {
+            razorpay_payment_id: string;
+            razorpay_order_id: string;
+            razorpay_signature: string;
+          }) => {
+            const { data: verified, error: vErr } = await supabase.functions.invoke(
+              "razorpay-verify-payment",
+              {
+                body: {
+                  orderId: resp.razorpay_order_id,
+                  paymentId: resp.razorpay_payment_id,
+                  signature: resp.razorpay_signature,
+                },
               },
-            },
-          );
-          if (vErr || !verified?.files) {
-            toast.error("Payment received but unlocking failed. Check your email, or use 'Get my links again'.");
+            );
+            // Download products return { files }; call bookings return { booking: true }.
+            if (vErr || (!verified?.files && !verified?.booking)) {
+              toast.error("Payment received but confirming failed. Please check your email.");
+              setSubmitting(false);
+              return;
+            }
+            const files = (verified.files ?? []) as PurchasedFile[];
+            sessionStorage.setItem(`purchased_${productSlug}`, JSON.stringify(files));
+            onUnlock(files);
             setSubmitting(false);
-            return;
-          }
-          sessionStorage.setItem(`purchased_${productSlug}`, JSON.stringify(verified.files));
-          onUnlock(verified.files as PurchasedFile[]);
-          onOpenChange(false);
+            toast.success(copy.success);
+          },
+          modal: { ondismiss: () => setSubmitting(false) },
+        });
+        rzp.on("payment.failed", () => {
+          toast.error("Payment did not go through. No money was deducted. Please try again.");
           setSubmitting(false);
-          toast.success("Payment successful. Your downloads are ready. 💛");
-        },
-        modal: { ondismiss: () => setSubmitting(false) },
-      });
-      rzp.on("payment.failed", () => {
-        toast.error("Payment did not go through. No money was deducted. Please try again.");
-        setSubmitting(false);
-      });
-      rzp.open();
+        });
+        rzp.open();
+      };
+
+      // Close our Radix dialog FIRST so its focus trap and pointer-events lock
+      // don't fight the Razorpay checkout modal. Give Radix a tick to release
+      // focus before opening Razorpay.
+      onOpenChange(false);
+      setTimeout(openCheckout, 250);
     } catch {
       toast.error("Something went wrong. Please try again.");
       setSubmitting(false);
@@ -161,16 +194,18 @@ export default function PaymentGateDialog({
               <ShieldCheck className="h-7 w-7 text-secondary" />
             </div>
             <DialogTitle className="text-xl md:text-2xl font-heading font-bold text-foreground">
-              Complete your purchase
+              {copy.heading}
             </DialogTitle>
             <DialogDescription className="text-sm text-muted-foreground leading-relaxed max-w-sm mx-auto pt-2">
-              {productTitle}. Instant download, lifetime access.
+              {copy.description}
             </DialogDescription>
           </DialogHeader>
 
           {/* Price band */}
           <div className="flex items-center justify-center gap-3 mb-6">
-            <span className="text-muted-foreground line-through text-base">₹{price.mrpInr}</span>
+            {hasDiscount && (
+              <span className="text-muted-foreground line-through text-base">₹{price.mrpInr}</span>
+            )}
             <span className="text-2xl font-heading font-bold text-foreground">₹{price.saleInr}</span>
             <span className="px-2.5 py-1 rounded-full bg-secondary text-secondary-foreground text-[10px] font-bold uppercase tracking-wider">
               {price.offerLabel}
@@ -236,24 +271,26 @@ export default function PaymentGateDialog({
               disabled={submitting}
             >
               {submitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Lock className="mr-2 h-4 w-4" />}
-              {submitting ? "Opening secure checkout..." : `Pay ₹${price.saleInr} & Download`}
+              {submitting ? copy.submitting : copy.cta}
             </Button>
 
             <p className="text-xs text-muted-foreground text-center pt-1 flex items-center justify-center gap-1.5">
-              <ShieldCheck className="h-3 w-3" /> Secure payment via Razorpay · UPI, cards, netbanking
+              <ShieldCheck className="h-3 w-3" /> {copy.reassurance}
             </p>
           </form>
 
-          <div className="text-center mt-4 pt-4 border-t border-border/50">
-            <button
-              type="button"
-              onClick={handleResend}
-              disabled={resending}
-              className="text-xs text-muted-foreground hover:text-secondary transition-colors"
-            >
-              {resending ? "Sending..." : "Already purchased? Get my links again"}
-            </button>
-          </div>
+          {!isCall && (
+            <div className="text-center mt-4 pt-4 border-t border-border/50">
+              <button
+                type="button"
+                onClick={handleResend}
+                disabled={resending}
+                className="text-xs text-muted-foreground hover:text-secondary transition-colors"
+              >
+                {resending ? "Sending..." : "Already purchased? Get my links again"}
+              </button>
+            </div>
+          )}
         </div>
       </DialogContent>
     </Dialog>

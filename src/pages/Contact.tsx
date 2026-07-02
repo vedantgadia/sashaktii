@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle, Calendar } from "lucide-react";
+import { Link } from "react-router-dom";
 import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
 import { countryCodes } from "@/lib/countryCodes";
@@ -118,12 +118,18 @@ const Contact = () => {
 
       {submitted && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setSubmitted(false)}>
-          <div className="bg-card rounded-2xl border border-border/50 p-6 max-w-lg w-full relative" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-card rounded-2xl border border-border/50 p-8 max-w-md w-full relative text-center" onClick={(e) => e.stopPropagation()}>
             <button onClick={() => setSubmitted(false)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground text-xl">✕</button>
-            <CalendlyEmbed
-              title="Want to Talk? Book a Call"
-              subtitle="If you'd like to speak with Archana directly, pick a time below."
-            />
+            <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+              <Calendar className="h-7 w-7 text-primary" />
+            </div>
+            <h3 className="font-heading text-xl font-bold text-foreground mb-2">Message sent 💛</h3>
+            <p className="text-sm text-muted-foreground mb-6">
+              Want to speak with Archana directly? Reserve an Emotional Mapping Call, a private, support-led clarity session.
+            </p>
+            <Button asChild size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl">
+              <Link to="/emotional-mapping-call">Reserve a Call with Archana</Link>
+            </Button>
           </div>
         </div>
       )}

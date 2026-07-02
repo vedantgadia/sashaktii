@@ -1,11 +1,11 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Heart, Lock, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import CalendlyEmbed from "@/components/CalendlyEmbed";
 import LotusWatermark from "@/components/LotusWatermark";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -314,14 +314,13 @@ const CompatibilityCheck = () => {
               She will take a few moments to go through what you've shared before your call, so you never have to repeat yourself from the beginning.
             </p>
             <p className="text-foreground/80 italic mb-6">
-              If this feels like the right next step, you can book your gentle Emotional Mapping Call below, at no cost, no pressure.
+              If this feels like the right next step, reserve your gentle Emotional Mapping Call. A ₹999 commitment deposit holds your slot and is fully adjustable against any program.
             </p>
-            <div className="bg-card rounded-2xl border border-border/50 p-6">
-              <CalendlyEmbed
-                title="Book My Emotional Mapping Call →"
-                subtitle="Pick a time that works best for you."
-              />
-            </div>
+            <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base">
+              <Link to="/emotional-mapping-call">
+                Reserve My Emotional Mapping Call <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
           </motion.div>
         </section>
         <Footer />

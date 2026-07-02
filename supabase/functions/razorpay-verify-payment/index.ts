@@ -1,7 +1,9 @@
 import { corsHeaders, json, isRateLimited, clientIp } from "../_shared/cors.ts";
 import { getRazorpayKeys, verifyPaymentSignature } from "../_shared/razorpay.ts";
-import { serviceClient, signProductFiles, sendPurchaseEmail } from "../_shared/fulfil.ts";
+import { serviceClient, signProductFiles, sendPurchaseEmail, sendCallConfirmationEmail } from "../_shared/fulfil.ts";
 import { PAID_PRODUCTS } from "../_shared/products.ts";
+
+const SITE_URL = "https://sashaktii.lovable.app";
 
 const ON_PAGE_EXPIRY = 60 * 60; // 1 hour signed URLs for the browser
 const EMAIL_EXPIRY = 7 * 24 * 60 * 60; // 7 days signed URLs for the email
@@ -44,6 +46,20 @@ Deno.serve(async (req) => {
 
     const product = PAID_PRODUCTS[purchase.product_slug];
     if (!product) return json({ error: "Unknown product" }, 400);
+
+    // Call bookings have no files: confirm the payment and unlock Calendly.
+    if (product.isCall || product.files.length === 0) {
+      try {
+        await sendCallConfirmationEmail({
+          name: purchase.buyer_name ?? "",
+          email: purchase.buyer_email,
+          bookingUrl: `${SITE_URL}/emotional-mapping-call`,
+        });
+      } catch (mailErr) {
+        console.error("call email failed", mailErr);
+      }
+      return json({ booking: true, productTitle: product.title });
+    }
 
     const pageFiles = await signProductFiles(db, product.files, ON_PAGE_EXPIRY);
 
