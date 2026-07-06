@@ -30,6 +30,10 @@ export default function Hero() {
               <img
                 src={archanaHero}
                 alt="Archana Khemka, Emotional Creation Mentor"
+                width={800}
+                height={1000}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-auto object-cover aspect-[4/5]" />
             </div>
           </motion.div>
