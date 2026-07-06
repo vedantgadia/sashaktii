@@ -126,7 +126,7 @@ export async function sendCallConfirmationEmail(params: {
     <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;color:#374151;">
       <p style="font-size:16px;line-height:1.7;">Hi ${safeName || "there"},</p>
       <p style="font-size:16px;line-height:1.7;">Your slot for the Emotional Mapping Call with Archana is reserved. 💛</p>
-      <p style="font-size:16px;line-height:1.7;">Your Rs 999 is a commitment deposit, fully adjustable against any program you choose, and refunded if Archana is ever unable to make the call.</p>
+      <p style="font-size:16px;line-height:1.7;">Your Rs 999 is fully refundable, and it counts towards any program you buy later.</p>
       <p style="font-size:16px;line-height:1.7;">If you have not yet picked your time, choose one here:</p>
       <div style="text-align:center;margin:24px 0;">
         <a href="${params.bookingUrl}" style="display:inline-block;background-color:#4A6741;color:#ffffff;padding:14px 32px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600;">Choose My Time</a>
@@ -146,7 +146,7 @@ export async function sendCallConfirmationEmail(params: {
       from: fromEmail,
       to: [adminEmail],
       subject: `New paid call booking: ${safeName || params.email}`,
-      html: `<h2>New paid call booking</h2><p><strong>Name:</strong> ${safeName || "N/A"}</p><p><strong>Email:</strong> ${escapeHtml(params.email)}</p><p>Rs 999 commitment deposit received. Confirm the slot in Calendly.</p>`,
+      html: `<h2>New paid call booking</h2><p><strong>Name:</strong> ${safeName || "N/A"}</p><p><strong>Email:</strong> ${escapeHtml(params.email)}</p><p>Rs 999 received. Confirm the slot in Calendly.</p>`,
     },
   ];
 

@@ -254,7 +254,7 @@ Deno.serve(async (req) => {
       emails.push({
         from: fromEmail,
         to: [adminEmail],
-        subject: `New Download: ${safeProduct} — ${safeName || safeEmail}`,
+        subject: `New Download: ${safeProduct}, ${safeName || safeEmail}`,
         html: `
           <h2>New Toolkit Download</h2>
           <p><strong>Product:</strong> ${safeProduct}</p>

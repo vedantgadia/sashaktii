@@ -12,7 +12,7 @@ import { getLead } from "@/lib/analytics";
 import { useEffect, useState } from "react";
 
 const CALL_SLUG = "discovery-call";
-const CALL_PRICE = { mrpInr: 999, saleInr: 999, offerLabel: "Refundable Deposit" };
+const CALL_PRICE = { mrpInr: 999, saleInr: 999, offerLabel: "Refundable" };
 const CALENDLY_BASE = "https://calendly.com/sashaktii/30min";
 
 const EmotionalMappingCall = () => {
@@ -97,7 +97,7 @@ const EmotionalMappingCall = () => {
                 </Button>
                 <p className="text-sm text-muted-foreground flex items-center gap-1.5">
                   <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-                  ₹999 refundable commitment deposit, fully adjustable against any program.
+                  ₹999 to hold your slot. Fully refundable, and counts towards any program you buy.
                 </p>
               </motion.div>
             )}
@@ -183,7 +183,7 @@ const EmotionalMappingCall = () => {
             <motion.p variants={fadeInUp} className="text-lg italic text-primary mb-3">No pressure. Just support.</motion.p>
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">You Deserve to Be Heard</motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
-              This 30-minute call is confidential and yours. The ₹999 deposit simply holds your slot and is fully adjustable against any program, or refunded if we can't connect.
+              This 30-minute call is confidential and yours. Pay ₹999 to hold your slot. It's fully refundable, and counts towards any program you buy.
             </motion.p>
             {!paid && (
               <motion.div variants={fadeInUp}>

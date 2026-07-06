@@ -92,7 +92,7 @@ const FreeResources = () => {
               variants={fadeInUp}
               className="text-base md:text-lg text-card/90 max-w-2xl mx-auto leading-relaxed mb-2"
             >
-              Free tools and guided programs crafted by Archana to hold you through every step, without overwhelm, without pressure.
+              Free tools and premium programs, crafted by Archana to hold you through every step, without overwhelm, without pressure.
             </motion.p>
           </motion.div>
         </div>
@@ -115,7 +115,7 @@ const FreeResources = () => {
               variants={fadeInUp}
               className="text-xs font-semibold text-secondary tracking-[0.3em] uppercase mb-4"
             >
-              ✦ Choose Your Starting Point
+              ✦ Free Toolkit
             </motion.p>
             <motion.h2
               variants={fadeInUp}
@@ -128,7 +128,7 @@ const FreeResources = () => {
               variants={fadeInUp}
               className="text-muted-foreground max-w-xl mx-auto text-lg"
             >
-              Each guide is free, designed to be used at your own pace.
+              Free guides to start with, at your own pace. Deeper programs are just below.
             </motion.p>
           </motion.div>
 

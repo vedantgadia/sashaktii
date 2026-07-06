@@ -60,10 +60,10 @@ export default function PaymentGateDialog({
     ? {
         heading: "Reserve your call with Archana",
         description:
-          "A commitment deposit that secures your slot. Fully adjustable against any program, and refunded if Archana can't make it.",
+          "Pay ₹999 to hold your slot. It's fully refundable, and counts towards any program you buy later.",
         cta: `Pay ₹${price.saleInr} & Choose a Time`,
         submitting: "Opening secure checkout...",
-        reassurance: "Secure payment via Razorpay · Fully refundable commitment deposit",
+        reassurance: "Secure payment via Razorpay · Fully refundable",
         success: "Payment received. Pick your time below. 💛",
       }
     : {
