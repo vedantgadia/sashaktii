@@ -29,11 +29,11 @@ const EmotionalMappingCall = () => {
   }, []);
 
   const handleUnlocked = async () => {
-    const lead = getLead() ?? {};
-    setBuyer(lead);
+    const lead = getLead();
+    setBuyer(lead ?? {});
     setPaid(true);
     // Record the paid booking (best-effort).
-    if (lead.email) {
+    if (lead?.email) {
       await supabase
         .from("call_bookings")
         .insert({
