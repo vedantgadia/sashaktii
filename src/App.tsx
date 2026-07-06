@@ -83,27 +83,29 @@ const App = () => (
         <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
           <ScrollToTop />
           <Suspense fallback={<AppLoading />}>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/resources" element={<FreeResources />} />
-              <Route path="/resources/:slug" element={<ProductDetail />} />
-              {/* Legacy redirects, keep old shared links working */}
-              <Route path="/free-resources" element={<Navigate to="/resources" replace />} />
-              <Route path="/free-resources/:slug" element={<LegacyResourceRedirect />} />
-              <Route path="/webinar" element={<Webinar />} />
-              <Route path="/emotional-mapping-call" element={<EmotionalMappingCall />} />
-              <Route path="/testimonials" element={<Testimonials />} />
-              <Route path="/faq" element={<FAQ />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/community" element={<Community />} />
-              <Route path="/partnership" element={<Partnership />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="/disclaimer" element={<Disclaimer />} />
-              <Route path="/compatibility-check" element={<CompatibilityCheck />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <main id="main">
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/resources" element={<FreeResources />} />
+                <Route path="/resources/:slug" element={<ProductDetail />} />
+                {/* Legacy redirects, keep old shared links working */}
+                <Route path="/free-resources" element={<Navigate to="/resources" replace />} />
+                <Route path="/free-resources/:slug" element={<LegacyResourceRedirect />} />
+                <Route path="/webinar" element={<Webinar />} />
+                <Route path="/emotional-mapping-call" element={<EmotionalMappingCall />} />
+                <Route path="/testimonials" element={<Testimonials />} />
+                <Route path="/faq" element={<FAQ />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/community" element={<Community />} />
+                <Route path="/partnership" element={<Partnership />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="/disclaimer" element={<Disclaimer />} />
+                <Route path="/compatibility-check" element={<CompatibilityCheck />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </main>
           </Suspense>
         </BrowserRouter>
       </TooltipProvider>
