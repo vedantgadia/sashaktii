@@ -1,8 +1,15 @@
 import { useEffect, useState } from "react";
 import { Link, useParams, Navigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import { Check, Download, ArrowRight, Heart, ChevronRight, Lock, Headphones, Clock } from "lucide-react";
+import { Check, Download, ArrowRight, Heart, ChevronRight, Lock, Headphones, Clock, PartyPopper, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription,
+} from "@/components/ui/dialog";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import LotusWatermark from "@/components/LotusWatermark";
@@ -22,6 +29,7 @@ export default function ProductDetail() {
   const [unlocked, setUnlocked] = useState(false);
   const [gateOpen, setGateOpen] = useState(false);
   const [purchasedFiles, setPurchasedFiles] = useState<PurchasedFile[]>([]);
+  const [showSuccess, setShowSuccess] = useState(false);
 
   useEffect(() => {
     if (!product || product.status !== "available") return;
@@ -74,6 +82,7 @@ export default function ProductDetail() {
           onUnlock={(files) => {
             setPurchasedFiles(files);
             setUnlocked(true);
+            setShowSuccess(true);
           }}
         />
       ) : (
@@ -85,6 +94,63 @@ export default function ProductDetail() {
           onUnlock={() => setUnlocked(true)}
         />
       )}
+
+      {/* Post-payment success: prominent download so it's obvious what to do next */}
+      <Dialog open={showSuccess} onOpenChange={setShowSuccess}>
+        <DialogContent className="sm:max-w-md p-0 overflow-hidden">
+          <div className="bg-gradient-to-b from-secondary/10 to-card p-8 text-center">
+            <DialogHeader>
+              <div className="w-16 h-16 rounded-full bg-secondary/15 flex items-center justify-center mx-auto mb-4">
+                <PartyPopper className="h-8 w-8 text-secondary" />
+              </div>
+              <DialogTitle className="text-2xl font-heading font-bold text-foreground">
+                Payment successful!
+              </DialogTitle>
+              <DialogDescription className="text-sm text-muted-foreground leading-relaxed pt-2">
+                Your program is ready. Tap below to download it now.
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="flex flex-col gap-3 mt-6">
+              {purchasedFiles.map((f) => (
+                <a
+                  key={f.url}
+                  href={f.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackDownload({
+                      productSlug: product.slug,
+                      productTitle: product.title,
+                      resourceLabel: f.label,
+                      resourceType: "pdf",
+                      fileHref: f.url,
+                      source: "paid_product",
+                    })
+                  }
+                  className="inline-flex items-center justify-center gap-2.5 bg-secondary hover:bg-secondary/90 text-secondary-foreground text-base px-7 py-4 rounded-full shadow-md font-medium transition-opacity"
+                >
+                  <Download className="w-5 h-5" />
+                  {purchasedFiles.length > 1 ? f.label : "Download Now"}
+                </a>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-center gap-1.5 text-xs text-muted-foreground mt-5">
+              <Mail className="h-3.5 w-3.5" />
+              We've also emailed these links to your inbox.
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowSuccess(false)}
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors mt-4"
+            >
+              Done
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       {/* Breadcrumb */}
       <div className="pt-24 md:pt-28 pb-2 px-4">

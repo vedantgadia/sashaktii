@@ -25,6 +25,8 @@ type Props = {
   onUnlock: (files: PurchasedFile[]) => void;
   /** "download" (default) gates a file; "call" gates a Calendly booking. */
   mode?: "download" | "call";
+  /** Prefill the form so returning/known visitors don't re-type. */
+  initialValues?: { name?: string; email?: string; phone?: string; countryCode?: string };
 };
 
 // Razorpay checkout is loaded on demand (no global script tag).
@@ -47,10 +49,14 @@ export default function PaymentGateDialog({
   price,
   onUnlock,
   mode = "download",
+  initialValues,
 }: Props) {
-  const [form, setForm] = useState({ full_name: "", email: "" });
-  const [phone, setPhone] = useState("");
-  const [countryCode, setCountryCode] = useState("+91");
+  const [form, setForm] = useState({
+    full_name: initialValues?.name ?? "",
+    email: initialValues?.email ?? "",
+  });
+  const [phone, setPhone] = useState(initialValues?.phone ?? "");
+  const [countryCode, setCountryCode] = useState(initialValues?.countryCode ?? "+91");
   const [submitting, setSubmitting] = useState(false);
   const [resending, setResending] = useState(false);
 
@@ -58,13 +64,13 @@ export default function PaymentGateDialog({
   const hasDiscount = price.mrpInr > price.saleInr;
   const copy = isCall
     ? {
-        heading: "Reserve your call with Archana",
+        heading: "Confirm your booking",
         description:
-          "Pay ₹999 to hold your slot. It's fully refundable, and counts towards any program you buy later.",
-        cta: `Pay ₹${price.saleInr} & Choose a Time`,
+          "Pay ₹999 to confirm your call. It's fully refundable, and counts towards any program you buy later.",
+        cta: `Pay ₹${price.saleInr} & Confirm`,
         submitting: "Opening secure checkout...",
         reassurance: "Secure payment via Razorpay · Fully refundable",
-        success: "Payment received. Pick your time below. 💛",
+        success: "Payment received. Your booking is confirmed. 💛",
       }
     : {
         heading: "Complete your purchase",

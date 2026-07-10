@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Mail, MessageCircle, Calendar } from "lucide-react";
+import { Mail, MessageCircle, Check } from "lucide-react";
 import { Link } from "react-router-dom";
 import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
@@ -121,15 +121,21 @@ const Contact = () => {
           <div className="bg-card rounded-2xl border border-border/50 p-8 max-w-md w-full relative text-center" onClick={(e) => e.stopPropagation()}>
             <button onClick={() => setSubmitted(false)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground text-xl">✕</button>
             <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
-              <Calendar className="h-7 w-7 text-primary" />
+              <Check className="h-7 w-7 text-primary" />
             </div>
             <h3 className="font-heading text-xl font-bold text-foreground mb-2">Message sent 💛</h3>
-            <p className="text-sm text-muted-foreground mb-6">
-              Want to speak with Archana directly? Reserve an Emotional Mapping Call, a private, support-led clarity session.
+            <p className="text-sm text-muted-foreground mb-5">
+              Thank you for reaching out. We'll get back to you within 24 to 48 hours.
             </p>
-            <Button asChild size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl">
-              <Link to="/emotional-mapping-call">Reserve a Call with Archana</Link>
+            <Button onClick={() => setSubmitted(false)} className="w-full bg-primary hover:bg-primary/90 py-5 rounded-xl mb-3">
+              Done
             </Button>
+            <p className="text-xs text-muted-foreground">
+              Prefer to talk sooner?{" "}
+              <Link to="/emotional-mapping-call" className="text-primary font-medium hover:underline">
+                Reserve a call with Archana
+              </Link>
+            </p>
           </div>
         </div>
       )}
