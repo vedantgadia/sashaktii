@@ -62,7 +62,7 @@ const FAQ = () => {
               <Link to="/contact">Contact Us <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary px-8 py-6 rounded-xl">
-              <Link to="/emotional-mapping-call">Book a Free Call</Link>
+              <Link to="/emotional-mapping-call">Book a Call</Link>
             </Button>
           </div>
         </div>

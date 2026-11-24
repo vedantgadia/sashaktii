@@ -10,7 +10,7 @@ const navLinks = [
   { label: "Home", path: "/" },
   { label: "About", path: "/about" },
   { label: "Compatibility Check", path: "/compatibility-check" },
-  { label: "Toolkit", path: "/free-resources" },
+  { label: "Toolkit", path: "/resources" },
   { label: "Community", path: "/community" },
   { label: "Contact", path: "/contact" },
 ];

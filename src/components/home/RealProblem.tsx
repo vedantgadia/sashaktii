@@ -11,7 +11,7 @@ const items = [
   {
     icon: Heart,
     title: "Feeling Completely Alone",
-    desc: "Shame and silence create deep loneliness — even when you're surrounded by people.",
+    desc: "Shame and silence create deep loneliness, even when you're surrounded by people.",
   },
   {
     icon: Users,
@@ -31,7 +31,7 @@ export default function RealProblem() {
             <span className="text-secondary italic whitespace-nowrap">It is emotional.</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-            Here's what's actually happening beneath the surface — the part no doctor will name.
+            Here's what's actually happening beneath the surface, the part no doctor will name.
           </p>
         </div>
         <motion.div
@@ -54,7 +54,7 @@ export default function RealProblem() {
           ))}
         </motion.div>
         <p className="text-center mt-12 text-lg md:text-xl font-heading italic text-foreground">
-          None of this is your fault — and all of it can heal.
+          None of this is your fault, and all of it can heal.
         </p>
       </div>
     </section>

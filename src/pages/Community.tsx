@@ -32,7 +32,7 @@ const Community = () => {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* Hero — split layout */}
+      {/* Hero, split layout */}
       <section className="pt-28 md:pt-36 pb-16 md:pb-24 px-4 relative overflow-hidden">
         <div className="absolute bottom-0 right-0 opacity-[0.04] pointer-events-none transform translate-x-1/3 translate-y-1/4">
           <LotusWatermark className="w-[450px] h-[450px]" />
@@ -72,7 +72,7 @@ const Community = () => {
                 className="flex flex-col sm:flex-row items-start gap-4"
               >
                 <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-full">
-                  <Link to="/free-resources">Explore the Toolkit <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                  <Link to="/resources">Explore the Toolkit <ArrowRight className="ml-2 h-4 w-4" /></Link>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary px-8 py-6 rounded-full">
                   <Link to="/contact">Explore Programs</Link>
@@ -95,7 +95,7 @@ const Community = () => {
         </div>
       </section>
 
-      {/* Community Values — dark background */}
+      {/* Community Values, dark background */}
       <section className="py-16 md:py-24 px-4 bg-foreground">
         <div className="container mx-auto max-w-5xl">
           <div className="text-center mb-14">
@@ -172,7 +172,7 @@ const Community = () => {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-xl">
-              <Link to="/free-resources">Explore the Toolkit <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              <Link to="/resources">Explore the Toolkit <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
             <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary px-8 py-6 rounded-xl">
               <Link to="/contact">Explore Programs</Link>

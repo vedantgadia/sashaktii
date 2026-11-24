@@ -15,7 +15,7 @@ const offers = [
     who: "Women feeling overwhelmed and looking for immediate emotional relief",
     features: ["Anxiety reset guided audio", "Two-week wait survival guide", "Self-blame release worksheet", "Partner support guide", "Emotional mapping quiz"],
     cta: "Download Free",
-    path: "/free-resources",
+    path: "/resources",
     icon: Heart,
     highlight: false,
   },
@@ -23,9 +23,9 @@ const offers = [
     tier: "Starter",
     name: "Inner Bloom Starter",
     who: "Women ready for structured self-paced emotional support",
-    features: ["Foundational emotional healing modules", "Nervous system regulation tools", "Self-paced journaling prompts", "Community access", "Email support"],
-    cta: "Learn More",
-    path: "/contact",
+    features: ["Guided emotional recovery workbooks", "Nervous system regulation tools", "Self-paced journaling prompts", "Instant download, lifetime access", "From ₹499 each"],
+    cta: "Browse Programs",
+    path: "/resources",
     icon: Star,
     highlight: false,
   },
@@ -159,11 +159,11 @@ const WorkWithMe = () => {
               Not Sure Where to Start?
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
-              Book a free, no-pressure Emotional Mapping Call. We'll listen, understand, and help you find the right path.
+              Reserve a gentle, no-pressure Emotional Mapping Call. We'll listen, understand, and help you find the right path.
             </motion.p>
             <motion.div variants={fadeInUp}>
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-xl">
-                <Link to="/emotional-mapping-call">Book a Free Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link to="/emotional-mapping-call">Book a Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </motion.div>
           </motion.div>

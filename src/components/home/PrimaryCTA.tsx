@@ -31,11 +31,11 @@ export default function PrimaryCTA() {
           <motion.div variants={fadeInUp} className="flex flex-col items-center justify-center gap-5">
             <Button asChild size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground text-lg px-12 py-7 rounded-full shadow-2xl">
               <Link to="/emotional-mapping-call">
-                Book a Free Call
+                Book a Call
                 <Heart className="ml-2.5 h-5 w-5" fill="currentColor" />
               </Link>
             </Button>
-            <Link to="/free-resources" className="text-sm md:text-base text-primary-foreground/85 underline underline-offset-4 hover:text-primary-foreground transition-colors">
+            <Link to="/resources" className="text-sm md:text-base text-primary-foreground/85 underline underline-offset-4 hover:text-primary-foreground transition-colors">
               Or get the free toolkit →
             </Link>
           </motion.div>

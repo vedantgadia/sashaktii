@@ -169,7 +169,7 @@ Deno.serve(async (req) => {
             <p style="font-size: 16px; line-height: 1.7;">We have received your message and will get back to you within 24 to 48 hours.</p>
             <p style="font-size: 16px; line-height: 1.7;">If you would like to speak with Archana directly, you can book a time that works for you below.</p>
             <div style="text-align: center; margin: 28px 0;">
-              <a href="https://calendly.com/sashaktii/30min" style="display: inline-block; background-color: #4A6741; color: #ffffff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 600;">Book a Conversation</a>
+              <a href="https://sashaktii.lovable.app/emotional-mapping-call" style="display: inline-block; background-color: #4A6741; color: #ffffff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 600;">Book a Conversation</a>
             </div>
             <p style="font-size: 16px; line-height: 1.7;">Remember, you do not have to navigate this alone. We are here when you are ready.</p>
             <p style="font-size: 16px; line-height: 1.7;">With warmth,<br/>Team SaShaktii</p>
@@ -221,8 +221,58 @@ Deno.serve(async (req) => {
           <p>Thank you so much for expressing your interest in the <strong>Inner Calm Fertility Toolkit</strong>. It means the world to us that you're here. 💛</p>
           <p>We're carefully crafting each resource with love, and you'll be among the first to know when it's ready.</p>
           <p>In the meantime, if you'd like to connect with Archana Khemka for a personal conversation, you can book a convenient time here:<br/>
-          <a href="https://calendly.com/sashaktii/30min">Book a Meeting</a></p>
-          <p>Remember — you are not alone on this journey.</p>
+          <a href="https://sashaktii.lovable.app/emotional-mapping-call">Book a Meeting</a></p>
+          <p>Remember, you are not alone on this journey.</p>
+          <p>With love,<br/>Team SaShaktii</p>
+        `,
+      });
+    } else if (type === 'product_download') {
+      const { first_name, email, phone, product } = data;
+
+      if (!email || !product) {
+        return new Response(JSON.stringify({ error: 'Missing required fields' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      if (typeof email !== 'string' || !isValidEmail(email) ||
+          typeof product !== 'string' || product.length > 200 ||
+          (first_name && (typeof first_name !== 'string' || first_name.length > 200)) ||
+          (phone && (typeof phone !== 'string' || phone.length > 30))) {
+        return new Response(JSON.stringify({ error: 'Invalid input' }), {
+          status: 400,
+          headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+        });
+      }
+
+      const safeName = first_name ? escapeHtml(String(first_name).trim()) : '';
+      const safeEmail = escapeHtml(email.trim());
+      const safePhone = phone ? escapeHtml(String(phone).trim()) : 'N/A';
+      const safeProduct = escapeHtml(product.trim());
+
+      emails.push({
+        from: fromEmail,
+        to: [adminEmail],
+        subject: `New Download: ${safeProduct}, ${safeName || safeEmail}`,
+        html: `
+          <h2>New Toolkit Download</h2>
+          <p><strong>Product:</strong> ${safeProduct}</p>
+          <p><strong>Name:</strong> ${safeName || 'N/A'}</p>
+          <p><strong>Email:</strong> ${safeEmail}</p>
+          <p><strong>Phone:</strong> ${safePhone}</p>
+        `,
+      });
+
+      emails.push({
+        from: fromEmail,
+        to: [email.trim()],
+        subject: `Your download is ready: ${safeProduct} 💛`,
+        html: `
+          <p>Hi${safeName ? ` ${safeName}` : ''},</p>
+          <p>Thank you for downloading <strong>${safeProduct}</strong>. We hope it brings you a moment of calm and clarity. 💛</p>
+          <p>If you'd like to speak with Archana directly, you can book a gentle Emotional Mapping Call here:<br/>
+          <a href="https://sashaktii.lovable.app/emotional-mapping-call">Book a Meeting</a></p>
           <p>With love,<br/>Team SaShaktii</p>
         `,
       });
@@ -271,7 +321,7 @@ Deno.serve(async (req) => {
         { q: 'Q2. How long have you been on this journey?', a: journey_duration },
         { q: 'Q3. How old are you?', a: age_range },
         { q: 'Q4. What has your medical journey looked like so far?', a: medicalList },
-        { q: 'Q5. How emotionally heavy does life feel right now? (1–10)', a: `${emotional_load}/10` },
+        { q: 'Q5. How emotionally heavy does life feel right now? (1 to 10)', a: `${emotional_load}/10` },
         { q: 'Q6. What feels hardest at this moment?', a: withOther(primary_pain, primary_pain_other) },
         { q: 'Q7. How emotionally supported do you feel right now?', a: support_level },
         { q: "Q8. Which statement feels closest to how you're coping?", a: withOther(coping_style, coping_style_other) },
@@ -319,7 +369,7 @@ Deno.serve(async (req) => {
           <p>Thank you so much for taking the time to complete the Inner Bloom Compatibility Check. It takes courage to reflect honestly on where you are, and we truly honour that. 🤍</p>
           <p>Your responses have gone directly and only to Archana. She will read them with care before your call so you never have to start from the beginning.</p>
           <p>If this feels aligned, you can book your gentle Emotional Mapping Call here:<br/>
-          <a href="https://calendly.com/sashaktii/30min">Book My Emotional Mapping Call →</a></p>
+          <a href="https://sashaktii.lovable.app/emotional-mapping-call">Book My Emotional Mapping Call →</a></p>
           <p>Remember, you don't have to do this alone.</p>
           <p>With love,<br/>Team SaShaktii</p>
         `,

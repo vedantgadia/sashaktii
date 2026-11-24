@@ -57,7 +57,7 @@ export const whoCards: WhoCard[] = [
   {
     icon: <Heart className="w-7 h-7 text-secondary" fill="currentColor" />,
     title: "TTC Journey",
-    caption: "For the natural path — carrying the monthly weight of hope and disappointment.",
+    caption: "For the natural path, carrying the monthly weight of hope and disappointment.",
     bg: "bg-gradient-to-br from-secondary/5 to-card",
     iconBg: "bg-secondary/10",
   },
@@ -71,7 +71,7 @@ export const whoCards: WhoCard[] = [
   {
     icon: <Cloud className="w-7 h-7 text-secondary" fill="currentColor" />,
     title: "Healing from Loss",
-    caption: "A gentle space for the bereaved — to honour, grieve, and heal.",
+    caption: "A gentle space for the bereaved, to honour, grieve, and heal.",
     bg: "bg-gradient-to-br from-secondary/5 to-card",
     iconBg: "bg-secondary/10",
   },
@@ -85,14 +85,14 @@ export const whoCards: WhoCard[] = [
   {
     icon: <Sparkles className="w-7 h-7 text-secondary" fill="currentColor" />,
     title: "PMOS (formerly PCOS)",
-    caption: "When your body feels unpredictable, the emotional weight — the self-blame, the uncertainty, the waiting — deserves to be healed too.",
+    caption: "When your body feels unpredictable, the emotional weight, the self-blame, the uncertainty, the waiting, deserves to be healed too.",
     bg: "bg-gradient-to-br from-secondary/5 to-card",
     iconBg: "bg-secondary/10",
   },
   {
     icon: <Snowflake className="w-7 h-7 text-primary" fill="currentColor" />,
     title: "Egg Freezing",
-    caption: "Whether it's a medical need or a personal choice, egg freezing brings up emotions no one prepares you for — and this is a space to process all of them.",
+    caption: "Whether it's a medical need or a personal choice, egg freezing brings up emotions no one prepares you for, and this is a space to process all of them.",
     bg: "bg-gradient-to-br from-primary/5 to-card",
     iconBg: "bg-primary/10",
   },
@@ -122,7 +122,7 @@ export const services: Service[] = [
     icon: Flower2,
     title: "Free Toolkit",
     desc: "Download our comprehensive guide to navigating the emotional weight of fertility.",
-    path: "/free-resources",
+    path: "/resources",
     badge: "Free",
     badgeBg: "bg-primary text-primary-foreground",
     note: "Instant download",

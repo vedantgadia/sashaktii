@@ -29,7 +29,11 @@ export default function Hero() {
             <div className="relative w-4/5 max-w-md rounded-2xl overflow-hidden shadow-2xl">
               <img
                 src={archanaHero}
-                alt="Archana Khemka — Emotional Creation Mentor"
+                alt="Archana Khemka, Emotional Creation Mentor"
+                width={800}
+                height={1000}
+                fetchPriority="high"
+                decoding="async"
                 className="w-full h-auto object-cover aspect-[4/5]" />
             </div>
           </motion.div>
@@ -57,14 +61,14 @@ export default function Hero() {
                   asChild
                   size="lg"
                   className="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-8 py-6 rounded-full shadow-lg">
-                  <Link to="/emotional-mapping-call">Book a Free Call</Link>
+                  <Link to="/emotional-mapping-call">Book a Call</Link>
                 </Button>
                 <Button
                   asChild
                   size="lg"
                   variant="outline"
                   className="border-foreground/20 text-foreground hover:bg-foreground/5 px-8 py-6 rounded-full">
-                  <Link to="/free-resources">Get the Free Toolkit</Link>
+                  <Link to="/resources">Get the Free Toolkit</Link>
                 </Button>
               </motion.div>
               <motion.p variants={fadeInUp} className="text-xs md:text-sm text-muted-foreground/90 tracking-wide">

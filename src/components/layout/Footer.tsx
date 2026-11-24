@@ -31,10 +31,9 @@ const Footer = () => {
               <img src={logoFull} alt="SaShaktii" className="h-14 w-auto brightness-0 invert opacity-90" />
             </Link>
             <p className="text-sm text-primary-foreground/70 leading-relaxed">
-              Emotional healing support for women, men and couples navigating fertility journeys with safety,
-              compassion, and strength.
+              Your body is preparing for conception. We heal what medicine cannot see, so your body is truly ready.
             </p>
-            <p className="mt-3 text-xs italic text-primary-foreground/50">Healing the Energy of Creation.</p>
+            <p className="mt-3 text-xs italic text-primary-foreground/50">Heal Within. Create Together.</p>
 
             {/* Social Links */}
             <div className="flex items-center gap-3 mt-5">
@@ -59,8 +58,8 @@ const Footer = () => {
             <ul className="space-y-2.5">
               {[
                 { label: "About Archana", path: "/about" },
-                { label: "Toolkit", path: "/free-resources" },
-                
+                { label: "Toolkit", path: "/resources" },
+
                 { label: "FAQ", path: "/faq" },
                 { label: "Contact", path: "/contact" },
               ].map((link) => (
@@ -80,7 +79,7 @@ const Footer = () => {
           <div>
             <h4 className="font-heading text-lg font-semibold mb-4">Connect</h4>
             <p className="text-sm text-primary-foreground/70 leading-relaxed mb-4">
-              You don't have to walk this journey alone. Reach out — we're here.
+              You don't have to walk this journey alone. Reach out, we're here.
             </p>
             <p className="text-sm text-primary-foreground/70">hello@sashaktii.com</p>
             <div className="mt-5">
@@ -89,7 +88,7 @@ const Footer = () => {
                 className="inline-flex items-center gap-2 text-sm font-medium bg-primary-foreground/10 hover:bg-primary-foreground/20 px-4 py-2.5 rounded-lg transition-colors"
               >
                 <Heart className="h-4 w-4" />
-                Book a Free Call
+                Book a Call
               </Link>
             </div>
           </div>

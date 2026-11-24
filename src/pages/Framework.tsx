@@ -60,7 +60,7 @@ const Framework = () => {
               <span className="text-primary italic">Framework</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              A structured, compassionate pathway that guides you from emotional overwhelm to inner steadiness — so you can navigate fertility with safety, not survival.
+              A structured, compassionate pathway that guides you from emotional overwhelm to inner steadiness, so you can navigate fertility with safety, not survival.
             </motion.p>
           </motion.div>
         </div>
@@ -144,7 +144,7 @@ const Framework = () => {
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-xl">
-                <Link to="/emotional-mapping-call">Book a Free Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link to="/emotional-mapping-call">Book a Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary px-8 py-6 rounded-xl">
                 <Link to="/contact">View Programs</Link>

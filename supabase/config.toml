@@ -2,3 +2,8 @@ project_id = "dgjlldrxdtlscditjxrb"
 
 [functions.verify-turnstile]
 verify_jwt = false
+
+# Razorpay calls this from its own servers (no Supabase JWT), so JWT
+# verification must be off. Its own HMAC signature check secures it instead.
+[functions.razorpay-webhook]
+verify_jwt = false

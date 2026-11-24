@@ -1,10 +1,10 @@
 import { motion } from "framer-motion";
-import { Mail, MessageCircle } from "lucide-react";
+import { Mail, MessageCircle, Check } from "lucide-react";
+import { Link } from "react-router-dom";
 import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
-import CalendlyEmbed from "@/components/CalendlyEmbed";
 import { fadeInUp, stagger } from "@/lib/animations";
 import { supabase } from "@/integrations/supabase/client";
 import { countryCodes } from "@/lib/countryCodes";
@@ -92,12 +92,12 @@ const Contact = () => {
               </div>
               <div>
                 <label className="text-sm font-medium text-foreground mb-1.5 block">Your Message *</label>
-                <textarea rows={5} placeholder="Share what's on your heart — we'll respond with care." maxLength={5000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
+                <textarea rows={5} placeholder="Share what's on your heart, we'll respond with care." maxLength={5000} value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-background text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 resize-none" required />
               </div>
               <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90 py-6 rounded-xl" disabled={submitting}>
                 {submitting ? "Sending..." : "Send Message"}
               </Button>
-              <p className="text-xs text-muted-foreground text-center">We usually respond within 24–48 hours.</p>
+              <p className="text-xs text-muted-foreground text-center">We usually respond within 24-48 hours.</p>
             </motion.form>
           </motion.div>
 
@@ -110,7 +110,7 @@ const Contact = () => {
             <motion.div variants={fadeInUp} className="p-6 rounded-xl bg-card border border-border/50">
               <MessageCircle className="h-5 w-5 text-secondary mb-3" />
               <h3 className="font-heading font-semibold text-foreground mb-1">Support</h3>
-              <p className="text-base text-muted-foreground">All our services are offered online — available worldwide.</p>
+              <p className="text-base text-muted-foreground">All our services are offered online, available worldwide.</p>
             </motion.div>
           </motion.div>
         </div>
@@ -118,12 +118,24 @@ const Contact = () => {
 
       {submitted && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={() => setSubmitted(false)}>
-          <div className="bg-card rounded-2xl border border-border/50 p-6 max-w-lg w-full relative" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-card rounded-2xl border border-border/50 p-8 max-w-md w-full relative text-center" onClick={(e) => e.stopPropagation()}>
             <button onClick={() => setSubmitted(false)} className="absolute top-4 right-4 text-muted-foreground hover:text-foreground text-xl">✕</button>
-            <CalendlyEmbed
-              title="Want to Talk? Book a Call"
-              subtitle="If you'd like to speak with Archana directly, pick a time below."
-            />
+            <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+              <Check className="h-7 w-7 text-primary" />
+            </div>
+            <h3 className="font-heading text-xl font-bold text-foreground mb-2">Message sent 💛</h3>
+            <p className="text-sm text-muted-foreground mb-5">
+              Thank you for reaching out. We'll get back to you within 24 to 48 hours.
+            </p>
+            <Button onClick={() => setSubmitted(false)} className="w-full bg-primary hover:bg-primary/90 py-5 rounded-xl mb-3">
+              Done
+            </Button>
+            <p className="text-xs text-muted-foreground">
+              Prefer to talk sooner?{" "}
+              <Link to="/emotional-mapping-call" className="text-primary font-medium hover:underline">
+                Reserve a call with Archana
+              </Link>
+            </p>
           </div>
         </div>
       )}
