@@ -11,7 +11,7 @@ import { fadeInUp, stagger } from "@/lib/animations";
 import { useEffect, useState } from "react";
 
 const CALL_SLUG = "discovery-call";
-const CALL_PRICE = { mrpInr: 999, saleInr: 999, offerLabel: "Refundable" };
+const CALL_PRICE = { mrpInr: 499, saleInr: 499, offerLabel: "Refundable" };
 const CALENDLY_BASE = "https://calendly.com/sashaktii/30min";
 
 type Phase = "intro" | "compatibility" | "schedule" | "confirmed";
@@ -112,7 +112,7 @@ const EmotionalMappingCall = () => {
                 Pick a time for your call
               </h1>
               <p className="text-muted-foreground max-w-xl mx-auto">
-                Choose a slot below. Right after, you'll confirm your booking with the ₹999 payment. It's fully
+                Choose a slot below. Right after, you'll confirm your booking with the ₹499 payment. It's fully
                 refundable, and counts towards any program you buy.
               </p>
             </div>
@@ -138,7 +138,7 @@ const EmotionalMappingCall = () => {
             <CheckCircle2 className="w-14 h-14 text-primary mx-auto mb-6" />
             <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">You're all set. 💛</h2>
             <p className="text-muted-foreground text-base mb-4">
-              Your call is booked and your ₹999 is received. A confirmation with all the details is on its way to your
+              Your call is booked and your ₹499 is received. A confirmation with all the details is on its way to your
               inbox.
             </p>
             <p className="text-foreground/80 italic">
@@ -171,11 +171,11 @@ const EmotionalMappingCall = () => {
                 <motion.div variants={fadeInUp} className="flex flex-col items-center gap-3">
                   <Button onClick={begin} size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base">
                     <Calendar className="mr-2 h-4 w-4" />
-                    Reserve My Call · ₹999
+                    Reserve My Call · ₹499
                   </Button>
                   <p className="text-sm text-muted-foreground flex items-center gap-1.5">
                     <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-                    A few questions, pick a time, then ₹999 to confirm. Fully refundable.
+                    A few questions, pick a time, then ₹499 to confirm. Fully refundable.
                   </p>
                 </motion.div>
               </motion.div>
@@ -247,12 +247,12 @@ const EmotionalMappingCall = () => {
                 <motion.p variants={fadeInUp} className="text-lg italic text-primary mb-3">No pressure. Just support.</motion.p>
                 <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">You Deserve to Be Heard</motion.h2>
                 <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
-                  This 30-minute call is confidential and yours. Pay ₹999 to hold your slot. It's fully refundable, and counts towards any program you buy.
+                  This 30-minute call is confidential and yours. Pay ₹499 to hold your slot. It's fully refundable, and counts towards any program you buy.
                 </motion.p>
                 <motion.div variants={fadeInUp}>
                   <Button onClick={begin} size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base">
                     <Calendar className="mr-2 h-4 w-4" />
-                    Reserve My Call · ₹999
+                    Reserve My Call · ₹499
                   </Button>
                 </motion.div>
               </motion.div>

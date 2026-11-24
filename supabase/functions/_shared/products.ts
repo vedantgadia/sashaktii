@@ -47,7 +47,7 @@ export const PAID_PRODUCTS: Record<string, PaidProduct> = {
   },
   "discovery-call": {
     title: "Emotional Mapping Call with Archana",
-    amount: 99900, // Rs 999 refundable commitment deposit
+    amount: 49900, // Rs 499 refundable commitment deposit
     files: [],
     isCall: true,
   },

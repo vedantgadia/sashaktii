@@ -33,7 +33,7 @@ const CompatibilityCheck = () => {
               She will take a few moments to go through what you've shared before your call, so you never have to repeat yourself from the beginning.
             </p>
             <p className="text-foreground/80 italic mb-6">
-              If this feels like the right next step, reserve your gentle Emotional Mapping Call. Pay ₹999 to hold your slot. It's fully refundable, and counts towards any program you buy.
+              If this feels like the right next step, reserve your gentle Emotional Mapping Call. Pay ₹499 to hold your slot. It's fully refundable, and counts towards any program you buy.
             </p>
             <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base">
               <Link to="/emotional-mapping-call">

@@ -66,7 +66,7 @@ export default function PaymentGateDialog({
     ? {
         heading: "Confirm your booking",
         description:
-          "Pay ₹999 to confirm your call. It's fully refundable, and counts towards any program you buy later.",
+          "Pay ₹499 to confirm your call. It's fully refundable, and counts towards any program you buy later.",
         cta: `Pay ₹${price.saleInr} & Confirm`,
         submitting: "Opening secure checkout...",
         reassurance: "Secure payment via Razorpay · Fully refundable",
