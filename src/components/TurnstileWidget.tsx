@@ -132,7 +132,7 @@ const TurnstileWidget = ({ onVerify, onExpire, className }: TurnstileWidgetProps
           </Button>
           <p className="text-xs text-muted-foreground text-center max-w-xs">
             If this keeps happening, please try on the{" "}
-            <a href="https://sashaktii.lovable.app/compatibility-check" target="_blank" rel="noopener noreferrer" className="text-primary underline">
+            <a href="https://sashaktii.com/compatibility-check" target="_blank" rel="noopener noreferrer" className="text-primary underline">
               published site
             </a>{" "}
             or contact us directly.

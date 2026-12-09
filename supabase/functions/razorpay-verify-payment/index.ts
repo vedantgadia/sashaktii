@@ -3,7 +3,7 @@ import { getRazorpayKeys, verifyPaymentSignature } from "../_shared/razorpay.ts"
 import { serviceClient, signProductFiles, sendPurchaseEmail, sendCallConfirmationEmail } from "../_shared/fulfil.ts";
 import { PAID_PRODUCTS } from "../_shared/products.ts";
 
-const SITE_URL = "https://sashaktii.lovable.app";
+const SITE_URL = "https://sashaktii.com";
 
 const ON_PAGE_EXPIRY = 60 * 60; // 1 hour signed URLs for the browser
 const EMAIL_EXPIRY = 7 * 24 * 60 * 60; // 7 days signed URLs for the email
