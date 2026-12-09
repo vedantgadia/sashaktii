@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers static-assets config for the SaShaktii site.
+  // The site is a single-page React app, so unknown paths serve index.html.
+  "name": "sashaktii-website",
+  "compatibility_date": "2026-11-24",
+  // Keep the sashaktii-website.sashaktii.workers.dev test address and PR preview URLs on.
+  "workers_dev": true,
+  "preview_urls": true,
+  // Required by `wrangler preview`, which Cloudflare runs for pull request builds.
+  "previews": {},
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}
