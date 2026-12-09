@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { PAID_PRODUCTS, POSITIVE_CYCLE_PLAN_CALENDLY_URL } from "../../supabase/functions/_shared/products";
-import { PCP_PRICE, PCP_SLUG } from "../data/positiveCyclePlan";
+import { PCP_PRICE, PCP_SLUG, PCP_CALENDLY_URL } from "../data/positiveCyclePlan";
 
 describe("Positive Cycle Plan price", () => {
   it("charges ₹2,499 (249900 paise) on the server", () => {
@@ -15,5 +15,10 @@ describe("Positive Cycle Plan price", () => {
 
   it("emails a link to choose a slot after payment", () => {
     expect(PAID_PRODUCTS["positive-cycle-plan"].bookingUrl).toBe(POSITIVE_CYCLE_PLAN_CALENDLY_URL);
+  });
+
+  it("uses the same 45-minute Calendly link on the page and in the email", () => {
+    expect(PCP_CALENDLY_URL).toBe(POSITIVE_CYCLE_PLAN_CALENDLY_URL);
+    expect(PCP_CALENDLY_URL).toContain("45min");
   });
 });
