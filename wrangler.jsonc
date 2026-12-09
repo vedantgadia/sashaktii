@@ -1,7 +1,7 @@
 {
   // Cloudflare Workers static-assets config for the SaShaktii site.
   // The site is a single-page React app, so unknown paths serve index.html.
-  "name": "sashaktii",
+  "name": "sashaktii-website",
   "compatibility_date": "2026-11-24",
   "assets": {
     "directory": "./dist",
