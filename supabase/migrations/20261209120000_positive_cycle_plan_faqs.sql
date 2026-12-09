@@ -1,7 +1,7 @@
 -- Replace the FAQ set for the new positioning (coach for women trying to conceive)
 -- and the new entry session, The Positive Cycle Plan.
 --
--- The old FAQs talked about a free 30-minute Emotional Mapping Call, "not a sales call",
+-- The old FAQs talked about a free 30-minute introductory call, "not a sales call",
 -- Zoom, 60-minute sessions and "certified NLP practitioner". None of that is true now.
 --
 -- Nothing is deleted. Old rows are only hidden (is_published = false), so any of them

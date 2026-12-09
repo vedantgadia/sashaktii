@@ -94,7 +94,7 @@ const App = () => (
                 <Route path="/free-resources/:slug" element={<LegacyResourceRedirect />} />
                 <Route path="/webinar" element={<Webinar />} />
                 <Route path="/positive-cycle-plan" element={<PositiveCyclePlan />} />
-                {/* The Emotional Mapping Call was replaced by the Positive Cycle Plan */}
+                {/* Old booking link: send anyone using it to the current session page */}
                 <Route path="/emotional-mapping-call" element={<Navigate to="/positive-cycle-plan" replace />} />
                 <Route path="/testimonials" element={<Testimonials />} />
                 <Route path="/faq" element={<FAQ />} />

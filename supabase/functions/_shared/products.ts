@@ -54,15 +54,6 @@ export const PAID_PRODUCTS: Record<string, PaidProduct> = {
       },
     ],
   },
-  // Retired: replaced by "positive-cycle-plan". Kept so payments already made
-  // for it can still be verified and looked up. Nothing on the site sells it now.
-  "discovery-call": {
-    title: "Emotional Mapping Call with Archana",
-    amount: 49900, // Rs 499 refundable commitment deposit
-    files: [],
-    isCall: true,
-    refundNote: "Your Rs 499 is fully refundable, and it counts towards any program you buy later.",
-  },
   "positive-cycle-plan": {
     title: "The Positive Cycle Plan with Archana",
     amount: 249900, // Rs 2,499, non-refundable, does not count towards any program

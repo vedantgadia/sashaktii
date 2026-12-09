@@ -16,8 +16,4 @@ describe("Positive Cycle Plan price", () => {
   it("emails a link to choose a slot after payment", () => {
     expect(PAID_PRODUCTS["positive-cycle-plan"].bookingUrl).toBe(POSITIVE_CYCLE_PLAN_CALENDLY_URL);
   });
-
-  it("keeps the retired call so past payments can still be verified", () => {
-    expect(PAID_PRODUCTS["discovery-call"].amount).toBe(49900);
-  });
 });
