@@ -112,6 +112,9 @@ export async function sendCallConfirmationEmail(params: {
   name: string;
   email: string;
   bookingUrl: string;
+  productTitle: string;
+  amountInr: number;
+  refundNote?: string;
 }): Promise<void> {
   const RESEND_API_KEY = Deno.env.get("RESEND_API_KEY");
   if (!RESEND_API_KEY) {
@@ -125,9 +128,10 @@ export async function sendCallConfirmationEmail(params: {
   const buyerHtml = `
     <div style="font-family:'Segoe UI',Arial,sans-serif;max-width:600px;margin:0 auto;color:#374151;">
       <p style="font-size:16px;line-height:1.7;">Hi ${safeName || "there"},</p>
-      <p style="font-size:16px;line-height:1.7;">Your slot for the Emotional Mapping Call with Archana is reserved. 💛</p>
-      <p style="font-size:16px;line-height:1.7;">Your Rs 499 is fully refundable, and it counts towards any program you buy later.</p>
-      <p style="font-size:16px;line-height:1.7;">If you have not yet picked your time, choose one here:</p>
+      <p style="font-size:16px;line-height:1.7;">Your payment for ${escapeHtml(params.productTitle)} is received. 💛</p>
+      ${params.refundNote ? `<p style="font-size:16px;line-height:1.7;">${escapeHtml(params.refundNote)}</p>` : ""}
+      <p style="font-size:16px;line-height:1.7;">If you have not yet picked your time, choose one here. Your Google Meet link arrives as soon as you book.</p>
+      <p style="font-size:16px;line-height:1.7;">Can't find a time that works for you? Reply to this email or write to hello@sashaktii.com with the times that suit you.</p>
       <div style="text-align:center;margin:24px 0;">
         <a href="${params.bookingUrl}" style="display:inline-block;background-color:#4A6741;color:#ffffff;padding:14px 32px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600;">Choose My Time</a>
       </div>
@@ -139,14 +143,14 @@ export async function sendCallConfirmationEmail(params: {
     {
       from: fromEmail,
       to: [params.email],
-      subject: `Your call with Archana is reserved 💛`,
+      subject: `Your session with Archana: choose your time 💛`,
       html: buyerHtml,
     },
     {
       from: fromEmail,
       to: [adminEmail],
       subject: `New paid call booking: ${safeName || params.email}`,
-      html: `<h2>New paid call booking</h2><p><strong>Name:</strong> ${safeName || "N/A"}</p><p><strong>Email:</strong> ${escapeHtml(params.email)}</p><p>Rs 499 received. Confirm the slot in Calendly.</p>`,
+      html: `<h2>New paid call booking</h2><p><strong>Name:</strong> ${safeName || "N/A"}</p><p><strong>Email:</strong> ${escapeHtml(params.email)}</p><p><strong>Session:</strong> ${escapeHtml(params.productTitle)}</p><p>Rs ${params.amountInr.toLocaleString("en-IN")} received. Check the slot in Calendly.</p>`,
     },
   ];
 

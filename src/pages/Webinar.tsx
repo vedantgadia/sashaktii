@@ -38,10 +38,10 @@ const Webinar = () => {
             <motion.p variants={fadeInUp} className="text-sm font-medium text-secondary tracking-widest uppercase mb-4">Free Webinar</motion.p>
             <motion.h1 variants={fadeInUp} className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-tight mb-6">
               From Survival to Safety:{" "}
-              <span className="text-primary italic">3 Emotional Shifts Every IVF Couple Must Make</span>
+              <span className="text-primary italic">3 Emotional Shifts for Women Going Through Fertility Treatment</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
-              A free, compassionate webinar by Archana Khemka for women, men and couples who feel emotionally overwhelmed by fertility treatment and want a different way through.
+              A free webinar by Archana Khemka for women who are trying to conceive, feel emotionally overwhelmed by treatment, and want a different way through.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex items-center justify-center gap-2 text-sm text-primary mb-8">
               <Calendar className="h-4 w-4" />
@@ -66,7 +66,7 @@ const Webinar = () => {
                 "Why your nervous system holds the key to emotional safety during fertility",
                 "The 3 emotional shifts that move you from survival mode to steadiness",
                 "How to stop self-blame cycles and rebuild body trust",
-                "What partners can do to support without fixing or avoiding",
+                "What partners can do to help without fixing or avoiding",
                 "A simple daily practice to calm anxiety during treatment",
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 p-4 rounded-xl bg-background border border-border/50">
@@ -89,7 +89,7 @@ const Webinar = () => {
                 "Your relationship is strained by the journey",
                 "You keep blaming yourself or your body",
                 "You're scared to hope again",
-                "You want support but not pressure",
+                "You want help, but not pressure",
                 "You feel alone in this struggle",
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-2 p-3 rounded-lg">
@@ -107,7 +107,7 @@ const Webinar = () => {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger}>
             <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">Save Your Seat</motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
-              This is a safe, free space. No hard selling. Just real emotional support and clarity for your journey.
+              This is a safe, free space. Come as you are, and leave with more clarity for your journey.
             </motion.p>
             <motion.form variants={fadeInUp} className="max-w-sm mx-auto space-y-4" onSubmit={handleRegister}>
               <input type="text" placeholder="Your first name" maxLength={200} value={form.first_name} onChange={(e) => setForm({ ...form, first_name: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-border bg-card text-foreground placeholder:text-muted-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30" required />

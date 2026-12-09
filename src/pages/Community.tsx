@@ -23,7 +23,7 @@ const experienceData = [
   { title: "Deep Connection", desc: "Meet others on similar paths" },
   { title: "Healing Circles", desc: "Regular community gatherings" },
   { title: "Expert Resources", desc: "Guided tools and toolkits" },
-  { title: "Partner Inclusive", desc: "Events for your support system" },
+  { title: "Partner Inclusive", desc: "Events your loved ones can join too" },
   { title: "True Belonging", desc: "A place where you're seen" },
 ];
 
@@ -87,7 +87,7 @@ const Community = () => {
             >
               <img
                 src={communityHero}
-                alt="Women gathering in a supportive community circle"
+                alt="Women gathering in a community circle"
                 className="w-full rounded-2xl shadow-lg object-cover aspect-square"
               />
             </motion.div>

@@ -53,7 +53,10 @@ Deno.serve(async (req) => {
         await sendCallConfirmationEmail({
           name: purchase.buyer_name ?? "",
           email: purchase.buyer_email,
-          bookingUrl: `${SITE_URL}/emotional-mapping-call`,
+          bookingUrl: product.bookingUrl ?? `${SITE_URL}/positive-cycle-plan`,
+          productTitle: product.title,
+          amountInr: product.amount / 100,
+          refundNote: product.refundNote,
         });
       } catch (mailErr) {
         console.error("call email failed", mailErr);

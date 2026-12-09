@@ -313,7 +313,7 @@ export default function CompatibilityForm({ onComplete, initialContact, submitLa
           A Few Questions First
         </motion.h1>
         <motion.p variants={fadeInUp} className="text-muted-foreground max-w-xl mx-auto text-sm italic">
-          This isn't a test. There are no right answers. Just you, being honest with yourself, so Archana can prepare for your call.
+          This isn't a test. There are no right answers. Just you, being honest with yourself, so Archana can prepare for your session.
         </motion.p>
       </motion.div>
 
@@ -446,7 +446,7 @@ export default function CompatibilityForm({ onComplete, initialContact, submitLa
                   What has your medical journey looked like so far?
                 </h2>
                 <p className="text-sm text-muted-foreground mb-5">
-                  Choose up to 2. You don't have to name a diagnosis. Archana can explore this gently on the call.
+                  Choose up to 2. You don't have to name a diagnosis. Archana can explore this gently in your session.
                 </p>
                 <div className="space-y-3">
                   {MEDICAL_OPTIONS.map((option) => {

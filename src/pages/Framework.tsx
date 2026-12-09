@@ -144,7 +144,7 @@ const Framework = () => {
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-xl">
-                <Link to="/emotional-mapping-call">Book a Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link to="/positive-cycle-plan">Book a Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-primary/30 text-primary px-8 py-6 rounded-xl">
                 <Link to="/contact">View Programs</Link>

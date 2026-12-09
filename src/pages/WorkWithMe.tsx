@@ -102,7 +102,7 @@ const WorkWithMe = () => {
               </div>
               <div className="p-5 rounded-xl bg-primary/10">
                 <p className="font-heading font-semibold text-foreground mb-2">I need deep, personal guidance</p>
-                <p className="text-base text-muted-foreground">→ Book an Emotional Mapping Call to explore Gold</p>
+                <p className="text-base text-muted-foreground">→ Book The Positive Cycle Plan to explore Gold</p>
               </div>
             </motion.div>
           </motion.div>
@@ -159,11 +159,11 @@ const WorkWithMe = () => {
               Not Sure Where to Start?
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
-              Reserve a gentle, no-pressure Emotional Mapping Call. We'll listen, understand, and help you find the right path.
+              Start with The Positive Cycle Plan, a private 45-minute online session with Archana.
             </motion.p>
             <motion.div variants={fadeInUp}>
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-xl">
-                <Link to="/emotional-mapping-call">Book a Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link to="/positive-cycle-plan">Book a Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </motion.div>
           </motion.div>

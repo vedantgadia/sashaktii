@@ -66,7 +66,7 @@ export default function EitherWayYouWin() {
           </motion.p>
           <motion.div variants={fadeInUp} className="text-center mt-8">
             <Button asChild size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-8 py-6 rounded-full shadow-lg">
-              <Link to="/emotional-mapping-call">Find Out Which Path Is Yours</Link>
+              <Link to="/positive-cycle-plan">Find Out Which Path Is Yours</Link>
             </Button>
           </motion.div>
         </motion.div>

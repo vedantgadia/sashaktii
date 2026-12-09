@@ -61,7 +61,7 @@ export default function Hero() {
                   asChild
                   size="lg"
                   className="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-8 py-6 rounded-full shadow-lg">
-                  <Link to="/emotional-mapping-call">Book a Call</Link>
+                  <Link to="/positive-cycle-plan">Book a Session</Link>
                 </Button>
                 <Button
                   asChild
@@ -72,7 +72,7 @@ export default function Hero() {
                 </Button>
               </motion.div>
               <motion.p variants={fadeInUp} className="text-xs md:text-sm text-muted-foreground/90 tracking-wide">
-                NLP Master Practitioner · Trusted by women in 12+ countries · 100% confidential
+                ICF MCC Trained Coach · NLP Master Practitioner · 100% confidential
               </motion.p>
             </div>
           </motion.div>

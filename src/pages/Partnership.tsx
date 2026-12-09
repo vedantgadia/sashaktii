@@ -21,7 +21,7 @@ const Partnership = () => {
               <span className="text-primary italic">and Emotion</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-              SaShaktii partners with fertility clinics, gynecologists, and wellness professionals to bring structured emotional support to patients navigating treatment.
+              SaShaktii partners with fertility clinics, gynecologists, and wellness professionals to bring structured emotional care to patients navigating treatment.
             </motion.p>
           </motion.div>
         </div>
@@ -30,12 +30,12 @@ const Partnership = () => {
       <section className="py-16 md:py-24 bg-card px-4">
         <div className="container mx-auto max-w-5xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="text-center mb-12">
-            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">Why Emotional Support Matters</motion.h2>
+            <motion.h2 variants={fadeInUp} className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-4">Why Emotional Care Matters</motion.h2>
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { icon: Heart, title: "Better Patient Experience", desc: "Emotionally supported patients feel safer, more compliant, and more resilient through treatment cycles." },
-              { icon: Users, title: "Stronger Relationships", desc: "Couples who receive emotional support navigate treatment with less conflict and more connection." },
+              { icon: Heart, title: "Better Patient Experience", desc: "We help patients feel safer, calmer and steadier through their treatment cycles." },
+              { icon: Users, title: "Stronger Relationships", desc: "We help women, and their partners when they are ready, stay connected through treatment." },
               { icon: Stethoscope, title: "Complementary Care", desc: "We don't compete with medical care. We complement it. Emotional healing alongside medical treatment." },
             ].map((item, i) => (
               <motion.div key={i} variants={fadeInUp} className="p-8 rounded-2xl bg-background border border-border/50 text-center">
@@ -55,10 +55,10 @@ const Partnership = () => {
           </motion.div>
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={stagger} className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[
-              { icon: Building2, title: "Clinic Integration", desc: "Offer SaShaktii emotional support as part of your patient care package. Workshops, resources, or referral pathways." },
-              { icon: Handshake, title: "Referral Partnership", desc: "Refer patients who need emotional support during treatment. We'll care for them with the same compassion you do." },
-              { icon: Users, title: "Workshops & Talks", desc: "Archana offers workshops for clinic staff or patient groups on emotional safety, partner support, and nervous system care." },
-              { icon: Heart, title: "Custom Collaboration", desc: "Have something else in mind? Let's talk. We're open to creative partnerships that serve women, men and couples." },
+              { icon: Building2, title: "Clinic Integration", desc: "Offer SaShaktii emotional care as part of your patient care package. Workshops, resources, or referral pathways." },
+              { icon: Handshake, title: "Referral Partnership", desc: "Refer patients who need emotional care during treatment. We'll care for them with the same compassion you do." },
+              { icon: Users, title: "Workshops & Talks", desc: "Archana offers workshops for clinic staff or patient groups on emotional safety, partner connection, and nervous system care." },
+              { icon: Heart, title: "Custom Collaboration", desc: "Have something else in mind? Let's talk. We're open to creative partnerships that serve women on this journey, and their partners." },
             ].map((item, i) => (
               <motion.div key={i} variants={fadeInUp} className="flex items-start gap-4 p-6 rounded-xl bg-card border border-border/50">
                 <item.icon className="h-6 w-6 text-primary shrink-0 mt-1" />

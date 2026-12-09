@@ -106,7 +106,7 @@ export const products: Product[] = [
       title: "Connection Before Conception",
       subtitle: "The IVF Couple Reset",
       bullets: [
-        "Regulation Reset™",
+        "Regulation Reset",
         "10-Minute Connection Ritual",
         "Safer Words & 2WW Support",
       ],
@@ -253,16 +253,16 @@ export const products: Product[] = [
     status: "available",
     title: "The Two-Week Wait Emotional Survival Kit",
     shortTitle: "Two-Week Wait Kit",
-    tagline: "A SaShaktii Emotional Support Kit",
+    tagline: "A SaShaktii Emotional Survival Kit",
     oneLiner:
       "Everything you need to survive the wait, emotionally, relationally, and day by day.",
     heroBlurb:
-      "The two-week wait is one of the most emotionally exposed phases of the fertility journey. Your body is doing something enormous. Your mind is scanning for signs. Your relationship is under quiet pressure. This kit gives you emotional support, structure, and nervous system tools that most people never receive during this phase, written from lived experience, designed for the hardest moments.",
+      "The two-week wait is one of the most emotionally exposed phases of the fertility journey. Your body is doing something enormous. Your mind is scanning for signs. Your relationship is under quiet pressure. This kit gives you emotional care, structure, and nervous system tools that most people never receive during this phase, written from lived experience, designed for the hardest moments.",
     thumbnailListing: twwCard1,
     heroThumbnails: [twwCard1, twwCard3],
     badges: ["Free", "12-page Kit", "3 Bonus Cards", "3 Guided Audios"],
     cover: {
-      eyebrow: "Emotional Support Kit",
+      eyebrow: "Emotional Survival Kit",
       title: "The Two-Week Wait",
       subtitle: "Emotional Survival Kit",
       bullets: [
@@ -277,7 +277,7 @@ export const products: Product[] = [
       {
         id: "main-kit",
         eyebrow: "The Main Kit",
-        heading: "Your complete emotional support companion",
+        heading: "Your complete emotional companion for the wait",
         subheading: "From your planting day to the day you find out.",
         layout: "feature",
         items: [
@@ -289,7 +289,7 @@ export const products: Product[] = [
               "Everything you need to survive the wait, emotionally, relationally, and day by day.",
             intro:
               "The two-week wait is one of the most emotionally exposed phases of the fertility journey. Your body is doing something enormous. Your mind is scanning for signs. Your relationship is under quiet pressure. And the world around you has no language for what you are carrying.",
-            body: "This kit gives you emotional support, structure, and nervous system tools that most people never receive during this phase. Written from lived experience. Designed for the hardest moments.",
+            body: "This kit gives you emotional care, structure, and nervous system tools that most people never receive during this phase. Written from lived experience. Designed for the hardest moments.",
             bulletsHeading: "How it helps",
             bullets: [
               "When panic rises, a five-step Regulation Reset gives your nervous system something to hold onto before the spiral takes over",
@@ -379,7 +379,7 @@ export const products: Product[] = [
       {
         id: "audios",
         eyebrow: "3 Guided Audios",
-        heading: "Nervous system support for the hardest moments",
+        heading: "Nervous system tools for the hardest moments",
         subheading:
           "Language-based inductions, not meditation tracks. They pace your current state first, then create the conditions for regulation, rest, and inner steadiness.",
         layout: "grid",
@@ -567,7 +567,7 @@ export const products: Product[] = [
     tagline: "9 Practices for Couples",
     oneLiner: "9 practices for the couple who love each other and are still somehow drifting apart.",
     heroBlurb:
-      "At some point on this journey, you stopped going through it together and started going through it in parallel. Both present. Both suffering. Both increasingly alone. He is not distant because he does not care. He is distant because he is terrified and has no language for it. This three-week workbook is the first emotional support designed for both of you, together.",
+      "At some point on this journey, you stopped going through it together and started going through it in parallel. Both present. Both suffering. Both increasingly alone. He is not distant because he does not care. He is distant because he is terrified and has no language for it. This three-week workbook is made for both of you, together.",
     badges: ["Premium", "3-Week Program", "For Couples"],
     cover: {
       eyebrow: "9 Practices for Couples",

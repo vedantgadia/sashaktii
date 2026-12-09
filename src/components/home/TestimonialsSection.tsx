@@ -23,11 +23,8 @@ export default function TestimonialsSection() {
             <span className="italic text-secondary whitespace-nowrap">where you are.</span>
           </motion.h2>
           <motion.div variants={fadeInUp} className="flex flex-wrap items-center justify-center gap-3 md:gap-6 text-sm text-muted-foreground mt-6">
-            <span className="flex items-center gap-1.5"><Sparkles className="w-4 h-4 text-secondary" /> 200+ women coached</span>
-            <span className="hidden md:inline text-border">•</span>
-            <span className="flex items-center gap-1.5"><Sparkles className="w-4 h-4 text-secondary" /> 94% report reduced anxiety</span>
-            <span className="hidden md:inline text-border">•</span>
-            <span className="flex items-center gap-1.5"><Sparkles className="w-4 h-4 text-secondary" /> Avg. 6-week journey</span>
+            {/* Only numbers Archana has confirmed. Add others back only with a real source. */}
+            <span className="flex items-center gap-1.5"><Sparkles className="w-4 h-4 text-secondary" /> Archana has spoken with 100+ women on this journey</span>
           </motion.div>
         </motion.div>
 

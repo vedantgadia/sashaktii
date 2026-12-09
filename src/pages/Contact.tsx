@@ -61,7 +61,7 @@ const Contact = () => {
               <span className="text-secondary italic">You're Ready</span>
             </motion.h1>
             <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-xl mx-auto">
-              Whether you have a question, want to explore support, or are interested in collaboration, we'd love to hear from you.
+              Whether you have a question, want to explore working together, or are interested in collaboration, we'd love to hear from you.
             </motion.p>
           </motion.div>
         </div>
@@ -109,7 +109,7 @@ const Contact = () => {
             </motion.div>
             <motion.div variants={fadeInUp} className="p-6 rounded-xl bg-card border border-border/50">
               <MessageCircle className="h-5 w-5 text-secondary mb-3" />
-              <h3 className="font-heading font-semibold text-foreground mb-1">Support</h3>
+              <h3 className="font-heading font-semibold text-foreground mb-1">Online Sessions</h3>
               <p className="text-base text-muted-foreground">All our services are offered online, available worldwide.</p>
             </motion.div>
           </motion.div>
@@ -132,7 +132,7 @@ const Contact = () => {
             </Button>
             <p className="text-xs text-muted-foreground">
               Prefer to talk sooner?{" "}
-              <Link to="/emotional-mapping-call" className="text-primary font-medium hover:underline">
+              <Link to="/positive-cycle-plan" className="text-primary font-medium hover:underline">
                 Reserve a call with Archana
               </Link>
             </p>

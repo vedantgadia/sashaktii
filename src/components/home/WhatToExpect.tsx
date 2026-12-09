@@ -4,8 +4,8 @@ import { fadeInUp, stagger } from "@/lib/animations";
 const steps = [
   {
     num: "01",
-    title: "Discovery Call",
-    desc: "A free 30-minute conversation to understand where you are and what you need.",
+    title: "The Positive Cycle Plan",
+    desc: "A private 45-minute online session. We find what to change this month, so your next cycle feels different.",
   },
   {
     num: "02",
@@ -14,8 +14,8 @@ const steps = [
   },
   {
     num: "03",
-    title: "Weekly Sessions",
-    desc: "Steady, structured support, at your pace, until you feel like yourself again.",
+    title: "Ongoing Sessions",
+    desc: "If you want to go deeper, we keep working together, at your pace, until you feel like yourself again.",
   },
 ];
 

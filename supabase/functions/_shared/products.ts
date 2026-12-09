@@ -12,7 +12,15 @@ export type PaidProduct = {
   files: PaidFile[];
   /** A paid call booking (no downloadable file; unlocks Calendly instead). */
   isCall?: boolean;
+  /** For calls: where she picks her slot after paying (sent in the confirmation email). */
+  bookingUrl?: string;
+  /** For calls: the refund line used in the confirmation email. */
+  refundNote?: string;
 };
+
+// The 45-minute Calendly event for The Positive Cycle Plan.
+// The page reads the same link from src/data/positiveCyclePlan.ts (PCP_CALENDLY_URL); keep both in step.
+export const POSITIVE_CYCLE_PLAN_CALENDLY_URL = "https://calendly.com/hello-sashaktii/45min";
 
 export const PAID_PRODUCTS: Record<string, PaidProduct> = {
   "after-the-crash": {
@@ -45,11 +53,13 @@ export const PAID_PRODUCTS: Record<string, PaidProduct> = {
       },
     ],
   },
-  "discovery-call": {
-    title: "Emotional Mapping Call with Archana",
-    amount: 49900, // Rs 499 refundable commitment deposit
+  "positive-cycle-plan": {
+    title: "The Positive Cycle Plan with Archana",
+    amount: 249900, // Rs 2,499, non-refundable, does not count towards any program
     files: [],
     isCall: true,
+    bookingUrl: POSITIVE_CYCLE_PLAN_CALENDLY_URL,
+    refundNote: "The session fee is non-refundable.",
   },
 };
 
