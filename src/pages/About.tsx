@@ -187,7 +187,7 @@ const About = () => {
                 className="bg-accent/[0.07] p-8 rounded-3xl border border-accent/10 italic text-foreground font-medium leading-relaxed"
               >
                 SaShaktii was born from this realization. I saw a desperate need to
-                provide emotional safety and holistic support for women navigating
+                provide emotional safety and holistic care for women navigating
                 their own paths to motherhood.
               </motion.div>
 
@@ -288,7 +288,7 @@ const About = () => {
                 icon: Sparkles,
                 color: "bg-secondary/10 text-secondary",
                 title: "Heal the woman first",
-                desc: "When the woman is nourished and emotionally regulated, she creates the optimal environment for life.",
+                desc: "Before the next report, the next cycle, the next decision, there is you. Your mind and your heart deserve care too.",
               },
             ].map((item, i) => (
               <motion.div
@@ -338,26 +338,26 @@ const About = () => {
                   {
                     icon: Brain,
                     color: "bg-primary/15 text-primary",
-                    title: "Master NLP Practitioner",
+                    title: "NLP Master Practitioner",
                     desc: "Neuro-Linguistic Programming for mindset shifts and cognitive reframing.",
                   },
                   {
                     icon: Hand,
                     color: "bg-secondary/15 text-secondary",
-                    title: "EFT Specialist",
+                    title: "EFT",
                     desc: "Emotional Freedom Technique for releasing trauma stored in the nervous system.",
                   },
                   {
                     icon: Infinity,
                     color: "bg-accent/20 text-accent-foreground",
-                    title: "Ho'oponopono Practitioner",
+                    title: "Ho'oponopono",
                     desc: "Ancient Hawaiian practice for inner reconciliation and forgiveness.",
                   },
                   {
                     icon: Award,
                     color: "bg-primary/15 text-primary",
-                    title: "ICF MCC Trained",
-                    desc: "Highest level of training for coaches by the International Coaching Federation.",
+                    title: "ICF MCC Trained Coach",
+                    desc: "Coach training at the International Coaching Federation's Master Certified Coach (MCC) level.",
                   },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
@@ -444,11 +444,11 @@ const About = () => {
                 className="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-10 py-6 rounded-full text-base"
               >
                 <Link to="/positive-cycle-plan">
-                  Let's Connect Personally
+                  Book The Positive Cycle Plan
                 </Link>
               </Button>
               <p className="text-xs text-muted-foreground tracking-[0.2em] uppercase">
-                No obligation • Just compassion
+                A private 45-minute online session · ₹2,499
               </p>
             </motion.div>
           </motion.div>

@@ -26,7 +26,7 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <img src={logoCombined} alt="SaShaktii" className="h-10 md:h-12 w-auto lg:hidden" />
-            <img src={logoFull} alt="SaShaktii - Fertility Journey with Archana Khemka" className="h-12 md:h-14 w-auto hidden lg:block" />
+            <img src={logoFull} alt="SaShaktii with Archana Khemka" className="h-12 md:h-14 w-auto hidden lg:block" />
           </Link>
 
           {/* Desktop nav */}
@@ -50,7 +50,7 @@ const Navbar = () => {
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <Button asChild size="sm" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
-              <Link to="/positive-cycle-plan">Book a Call</Link>
+              <Link to="/positive-cycle-plan">Book a Session</Link>
             </Button>
           </div>
 
@@ -85,7 +85,7 @@ const Navbar = () => {
             ))}
             <div className="flex flex-col gap-2 mt-3 pt-3 border-t border-border/50">
               <Button asChild className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
-                <Link to="/positive-cycle-plan" onClick={() => setIsOpen(false)}>Book a Call</Link>
+                <Link to="/positive-cycle-plan" onClick={() => setIsOpen(false)}>Book a Session</Link>
               </Button>
             </div>
           </div>

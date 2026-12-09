@@ -15,13 +15,13 @@ export default function Services() {
           variants={stagger}
           className="text-center mb-14">
           <motion.p variants={fadeInUp} className="text-xs font-semibold text-primary tracking-[0.3em] uppercase mb-4">
-            How We Support You
+            Where to Start
           </motion.p>
           <motion.h2 variants={fadeInUp} className="text-3xl md:text-5xl font-heading text-foreground mb-4 leading-tight tracking-tight text-balance">
             Three Ways to <span className="italic text-secondary whitespace-nowrap">Begin</span>
           </motion.h2>
           <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Because healing the heart creates space for new life to begin.
+            Take back control of what you can: your mind, your emotions and your month.
           </motion.p>
         </motion.div>
         <motion.div

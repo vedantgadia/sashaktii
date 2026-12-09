@@ -31,7 +31,7 @@ const Footer = () => {
               <img src={logoFull} alt="SaShaktii" className="h-14 w-auto brightness-0 invert opacity-90" />
             </Link>
             <p className="text-sm text-primary-foreground/70 leading-relaxed">
-              Your body is preparing for conception. We heal what medicine cannot see, so your body is truly ready.
+              I help women who are trying to conceive take back control of what they can: their mind, their emotions and their month.
             </p>
             <p className="mt-3 text-xs italic text-primary-foreground/50">Heal Within. Create Together.</p>
 
@@ -88,7 +88,7 @@ const Footer = () => {
                 className="inline-flex items-center gap-2 text-sm font-medium bg-primary-foreground/10 hover:bg-primary-foreground/20 px-4 py-2.5 rounded-lg transition-colors"
               >
                 <Heart className="h-4 w-4" />
-                Book a Call
+                Book a Session
               </Link>
             </div>
           </div>
@@ -97,7 +97,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="mt-10 pt-6 border-t border-primary-foreground/10 flex flex-col md:flex-row items-center justify-between gap-3">
           <p className="text-xs text-primary-foreground/50">
-            © {new Date().getFullYear()} SaShaktii. Fertility Journey with Archana Khemka. All rights reserved.
+            © {new Date().getFullYear()} SaShaktii. Coaching for women trying to conceive, with Archana Khemka. All rights reserved.
           </p>
           <div className="flex items-center gap-4">
             {[
@@ -118,7 +118,7 @@ const Footer = () => {
 
         {/* Ethical note */}
         <p className="mt-4 text-[11px] text-primary-foreground/30 text-center max-w-2xl mx-auto leading-relaxed">
-          SaShaktii provides emotional healing support and coaching. It does not offer medical advice, diagnosis, or
+          SaShaktii provides mindset and emotional coaching. It does not offer medical advice, diagnosis, or
           treatment, and does not guarantee pregnancy outcomes. Please consult qualified medical professionals for
           fertility treatment decisions.
         </p>
