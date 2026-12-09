@@ -417,8 +417,8 @@ const PositiveCyclePlan = () => {
                 with no interruptions and no holding back.
               </p>
               <p>
-                Many women find this so helpful that they want their partner to experience it too. He's welcome to book a
-                session of his own.
+                Many women find this so helpful that they want their partner to experience it too. They're welcome to book a
+                session of their own.
               </p>
               <p className="italic text-primary/80">
                 Feel more at home in Hindi? We can have our whole conversation in Hindi.

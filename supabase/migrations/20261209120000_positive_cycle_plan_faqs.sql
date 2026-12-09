@@ -37,7 +37,7 @@ WHERE question = 'Is this therapy or counseling?';
 
 -- 6. Partners: they join through a session of their own, not a couple session.
 UPDATE public.faqs SET answer =
-  'Your session is only for you. Many women find it so helpful that they want their partner to experience it too. He''s welcome to book a session of his own.'
+  'Your session is only for you. Many women find it so helpful that they want their partner to experience it too. They''re welcome to book a session of their own.'
 WHERE question = 'Can my partner join the sessions?';
 
 -- ------------------------------------------------------------------
@@ -68,7 +68,7 @@ WHERE question = 'Can this help if I am doing IVF?';
 
 -- 11. "programs also welcome couples" -> women first; partners through their own session.
 UPDATE public.faqs SET answer =
-  'Our work is for women who are trying to conceive. If your partner would like to experience it too, he''s welcome to book a session of his own.'
+  'Our work is for women who are trying to conceive. If your partner would like to experience it too, they''re welcome to book a session of their own.'
 WHERE question = 'Is this only for women?';
 
 -- 12. "specific support for processing"
