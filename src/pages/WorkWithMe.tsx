@@ -163,7 +163,7 @@ const WorkWithMe = () => {
             </motion.p>
             <motion.div variants={fadeInUp}>
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-xl">
-                <Link to="/emotional-mapping-call">Book a Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link to="/positive-cycle-plan">Book a Call <ArrowRight className="ml-2 h-4 w-4" /></Link>
               </Button>
             </motion.div>
           </motion.div>

@@ -367,7 +367,7 @@ export default function ProductDetail() {
             size="lg"
             className="bg-secondary hover:bg-secondary/90 text-secondary-foreground text-lg px-10 py-7 rounded-full shadow-2xl"
           >
-            <Link to="/emotional-mapping-call">
+            <Link to="/positive-cycle-plan">
               Book a Call <ArrowRight className="ml-2 h-5 w-5" />
             </Link>
           </Button>

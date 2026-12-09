@@ -50,7 +50,7 @@ const Navbar = () => {
           {/* Desktop CTA */}
           <div className="hidden lg:flex items-center gap-3">
             <Button asChild size="sm" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
-              <Link to="/emotional-mapping-call">Book a Call</Link>
+              <Link to="/positive-cycle-plan">Book a Call</Link>
             </Button>
           </div>
 
@@ -85,7 +85,7 @@ const Navbar = () => {
             ))}
             <div className="flex flex-col gap-2 mt-3 pt-3 border-t border-border/50">
               <Button asChild className="bg-secondary hover:bg-secondary/90 text-secondary-foreground">
-                <Link to="/emotional-mapping-call" onClick={() => setIsOpen(false)}>Book a Call</Link>
+                <Link to="/positive-cycle-plan" onClick={() => setIsOpen(false)}>Book a Call</Link>
               </Button>
             </div>
           </div>

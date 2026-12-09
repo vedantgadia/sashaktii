@@ -443,7 +443,7 @@ const About = () => {
                 size="lg"
                 className="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-10 py-6 rounded-full text-base"
               >
-                <Link to="/emotional-mapping-call">
+                <Link to="/positive-cycle-plan">
                   Let's Connect Personally
                 </Link>
               </Button>

@@ -132,7 +132,7 @@ const Contact = () => {
             </Button>
             <p className="text-xs text-muted-foreground">
               Prefer to talk sooner?{" "}
-              <Link to="/emotional-mapping-call" className="text-primary font-medium hover:underline">
+              <Link to="/positive-cycle-plan" className="text-primary font-medium hover:underline">
                 Reserve a call with Archana
               </Link>
             </p>

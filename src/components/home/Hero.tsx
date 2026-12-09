@@ -61,7 +61,7 @@ export default function Hero() {
                   asChild
                   size="lg"
                   className="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-8 py-6 rounded-full shadow-lg">
-                  <Link to="/emotional-mapping-call">Book a Call</Link>
+                  <Link to="/positive-cycle-plan">Book a Call</Link>
                 </Button>
                 <Button
                   asChild

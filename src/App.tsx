@@ -19,7 +19,7 @@ const About = lazy(() => import("./pages/About"));
 const FreeResources = lazy(() => import("./pages/FreeResources"));
 const ProductDetail = lazy(() => import("./pages/ProductDetail"));
 const Webinar = lazy(() => import("./pages/Webinar"));
-const EmotionalMappingCall = lazy(() => import("./pages/EmotionalMappingCall"));
+const PositiveCyclePlan = lazy(() => import("./pages/PositiveCyclePlan"));
 const Testimonials = lazy(() => import("./pages/Testimonials"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 const Contact = lazy(() => import("./pages/Contact"));
@@ -93,7 +93,9 @@ const App = () => (
                 <Route path="/free-resources" element={<Navigate to="/resources" replace />} />
                 <Route path="/free-resources/:slug" element={<LegacyResourceRedirect />} />
                 <Route path="/webinar" element={<Webinar />} />
-                <Route path="/emotional-mapping-call" element={<EmotionalMappingCall />} />
+                <Route path="/positive-cycle-plan" element={<PositiveCyclePlan />} />
+                {/* The Emotional Mapping Call was replaced by the Positive Cycle Plan */}
+                <Route path="/emotional-mapping-call" element={<Navigate to="/positive-cycle-plan" replace />} />
                 <Route path="/testimonials" element={<Testimonials />} />
                 <Route path="/faq" element={<FAQ />} />
                 <Route path="/contact" element={<Contact />} />

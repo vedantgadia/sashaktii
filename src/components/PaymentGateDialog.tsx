@@ -27,6 +27,8 @@ type Props = {
   mode?: "download" | "call";
   /** Prefill the form so returning/known visitors don't re-type. */
   initialValues?: { name?: string; email?: string; phone?: string; countryCode?: string };
+  /** Call mode only: the refund/terms line shown under the heading. */
+  callTermsNote?: string;
 };
 
 // Razorpay checkout is loaded on demand (no global script tag).
@@ -50,6 +52,7 @@ export default function PaymentGateDialog({
   onUnlock,
   mode = "download",
   initialValues,
+  callTermsNote,
 }: Props) {
   const [form, setForm] = useState({
     full_name: initialValues?.name ?? "",
@@ -65,12 +68,13 @@ export default function PaymentGateDialog({
   const copy = isCall
     ? {
         heading: "Confirm your booking",
-        description:
-          "Pay ₹499 to confirm your call. It's fully refundable, and counts towards any program you buy later.",
-        cta: `Pay ₹${price.saleInr} & Confirm`,
+        description: `${productTitle}. Pay ₹${price.saleInr.toLocaleString("en-IN")}, then choose your slot.${
+          callTermsNote ? ` ${callTermsNote}` : ""
+        }`,
+        cta: `Pay ₹${price.saleInr.toLocaleString("en-IN")} & Choose My Slot`,
         submitting: "Opening secure checkout...",
-        reassurance: "Secure payment via Razorpay · Fully refundable",
-        success: "Payment received. Your booking is confirmed. 💛",
+        reassurance: "Secure payment via Razorpay · UPI, cards, netbanking",
+        success: "Payment received. Now choose your slot. 💛",
       }
     : {
         heading: "Complete your purchase",

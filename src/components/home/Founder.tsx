@@ -67,7 +67,7 @@ export default function Founder() {
                 <Link to="/about">Read My Full Story</Link>
               </Button>
               <Button asChild variant="outline" className="border-secondary/30 text-secondary hover:bg-secondary/5 px-7 py-3.5 rounded-full">
-                <Link to="/emotional-mapping-call">Book a Call with Me</Link>
+                <Link to="/positive-cycle-plan">Book a Call with Me</Link>
               </Button>
             </div>
           </motion.div>
