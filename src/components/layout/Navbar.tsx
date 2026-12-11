@@ -11,6 +11,7 @@ const navLinks = [
   { label: "About", path: "/about" },
   { label: "Compatibility Check", path: "/compatibility-check" },
   { label: "Toolkit", path: "/resources" },
+  { label: "Events", path: "/events" },
   { label: "Community", path: "/community" },
   { label: "Contact", path: "/contact" },
 ];

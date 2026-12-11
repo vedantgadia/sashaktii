@@ -30,6 +30,7 @@ const Terms = lazy(() => import("./pages/Terms"));
 const Disclaimer = lazy(() => import("./pages/Disclaimer"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const CompatibilityCheck = lazy(() => import("./pages/CompatibilityCheck"));
+const Events = lazy(() => import("./pages/Events"));
 
 const AppLoading = () => (
   <main className="flex min-h-screen items-center justify-center bg-background px-6 text-center text-foreground" aria-busy="true">
@@ -105,6 +106,7 @@ const App = () => (
                 <Route path="/terms" element={<Terms />} />
                 <Route path="/disclaimer" element={<Disclaimer />} />
                 <Route path="/compatibility-check" element={<CompatibilityCheck />} />
+                <Route path="/events" element={<Events />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
