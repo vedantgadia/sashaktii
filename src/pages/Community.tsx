@@ -21,9 +21,9 @@ const valuesData = [
 const experienceData = [
   { title: "Safe Space", desc: "Dedicated to emotional venting" },
   { title: "Deep Connection", desc: "Meet others on similar paths" },
-  { title: "Healing Circles", desc: "Regular community gatherings" },
+  { title: "Healing Together", desc: "Space to share, listen and be heard" },
   { title: "Expert Resources", desc: "Guided tools and toolkits" },
-  { title: "Partner Inclusive", desc: "Events your loved ones can join too" },
+  { title: "Partner Inclusive", desc: "Your loved ones are welcome too" },
   { title: "True Belonging", desc: "A place where you're seen" },
 ];
 

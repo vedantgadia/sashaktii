@@ -10,7 +10,7 @@ const notList = [
 ];
 
 const isList = [
-  "A structured, evidence-based emotional transformation journey.",
+  "A structured, step-by-step emotional coaching journey.",
   "Nervous-system regulation, EFT, Ho'oponopono, relationship healing.",
   "Works alongside your medical treatment, not against it.",
   "Healing what no doctor can: the woman beneath the patient.",

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, ChevronDown, Heart, ShieldCheck, Sparkles, Brain, Hand, Infinity, Award } from "lucide-react";
+import { ArrowRight, ChevronDown, Heart, ShieldCheck, Sparkles, Brain, Hand, Infinity as InfinityIcon, Award } from "lucide-react";
 import LotusWatermark from "@/components/LotusWatermark";
 import { Button } from "@/components/ui/button";
 import Navbar from "@/components/layout/Navbar";
@@ -329,12 +329,18 @@ const About = () => {
                 Guided by Science & Spirit
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-10">
-                My approach combines evidence-based psychological frameworks with
-                powerful somatic tools to create lasting transformation.
+                My approach combines mindset coaching with gentle body-based
+                practices, so you can feel calmer and clearer in yourself.
               </p>
 
               <div className="space-y-8">
                 {[
+                  {
+                    icon: Award,
+                    color: "bg-primary/15 text-primary",
+                    title: "ICF MCC Trained Coach",
+                    desc: "Professional coach training, used to help you find your own answers rather than being told what to do.",
+                  },
                   {
                     icon: Brain,
                     color: "bg-primary/15 text-primary",
@@ -348,16 +354,16 @@ const About = () => {
                     desc: "Emotional Freedom Technique for releasing trauma stored in the nervous system.",
                   },
                   {
-                    icon: Infinity,
+                    icon: InfinityIcon,
                     color: "bg-accent/20 text-accent-foreground",
                     title: "Ho'oponopono",
                     desc: "Ancient Hawaiian practice for inner reconciliation and forgiveness.",
                   },
                   {
-                    icon: Award,
-                    color: "bg-primary/15 text-primary",
-                    title: "ICF MCC Trained Coach",
-                    desc: "Coach training at the International Coaching Federation's Master Certified Coach (MCC) level.",
+                    icon: Heart,
+                    color: "bg-secondary/15 text-secondary",
+                    title: "Heal Your Life",
+                    desc: "Louise Hay's approach to self-love, affirmations and letting go of old beliefs.",
                   },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4">
