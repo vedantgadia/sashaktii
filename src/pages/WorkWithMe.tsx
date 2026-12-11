@@ -159,7 +159,7 @@ const WorkWithMe = () => {
               Not Sure Where to Start?
             </motion.h2>
             <motion.p variants={fadeInUp} className="text-muted-foreground text-lg max-w-xl mx-auto mb-8">
-              Start with The Positive Cycle Plan, a private 45-minute online session with Archana.
+              Start with The Positive Cycle Plan, a private 60-minute online session with Archana.
             </motion.p>
             <motion.div variants={fadeInUp}>
               <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-8 py-6 rounded-xl">

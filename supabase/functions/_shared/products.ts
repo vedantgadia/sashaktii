@@ -18,9 +18,9 @@ export type PaidProduct = {
   refundNote?: string;
 };
 
-// The 45-minute Calendly event for The Positive Cycle Plan.
+// The 60-minute Calendly event for The Positive Cycle Plan.
 // The page reads the same link from src/data/positiveCyclePlan.ts (PCP_CALENDLY_URL); keep both in step.
-export const POSITIVE_CYCLE_PLAN_CALENDLY_URL = "https://calendly.com/hello-sashaktii/45min";
+export const POSITIVE_CYCLE_PLAN_CALENDLY_URL = "https://calendly.com/hello-sashaktii/60min";
 
 export const PAID_PRODUCTS: Record<string, PaidProduct> = {
   "after-the-crash": {

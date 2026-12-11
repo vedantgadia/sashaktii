@@ -5,7 +5,7 @@ const steps = [
   {
     num: "01",
     title: "The Positive Cycle Plan",
-    desc: "A private 45-minute online session. We find what to change this month, so your next cycle feels different.",
+    desc: "A private 60-minute online session. We find what to change this month, so your next cycle feels different.",
   },
   {
     num: "02",

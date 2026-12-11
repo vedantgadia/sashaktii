@@ -167,7 +167,7 @@ Deno.serve(async (req) => {
             <p style="font-size: 16px; line-height: 1.7;">Hi ${safeName},</p>
             <p style="font-size: 16px; line-height: 1.7;">Thank you for reaching out to SaShaktii. It takes courage to take that first step, and we truly honour that.</p>
             <p style="font-size: 16px; line-height: 1.7;">We have received your message and will get back to you within 24 to 48 hours.</p>
-            <p style="font-size: 16px; line-height: 1.7;">If you would like a private session with Archana, you can book The Positive Cycle Plan below. It is a 45-minute online session.</p>
+            <p style="font-size: 16px; line-height: 1.7;">If you would like a private session with Archana, you can book The Positive Cycle Plan below. It is a 60-minute online session.</p>
             <div style="text-align: center; margin: 28px 0;">
               <a href="https://sashaktii.com/positive-cycle-plan" style="display: inline-block; background-color: #4A6741; color: #ffffff; padding: 14px 32px; border-radius: 10px; text-decoration: none; font-size: 15px; font-weight: 600;">Book My Session</a>
             </div>

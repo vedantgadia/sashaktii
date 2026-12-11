@@ -40,7 +40,7 @@ export default function PrimaryCTA() {
             </Link>
           </motion.div>
           <motion.p variants={fadeInUp} className="mt-10 text-sm text-primary-foreground/70 italic">
-            The Positive Cycle Plan · A private 45-minute online session with Archana
+            The Positive Cycle Plan · A private 60-minute online session with Archana
           </motion.p>
         </motion.div>
       </div>

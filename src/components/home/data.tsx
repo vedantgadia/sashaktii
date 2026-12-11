@@ -112,7 +112,7 @@ export const services: Service[] = [
   {
     icon: Heart,
     title: "The Positive Cycle Plan",
-    desc: "A private 45-minute session with Archana to find what to change this month, so your next cycle feels different.",
+    desc: "A private 60-minute session with Archana to find what to change this month, so your next cycle feels different.",
     path: "/positive-cycle-plan",
     badge: "Start Here",
     badgeBg: "bg-secondary text-secondary-foreground",
