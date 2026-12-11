@@ -133,7 +133,7 @@ const Contact = () => {
             <p className="text-xs text-muted-foreground">
               Prefer to talk sooner?{" "}
               <Link to="/positive-cycle-plan" className="text-primary font-medium hover:underline">
-                Reserve a call with Archana
+                Book a session with Archana
               </Link>
             </p>
           </div>

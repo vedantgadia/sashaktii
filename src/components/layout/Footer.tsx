@@ -84,7 +84,7 @@ const Footer = () => {
             <p className="text-sm text-primary-foreground/70">hello@sashaktii.com</p>
             <div className="mt-5">
               <Link
-                to="/contact"
+                to="/positive-cycle-plan"
                 className="inline-flex items-center gap-2 text-sm font-medium bg-primary-foreground/10 hover:bg-primary-foreground/20 px-4 py-2.5 rounded-lg transition-colors"
               >
                 <Heart className="h-4 w-4" />
