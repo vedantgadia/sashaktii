@@ -6,7 +6,7 @@ import { whoCards, type WhoCard } from "./data";
 
 function Card({ card }: { card: WhoCard }) {
   return (
-    <Link to="/contact" className="block h-full">
+    <Link to="/positive-cycle-plan" className="block h-full">
       <motion.div
         variants={fadeInUp}
         className={`group relative h-full ${card.bg} rounded-3xl p-5 md:p-6 shadow-sm border border-card hover:shadow-lg hover:-translate-y-1 transition-all duration-500 overflow-hidden cursor-pointer flex gap-4 items-start`}>
