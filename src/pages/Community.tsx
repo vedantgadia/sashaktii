@@ -11,10 +11,10 @@ import communityMeditation from "@/assets/community-meditation.jpg";
 
 const valuesData = [
   { icon: Shield, title: "Emotional Safety", desc: "A non-judgmental space designed specifically for your heart and mind to exhale.", iconColor: "text-secondary" },
-  { icon: Lock, title: "Privacy & Confidentiality", desc: "Your journey stays within our sanctuary. We honor the sacred trust of every member.", iconColor: "text-primary" },
+  { icon: Lock, title: "Privacy & Confidentiality", desc: "Your journey stays within our sanctuary. We honor the sacred trust of every member.", iconColor: "text-accent" },
   { icon: HeartHandshake, title: "Compassion Over Fixing", desc: "Listening to understand, not just to solve. We hold space for the messy and the raw.", iconColor: "text-secondary" },
   { icon: Users, title: "No Comparison", desc: "Honoring every unique path to healing. Your journey is valid, exactly as it is today.", iconColor: "text-secondary" },
-  { icon: Flower2, title: "Growth at Your Own Pace", desc: "No rush, just steady blooming. We celebrate small shifts as much as big breakthroughs.", iconColor: "text-primary" },
+  { icon: Flower2, title: "Growth at Your Own Pace", desc: "No rush, just steady blooming. We celebrate small shifts as much as big breakthroughs.", iconColor: "text-accent" },
   { icon: Heart, title: "Feminine Strength", desc: "The power of softness and resilience. Rediscovering the innate wisdom of your intuition.", iconColor: "text-secondary" },
 ];
 
