@@ -33,7 +33,7 @@ const CompatibilityCheck = () => {
               She will take a few moments to go through what you've shared before your call, so you never have to repeat yourself from the beginning.
             </p>
             <p className="text-foreground/80 italic mb-6">
-              Already booked? You're all set. If not, your next step is The Positive Cycle Plan, a private 45-minute online session with Archana.
+              Already booked? You're all set. If not, your next step is The Positive Cycle Plan, a private 60-minute online session with Archana.
             </p>
             <Button asChild size="lg" className="bg-primary hover:bg-primary/90 px-10 py-6 rounded-xl text-base">
               <Link to="/positive-cycle-plan">

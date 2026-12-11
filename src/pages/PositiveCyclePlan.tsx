@@ -297,14 +297,14 @@ const PositiveCyclePlan = () => {
                   You can't control the result. You can control how you go into it.
                 </motion.p>
                 <motion.p variants={fadeInUp} className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-4">
-                  In 45 minutes, we find what to change this month so your next cycle feels different.
+                  In 60 minutes, we find what to change this month so your next cycle feels different.
                 </motion.p>
                 <motion.p variants={fadeInUp} className="text-base italic text-primary/80 mb-8">
                   Imagine starting this month with a clear plan instead of another anxious wait.
                 </motion.p>
                 <motion.div variants={fadeInUp} className="flex flex-col items-center gap-3">
                   <BookButton />
-                  <p className="text-sm text-muted-foreground">A private 45-minute online session with Archana</p>
+                  <p className="text-sm text-muted-foreground">A private 60-minute online session with Archana</p>
                 </motion.div>
               </motion.div>
             </div>
@@ -413,7 +413,7 @@ const PositiveCyclePlan = () => {
             <H2>Your safe space</H2>
             <motion.div variants={fadeInUp} className="space-y-5 text-lg text-foreground/80 leading-relaxed text-center">
               <p>
-                This 45 minutes is only for you. Please join from a quiet place where you can be alone and speak freely,
+                This 60 minutes is only for you. Please join from a quiet place where you can be alone and speak freely,
                 with no interruptions and no holding back.
               </p>
               <p>
@@ -448,7 +448,7 @@ const PositiveCyclePlan = () => {
               {[
                 {
                   t: "Fill in the short compatibility form.",
-                  b: "It helps me understand you before we meet, so we can make the most of your 45 minutes.",
+                  b: "It helps me understand you before we meet, so we can make the most of your 60 minutes.",
                 },
                 { t: `Pay ${PRICE_LABEL}`, b: "" },
                 { t: "Choose your slot.", b: "Your Google Meet link arrives as soon as you book." },

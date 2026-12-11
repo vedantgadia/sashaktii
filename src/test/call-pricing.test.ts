@@ -17,8 +17,8 @@ describe("Positive Cycle Plan price", () => {
     expect(PAID_PRODUCTS["positive-cycle-plan"].bookingUrl).toBe(POSITIVE_CYCLE_PLAN_CALENDLY_URL);
   });
 
-  it("uses the same 45-minute Calendly link on the page and in the email", () => {
+  it("uses the same 60-minute Calendly link on the page and in the email", () => {
     expect(PCP_CALENDLY_URL).toBe(POSITIVE_CYCLE_PLAN_CALENDLY_URL);
-    expect(PCP_CALENDLY_URL).toContain("45min");
+    expect(PCP_CALENDLY_URL).toContain("60min");
   });
 });

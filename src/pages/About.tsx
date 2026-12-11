@@ -448,7 +448,7 @@ const About = () => {
                 </Link>
               </Button>
               <p className="text-xs text-muted-foreground tracking-[0.2em] uppercase">
-                A private 45-minute online session · ₹2,499
+                A private 60-minute online session · ₹2,499
               </p>
             </motion.div>
           </motion.div>
