@@ -69,7 +69,7 @@ const forYouIf = [
   "Going through IUI or IVF",
   "Freezing your eggs",
   "Trying again after a miscarriage or loss",
-  "Living with PCOS or PCOD",
+  "Living with PMOS (previously PCOS) or PCOD",
   "Waiting to start treatment",
   "Trying for your second child",
   "Considering a donor or adoption",

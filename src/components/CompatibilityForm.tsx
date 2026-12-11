@@ -29,7 +29,7 @@ const DURATION_OPTIONS = [
 const AGE_OPTIONS = ["Under 28", "28-32", "33-36", "37-40", "Above 40"];
 
 const MEDICAL_OPTIONS = [
-  "We have a diagnosis (e.g. PCOS, endometriosis, low AMH, MFI, unexplained)",
+  "We have a diagnosis (e.g. PMOS (previously PCOS), endometriosis, low AMH, MFI, unexplained)",
   "We've had tests but no clear answers yet",
   "We haven't seen a specialist yet",
   "We've been through one or more failed cycles",

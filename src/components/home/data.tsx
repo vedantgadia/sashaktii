@@ -84,7 +84,7 @@ export const whoCards: WhoCard[] = [
   },
   {
     icon: <Sparkles className="w-7 h-7 text-secondary" fill="currentColor" />,
-    title: "PMOS (formerly PCOS)",
+    title: "PMOS (previously PCOS)",
     caption: "When your body feels unpredictable, the emotional weight, the self-blame, the uncertainty, the waiting, deserves to be healed too.",
     bg: "bg-gradient-to-br from-secondary/5 to-card",
     iconBg: "bg-secondary/10",
